@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "e2e": "playwright test",
+    "test": "npm run build && playwright test"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -30,9 +32,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@playwright/test": "^1.65.1",
     "@types/three": "^0.187.0",
+    "http-server": "^14.1.1",
     "husky": "^9.1.7",
     "typescript": "^6.0.3"
   }
