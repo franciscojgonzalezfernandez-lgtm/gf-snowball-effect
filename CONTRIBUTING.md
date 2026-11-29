@@ -29,7 +29,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org). A `commit-ms
 | `ci` | GitHub Actions / deployment pipeline |
 | `chore` | Tooling, dependencies, housekeeping |
 
-Suggested scopes: `i18n`, `seo`, `geo`, `design`, `hero`, `3d`, `motion`, `wizard`, `api`, `blog`, `content`, `legal`, `ci`, `deps`, `prd`.
+Suggested scopes: `i18n`, `seo`, `geo`, `design`, `hero`, `3d`, `motion`, `wizard`, `api`, `blog`, `content`, `legal`, `ci`, `deps`, `prd`, `e2e`, `a11y`.
 
 **Good:** `feat(wizard): add budget step with CHF ranges`
 **Bad:** `changes`, `fix stuff`, `WIP`
