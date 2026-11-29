@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/sora';
 import '../styles/global.css';
 import { defaultLocale, localeMeta, locales, type Locale } from '../i18n/config';
 import { alternatesFor, pathFor, type RouteKey } from '../i18n/routes';
@@ -10,9 +12,11 @@ interface Props {
   routeKey: RouteKey;
   title?: string;
   description?: string;
+  /** Let the page control its own width (e.g. the home hero). */
+  fullBleed?: boolean;
 }
 
-const { locale, routeKey } = Astro.props;
+const { locale, routeKey, fullBleed = false } = Astro.props;
 const t = ui[locale];
 const page = t.pages[routeKey];
 const title = Astro.props.title ?? page.title;
@@ -114,7 +118,7 @@ const jsonLd = {
       </ul>
     </header>
 
-    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+    <main id="main" class:list={['w-full flex-1', !fullBleed && 'mx-auto max-w-6xl px-4 sm:px-6']}>
       <slot />
     </main>
 
