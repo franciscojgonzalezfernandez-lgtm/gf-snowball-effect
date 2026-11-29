@@ -4,7 +4,8 @@
 
 - `main` is always deployable — every push goes to production.
 - Work on short-lived branches: `feat/hero-sphere`, `fix/hreflang-blog`, `docs/pricing`.
-- Open a pull request: CI type-checks, builds, lints the commits and posts a **Vercel preview URL** as a comment.
+- Open a pull request: CI type-checks, builds, runs the **E2E suite** (`npm test` locally), lints the commits and the PR title, and posts a **Vercel preview URL** as a comment.
+- With auto-merge on, the PR is squash-merged as soon as every required check is green. The PR title becomes the commit on `main`, so it must follow Conventional Commits.
 
 ## Commit messages
 
@@ -28,7 +29,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org). A `commit-ms
 | `ci` | GitHub Actions / deployment pipeline |
 | `chore` | Tooling, dependencies, housekeeping |
 
-Suggested scopes: `i18n`, `seo`, `geo`, `design`, `hero`, `3d`, `motion`, `wizard`, `api`, `blog`, `content`, `legal`, `ci`, `deps`, `prd`.
+Suggested scopes: `i18n`, `seo`, `geo`, `design`, `hero`, `3d`, `motion`, `wizard`, `api`, `blog`, `content`, `legal`, `ci`, `deps`, `prd`, `e2e`, `a11y`.
 
 **Good:** `feat(wizard): add budget step with CHF ranges`
 **Bad:** `changes`, `fix stuff`, `WIP`

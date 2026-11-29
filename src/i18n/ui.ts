@@ -11,6 +11,8 @@ type Dictionary = {
   cta: { start: string; work: string };
   footer: { rights: string; imprint: string; privacy: string };
   comingSoon: string;
+  hero: { kicker: string; lineA: string; lineB: string; scroll: string };
+  story: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
   pages: Record<RouteKey, PageCopy>;
 };
 
@@ -24,6 +26,26 @@ export const ui: Record<Locale, Dictionary> = {
     cta: { start: 'Start your project', work: 'See our work' },
     footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy' },
     comingSoon: 'This page is being built.',
+    hero: {
+      kicker: 'Web · SEO · GEO · AI automation',
+      lineA: 'Small moves.',
+      lineB: 'Compounding growth.',
+      scroll: 'Scroll to see the effect',
+    },
+    story: {
+      eyebrow: 'The snowball effect',
+      title: 'How the snowball grows',
+      steps: [
+        { title: 'Build', text: 'Fast, accessible websites and apps, engineered to convert.' },
+        { title: 'Rank', text: 'Technical and content SEO that gets you onto page one.' },
+        {
+          title: 'Get cited by AI',
+          text: 'GEO: we structure your expertise so ChatGPT, Perplexity and Google AI Overviews recommend you.',
+        },
+        { title: 'Automate', text: 'AI workflows that take repetitive work off your team.' },
+        { title: 'Grow', text: "Each step feeds the next. That's the snowball effect." },
+      ],
+    },
     pages: {
       home: {
         title: 'Web development, SEO, GEO & AI automation agency in Switzerland',
@@ -69,6 +91,26 @@ export const ui: Record<Locale, Dictionary> = {
     cta: { start: 'Starte dein Projekt', work: 'Unsere Projekte' },
     footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz' },
     comingSoon: 'Diese Seite ist im Aufbau.',
+    hero: {
+      kicker: 'Web · SEO · GEO · KI-Automatisierung',
+      lineA: 'Kleine Schritte.',
+      lineB: 'Exponentielles Wachstum.',
+      scroll: 'Scroll und sieh den Effekt',
+    },
+    story: {
+      eyebrow: 'Der Snowball Effect',
+      title: 'So wächst der Schneeball',
+      steps: [
+        { title: 'Bauen', text: 'Schnelle, barrierefreie Websites und Apps, gebaut, um zu konvertieren.' },
+        { title: 'Ranken', text: 'Technisches und inhaltliches SEO, das dich auf Seite eins bringt.' },
+        {
+          title: 'Von KI zitiert werden',
+          text: 'GEO: Wir strukturieren dein Know-how so, dass ChatGPT, Perplexity und Google AI Overviews dich empfehlen.',
+        },
+        { title: 'Automatisieren', text: 'KI-Workflows, die deinem Team repetitive Arbeit abnehmen.' },
+        { title: 'Wachsen', text: 'Jeder Schritt verstärkt den nächsten. Das ist der Snowball Effect.' },
+      ],
+    },
     pages: {
       home: {
         title: 'Agentur für Webentwicklung, SEO, GEO & KI-Automatisierung in der Schweiz',
@@ -114,6 +156,26 @@ export const ui: Record<Locale, Dictionary> = {
     cta: { start: 'Empieza tu proyecto', work: 'Ver proyectos' },
     footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad' },
     comingSoon: 'Esta página está en construcción.',
+    hero: {
+      kicker: 'Web · SEO · GEO · Automatización con IA',
+      lineA: 'Pequeños pasos.',
+      lineB: 'Crecimiento exponencial.',
+      scroll: 'Haz scroll para ver el efecto',
+    },
+    story: {
+      eyebrow: 'El efecto bola de nieve',
+      title: 'Así crece la bola de nieve',
+      steps: [
+        { title: 'Construir', text: 'Webs y apps rápidas y accesibles, diseñadas para convertir.' },
+        { title: 'Posicionar', text: 'SEO técnico y de contenidos que te lleva a la primera página.' },
+        {
+          title: 'Ser citado por la IA',
+          text: 'GEO: estructuramos tu conocimiento para que ChatGPT, Perplexity y Google AI Overviews te recomienden.',
+        },
+        { title: 'Automatizar', text: 'Flujos de trabajo con IA que liberan a tu equipo del trabajo repetitivo.' },
+        { title: 'Crecer', text: 'Cada paso impulsa el siguiente. Eso es el efecto bola de nieve.' },
+      ],
+    },
     pages: {
       home: {
         title: 'Agencia de desarrollo web, SEO, GEO y automatización con IA en Suiza',
