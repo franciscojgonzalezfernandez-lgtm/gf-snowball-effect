@@ -32,6 +32,39 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+  e2e:
+    name: E2E tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npm run build
+      - run: npm run e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
   commitlint:
     name: Conventional commits
     if: github.event_name == 'pull_request'
@@ -47,12 +80,19 @@ jobs:
       - run: npm ci
       - name: Lint PR commits
         run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+      - name: Lint PR title (becomes the squash commit on main)
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint --verbose
 
   deploy-preview:
     name: Deploy preview
-    # Fork PRs have no access to secrets.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    needs: [quality, commitlint]
+    # Fork and Dependabot PRs have no access to the Vercel secrets.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    needs: [quality, e2e, commitlint]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -73,11 +113,12 @@ jobs:
         run: echo "url=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})" >> "$GITHUB_OUTPUT"
       - name: Comment preview URL on PR
         uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
         with:
           script: |
-            const url = '${{ steps.deploy.outputs.url }}';
             const marker = '<!-- vercel-preview -->';
-            const body = `${marker}\n🚀 **Preview deployed:** ${url}\n\nCommit: \`${context.sha.slice(0, 7)}\``;
+            const body = `${marker}\n🚀 **Preview deployed:** ${process.env.PREVIEW_URL}\n\nCommit: \`${context.sha.slice(0, 7)}\``;
             const { data: comments } = await github.rest.issues.listComments({
               ...context.repo, issue_number: context.issue.number,
             });
@@ -88,10 +129,25 @@ jobs:
               await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
             }
 
+  dependabot-auto-merge:
+    name: Dependabot auto-merge
+    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+    needs: [quality, e2e, commitlint]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge once all required checks pass
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
+
   deploy-production:
     name: Deploy production
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: quality
+    needs: [quality, e2e]
     runs-on: ubuntu-latest
     environment:
       name: production

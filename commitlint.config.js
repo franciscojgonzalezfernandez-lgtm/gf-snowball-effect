@@ -14,5 +14,6 @@ export default {
       ['i18n', 'seo', 'geo', 'design', 'hero', '3d', 'motion', 'wizard', 'api', 'blog', 'content', 'legal', 'ci', 'deps', 'prd'],
     ],
     'body-max-line-length': [0],
+    'footer-max-line-length': [0],
   },
 };
