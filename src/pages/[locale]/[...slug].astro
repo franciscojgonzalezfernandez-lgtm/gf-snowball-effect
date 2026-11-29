@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, type Locale } from '../../i18n/config';
+import { routeKeys, routes, type RouteKey } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+
+/** One static page per (locale × route key) with localized slugs. Views are filled in from M2. */
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    routeKeys
+      .filter((key) => key !== 'home')
+      .map((key) => ({ params: { locale, slug: routes[key][locale] }, props: { routeKey: key } })),
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { routeKey } = Astro.props as { routeKey: RouteKey };
+const t = ui[locale];
+---
+
+<BaseLayout locale={locale} routeKey={routeKey}>
+  <section class="py-20">
+    <h1 class="font-display text-4xl font-semibold sm:text-5xl">{t.pages[routeKey].heading}</h1>
+    <p class="mt-4 max-w-2xl text-muted">{t.pages[routeKey].description}</p>
+    <p class="mt-10 text-sm text-muted/70">{t.comingSoon}</p>
+  </section>
+</BaseLayout>

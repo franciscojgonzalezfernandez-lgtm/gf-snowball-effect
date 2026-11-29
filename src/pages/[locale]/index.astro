@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, type Locale } from '../../i18n/config';
+import { pathFor } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = ui[locale];
+---
+
+<BaseLayout locale={locale} routeKey="home">
+  <section class="flex min-h-[70dvh] flex-col justify-center gap-8 py-16">
+    <p class="text-xs tracking-[0.35em] text-cyan uppercase">GF Snowball Effect</p>
+    <h1 class="max-w-4xl font-display text-4xl leading-tight font-semibold text-balance sm:text-6xl">
+      {t.pages.home.heading}
+    </h1>
+    <p class="max-w-2xl text-lg text-pretty text-muted">{t.pages.home.description}</p>
+    <div class="flex flex-wrap gap-4">
+      <a href={pathFor('start', locale)} class="rounded-full bg-cyan px-6 py-3 font-medium text-deep transition hover:bg-ink">
+        {t.cta.start}
+      </a>
+      <a href={pathFor('work', locale)} class="rounded-full border border-muted/40 px-6 py-3 font-medium transition hover:border-ink">
+        {t.cta.work}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

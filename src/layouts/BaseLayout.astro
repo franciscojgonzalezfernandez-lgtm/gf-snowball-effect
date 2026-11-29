@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { defaultLocale, localeMeta, locales, type Locale } from '../i18n/config';
+import { alternatesFor, pathFor, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title?: string;
+  description?: string;
+}
+
+const { locale, routeKey } = Astro.props;
+const t = ui[locale];
+const page = t.pages[routeKey];
+const title = Astro.props.title ?? page.title;
+const description = Astro.props.description ?? page.description;
+const fullTitle = routeKey === 'home' ? `${site.name} · ${title}` : `${title} · ${site.name}`;
+
+const alternates = alternatesFor(routeKey);
+const canonical = new URL(alternates[locale], Astro.site).href;
+
+const navKeys = ['services', 'work', 'about', 'blog', 'contact'] as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  email: site.email,
+  slogan: t.tagline,
+  founder: { '@type': 'Person', name: site.founder },
+  address: { '@type': 'PostalAddress', addressCountry: site.country },
+  areaServed: site.areaServed.map((c) => ({ '@type': 'Country', name: c })),
+  knowsLanguage: [...locales],
+  ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
+};
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      locales.map((l) => (
+        <link rel="alternate" hreflang={localeMeta[l].hreflang} href={new URL(alternates[l], Astro.site).href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLocale], Astro.site).href} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    {
+      locales
+        .filter((l) => l !== locale)
+        .map((l) => <meta property="og:locale:alternate" content={localeMeta[l].ogLocale} />)
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-cyan focus:px-4 focus:py-2 focus:text-deep"
+      >{t.skipToContent}</a
+    >
+
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-4 py-5 sm:px-6">
+      <a href={pathFor('home', locale)} class="font-display text-lg font-semibold tracking-tight">
+        GF <span class="text-xs font-normal tracking-[0.3em] uppercase">Snowball <span class="text-cyan">Effect</span></span>
+      </a>
+      <nav aria-label="Main" class="hidden gap-6 text-sm text-muted md:flex">
+        {
+          navKeys.map((k) => (
+            <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? 'page' : undefined}>
+              {t.nav[k]}
+            </a>
+          ))
+        }
+      </nav>
+      <ul class="flex gap-3 text-xs tracking-widest" aria-label={t.languageSwitcher}>
+        {
+          locales.map((l) => (
+            <li>
+              <a
+                href={alternates[l]}
+                hreflang={localeMeta[l].hreflang}
+                lang={localeMeta[l].htmlLang}
+                aria-current={l === locale ? 'true' : undefined}
+                class:list={['transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
+              >
+                <span aria-hidden="true">{localeMeta[l].short}</span>
+                <span class="sr-only">{localeMeta[l].label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-4 py-10 text-xs text-muted sm:px-6">
+      <p>© {new Date().getFullYear()} {site.legalName}. {t.footer.rights}</p>
+      <nav aria-label="Legal" class="flex gap-4">
+        <a href={pathFor('imprint', locale)} class="hover:text-ink">{t.footer.imprint}</a>
+        <a href={pathFor('privacy', locale)} class="hover:text-ink">{t.footer.privacy}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

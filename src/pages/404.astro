@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import { locales, localeMeta } from '../i18n/config';
+import { pathFor } from '../i18n/routes';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 · GF Snowball Effect</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="grid min-h-dvh place-items-center px-4 text-center">
+    <main>
+      <p class="font-display text-7xl font-semibold text-cyan">404</p>
+      <p class="mt-4 text-muted">Page not found · Seite nicht gefunden · Página no encontrada</p>
+      <ul class="mt-8 flex justify-center gap-6">
+        {locales.map((l) => <li><a class="underline hover:text-cyan" href={pathFor('home', l)}>{localeMeta[l].label}</a></li>)}
+      </ul>
+    </main>
+  </body>
+</html>
