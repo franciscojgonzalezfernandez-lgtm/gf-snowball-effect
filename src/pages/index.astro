@@ -1,0 +1,10 @@
+---
+import { negotiateLocale } from '../i18n/config';
+import { pathFor } from '../i18n/routes';
+
+/** Root: on-demand language negotiation → /en/, /de/ or /es/. Crawlers without Accept-Language get /en/ (x-default). */
+export const prerender = false;
+
+Astro.response.headers.set('Vary', 'Accept-Language');
+return Astro.redirect(pathFor('home', negotiateLocale(Astro.request.headers.get('accept-language'))), 302);
+---
