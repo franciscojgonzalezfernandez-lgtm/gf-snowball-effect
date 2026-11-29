@@ -4,7 +4,8 @@
 
 - `main` is always deployable — every push goes to production.
 - Work on short-lived branches: `feat/hero-sphere`, `fix/hreflang-blog`, `docs/pricing`.
-- Open a pull request: CI type-checks, builds, lints the commits and posts a **Vercel preview URL** as a comment.
+- Open a pull request: CI type-checks, builds, runs the **E2E suite** (`npm test` locally), lints the commits and the PR title, and posts a **Vercel preview URL** as a comment.
+- With auto-merge on, the PR is squash-merged as soon as every required check is green. The PR title becomes the commit on `main`, so it must follow Conventional Commits.
 
 ## Commit messages
 

@@ -59,6 +59,17 @@ Open <http://localhost:4321>. The root redirects to the version that matches you
 | `npm run dev` | Start the dev server |
 | `npm run check` | Type-check Astro + TypeScript |
 | `npm run build` | Production build (output in `.vercel/output`) |
+| `npm test` | Build, then run the full E2E suite |
+| `npm run e2e` | Run the E2E suite against an existing build |
+
+## 🧪 Testing
+
+End-to-end tests use [Playwright](https://playwright.dev) on the **production build**, in desktop and mobile Chromium:
+
+- **i18n & SEO:** every page in every language returns 200 with the right `lang`, canonical URL, hreflang tags, Open Graph tags and structured data. Also covered: the language switcher, language negotiation, the localized 404 page, `robots.txt` and the sitemap.
+- **Hero:** the 3D snowball starts with no console errors, the scroll story highlights the right step, reduced motion is respected, and no page scrolls sideways.
+- **Accessibility:** WCAG 2.2 AA checks with [axe](https://github.com/dequelabs/axe-core) in all 3 languages.
+- **Links:** no broken internal links.
 
 ## 🗂️ Project structure
 
@@ -85,10 +96,11 @@ All deployments go through [GitHub Actions](.github/workflows/ci-cd.yml):
 
 | Event | What happens |
 |---|---|
-| Pull request | Type-check, build, check commit messages, deploy a **Vercel preview**, and post the preview URL as a PR comment |
-| Push to `main` | Type-check, build, deploy to **production** |
+| Pull request | Type-check, build, E2E tests, commit and PR-title checks, deploy a **Vercel preview**, and post the preview URL as a PR comment |
+| All checks green | The PR **auto-merges** (squash) into `main` |
+| Push to `main` | Type-check, build, E2E tests, deploy to **production** |
 
-Vercel's own Git auto-deploy is turned off (`vercel.json`), so the pipeline is the only path to production.
+`main` is protected: a PR merges only after every required check passes. Dependabot PRs merge themselves the same way. Vercel's own Git auto-deploy is turned off (`vercel.json`), so the pipeline is the only path to production.
 
 Required repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 
