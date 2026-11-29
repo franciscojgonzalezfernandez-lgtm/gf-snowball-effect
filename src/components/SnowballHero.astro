@@ -1,0 +1,143 @@
+---
+import type { Locale } from '../i18n/config';
+import { pathFor } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<!--
+  Stage = hero + scroll story. The canvas sits in a sticky layer behind both,
+  so the sphere stays on screen and grows while the story scrolls past.
+  All text is plain HTML (crawlable, LCP-safe); the WebGL layer is decorative.
+-->
+<div class="snowball-stage relative" data-snowball>
+  <div class="pointer-events-none sticky top-0 -mb-[100dvh] h-dvh overflow-hidden" aria-hidden="true">
+    <div class="snowball-glow absolute inset-0"></div>
+    <canvas class="snowball-canvas absolute inset-0 size-full" data-snowball-canvas></canvas>
+  </div>
+
+  <section class="relative mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-6xl flex-col justify-center gap-8 px-4 pb-16 sm:px-6">
+    <p class="text-[0.7rem] tracking-[0.35em] text-cyan uppercase sm:text-xs">{t.hero.kicker}</p>
+    <h1 class="max-w-3xl font-display text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+      <span class="block">{t.hero.lineA}</span>
+      <span class="hero-gradient block">{t.hero.lineB}</span>
+    </h1>
+    <p class="max-w-xl text-base text-pretty text-muted sm:text-lg">{t.pages.home.description}</p>
+    <div class="flex flex-wrap gap-4">
+      <a href={pathFor('start', locale)} class="rounded-full bg-cyan px-6 py-3 font-medium text-deep transition hover:bg-ink">
+        {t.cta.start}
+      </a>
+      <a
+        href={pathFor('work', locale)}
+        class="rounded-full border border-muted/40 bg-deep/40 px-6 py-3 font-medium backdrop-blur transition hover:border-ink"
+      >
+        {t.cta.work}
+      </a>
+    </div>
+    <p class="scroll-hint mt-6 flex items-center gap-3 text-xs tracking-[0.25em] text-muted uppercase">
+      <span class="scroll-hint__line" aria-hidden="true"></span>{t.hero.scroll}
+    </p>
+  </section>
+
+  <section class="relative mx-auto w-full max-w-6xl px-4 pb-[30vh] sm:px-6" data-story aria-labelledby="story-title">
+    <p class="text-xs tracking-[0.35em] text-cyan uppercase">{t.story.eyebrow}</p>
+    <h2 id="story-title" class="mt-3 font-display text-3xl font-semibold sm:text-4xl">{t.story.title}</h2>
+    <ol class="mt-6">
+      {
+        t.story.steps.map((step, i) => (
+          <li class="story-step flex min-h-[65vh] max-w-md flex-col justify-center" data-story-step>
+            <span class="font-mono text-sm text-cyan">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-2 font-display text-3xl font-semibold sm:text-5xl">{step.title}</h3>
+            <p class="mt-4 text-lg text-pretty text-muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</div>
+
+<script>
+  import { initSnowball } from '../scripts/snowball/init';
+  initSnowball();
+</script>
+
+<style>
+  .snowball-glow {
+    background:
+      radial-gradient(40rem 40rem at 72% 45%, color-mix(in oklab, var(--color-blue) 22%, transparent), transparent 70%),
+      radial-gradient(30rem 30rem at 85% 40%, color-mix(in oklab, var(--color-cyan) 12%, transparent), transparent 70%);
+  }
+
+  @media (max-width: 767px) {
+    .snowball-glow {
+      background: radial-gradient(28rem 28rem at 50% 28%, color-mix(in oklab, var(--color-blue) 24%, transparent), transparent 70%);
+    }
+  }
+
+  .snowball-canvas {
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  .snowball-canvas[data-ready] {
+    opacity: 1;
+  }
+
+  /* On narrow screens the sphere sits behind the text: keep text legible. */
+  @media (max-width: 767px) {
+    .snowball-canvas[data-ready] {
+      opacity: 0.6;
+    }
+  }
+
+  .hero-gradient {
+    background: linear-gradient(90deg, var(--color-ink) 0%, var(--color-cyan) 55%, var(--color-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .scroll-hint__line {
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-cyan));
+  }
+
+  /* Story steps dim until in view (only when motion is allowed). */
+  [data-motion='on'] .story-step {
+    opacity: 0.18;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  [data-motion='on'] .story-step[data-active] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-hint__line {
+      animation: hint 2.4s ease-in-out infinite;
+      transform-origin: left;
+    }
+  }
+
+  @keyframes hint {
+    0%,
+    100% {
+      transform: scaleX(0.3);
+    }
+    50% {
+      transform: scaleX(1);
+    }
+  }
+</style>
