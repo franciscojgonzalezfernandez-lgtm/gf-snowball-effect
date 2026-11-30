@@ -278,5 +278,5 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | **T-3** | **Logo vectorization.** Recreate raster logo as SVG lockup, icon-only sphere, mono variants, favicon/app icons; export node coordinates for the WebGL sphere. | Claude | M1 |
 | **T-4** | **Case studies intake.** Per case: client, permission, challenge, solution, stack, metrics (before/after + period), testimonial, images. | Javi | Before M5 |
 | **T-5** | **Founder assets.** Professional portrait photos, short + long bio (3 locales), credentials, LinkedIn/GitHub/other `sameAs` profiles. Placeholder until available. | Javi | Before M2 |
-| **T-6** | **Email setup.** Choose sender (e.g. `hello@<domain>`) and lead inbox once T-1 is done; configure Resend domain (SPF/DKIM/DMARC). | Javi + Claude | M3 (after T-1) |
+| **T-6** | **Email setup.** Configure Resend domain (SPF/DKIM/DMARC) once `gfsnowballeffect.ch` is bought. ⚠️ **Interim:** `LEAD_TO_EMAIL` currently points to the founder's personal inbox and `LEAD_FROM_EMAIL` to `onboarding@resend.dev` (Resend sandbox). **When the domain is live, switch both to `hello@gfsnowballeffect.ch`** in local `.env` and in Vercel env vars (Production + Preview). | Javi + Claude | M3 (after T-1) |
 | **T-7** | **Calendly.** Create event type ("Discovery call", 30 min), connect calendar, share public link. | Javi | M3 |
