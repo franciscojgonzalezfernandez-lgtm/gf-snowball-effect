@@ -114,6 +114,15 @@ The wizard posts to `/api/lead/`, which emails the brief through [Resend](https:
 | `LEAD_TO_EMAIL` | Inbox that receives the briefs (`hello@gf-snowball-effect.ch`, read in the Resend receiving inbox) |
 | `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain: `GF Snowball Effect <hello@gf-snowball-effect.ch>`. The test sender `onboarding@resend.dev` only delivers to your own Resend address, so prospects get no auto-reply with it |
 
+### 📥 Inbound mail (hello@)
+
+Mail to `@gf-snowball-effect.ch` lands in the Resend receiving inbox. Resend calls `/api/inbound/` (webhook `email.received`, Svix-signed), which re-sends each message to a personal inbox: same subject and body, from `hello@`, with the original sender as reply-to. The webhook covers the whole Resend account, so mail for other domains is ignored.
+
+| Variable | Value |
+|---|---|
+| `RESEND_WEBHOOK_SECRET` | Signing secret of the Resend webhook (`whsec_…`) |
+| `FORWARD_TO_EMAIL` | Personal inbox that receives the forwards (must not be on `gf-snowball-effect.ch`) |
+
 Env var changes apply from the next deployment. See `.env.example`.
 
 ## 🤝 Contributing
