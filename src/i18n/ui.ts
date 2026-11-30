@@ -7,6 +7,9 @@ type Dictionary = {
   tagline: string;
   skipToContent: string;
   languageSwitcher: string;
+  /** Accessible names for the header/footer navigation landmarks and the mobile menu. */
+  landmarks: { main: string; legal: string };
+  menu: { open: string; close: string; title: string; contact: string };
   nav: Record<'services' | 'work' | 'about' | 'blog' | 'contact', string>;
   cta: { start: string; work: string };
   footer: { rights: string; imprint: string; privacy: string };
@@ -35,6 +38,8 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Small moves. Compounding growth.',
     skipToContent: 'Skip to content',
     languageSwitcher: 'Change language',
+    landmarks: { main: 'Main', legal: 'Legal' },
+    menu: { open: 'Open menu', close: 'Close menu', title: 'Menu', contact: 'Prefer email?' },
     nav: { services: 'Services', work: 'Work', about: 'About', blog: 'Insights', contact: 'Contact' },
     cta: { start: 'Start your project', work: 'See our work' },
     footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy' },
@@ -134,6 +139,8 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Kleine Schritte. Exponentielles Wachstum.',
     skipToContent: 'Zum Inhalt springen',
     languageSwitcher: 'Sprache wechseln',
+    landmarks: { main: 'Hauptnavigation', legal: 'Rechtliches' },
+    menu: { open: 'Menü öffnen', close: 'Menü schliessen', title: 'Menü', contact: 'Lieber per E-Mail?' },
     nav: { services: 'Leistungen', work: 'Projekte', about: 'Über uns', blog: 'Insights', contact: 'Kontakt' },
     cta: { start: 'Starte dein Projekt', work: 'Unsere Projekte' },
     footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz' },
@@ -236,6 +243,8 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Pequeños pasos. Crecimiento exponencial.',
     skipToContent: 'Saltar al contenido',
     languageSwitcher: 'Cambiar idioma',
+    landmarks: { main: 'Principal', legal: 'Legal' },
+    menu: { open: 'Abrir menú', close: 'Cerrar menú', title: 'Menú', contact: '¿Prefieres email?' },
     nav: { services: 'Servicios', work: 'Proyectos', about: 'Nosotros', blog: 'Insights', contact: 'Contacto' },
     cta: { start: 'Empieza tu proyecto', work: 'Ver proyectos' },
     footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad' },

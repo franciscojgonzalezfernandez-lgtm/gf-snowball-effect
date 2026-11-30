@@ -6,6 +6,7 @@ import { defaultLocale, localeMeta, locales, type Locale } from '../i18n/config'
 import { alternatesFor, pathFor, type RouteKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { site } from '../site';
+import MobileMenu from '../components/MobileMenu.astro';
 
 interface Props {
   locale: Locale;
@@ -85,11 +86,11 @@ const jsonLd = {
       >{t.skipToContent}</a
     >
 
-    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-4 py-5 sm:px-6">
-      <a href={pathFor('home', locale)} class="font-display text-lg font-semibold tracking-tight">
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 sm:gap-6 sm:px-6">
+      <a href={pathFor('home', locale)} class="shrink-0 font-display text-lg font-semibold tracking-tight whitespace-nowrap">
         GF <span class="text-xs font-normal tracking-[0.3em] uppercase">Snowball <span class="text-cyan">Effect</span></span>
       </a>
-      <nav aria-label="Main" class="hidden gap-6 text-sm text-muted md:flex">
+      <nav aria-label={t.landmarks.main} class="hidden gap-6 text-sm text-muted md:flex">
         {
           navKeys.map((k) => (
             <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? 'page' : undefined}>
@@ -98,24 +99,27 @@ const jsonLd = {
           ))
         }
       </nav>
-      <ul class="flex gap-3 text-xs tracking-widest" aria-label={t.languageSwitcher}>
-        {
-          locales.map((l) => (
-            <li>
-              <a
-                href={alternates[l]}
-                hreflang={localeMeta[l].hreflang}
-                lang={localeMeta[l].htmlLang}
-                aria-current={l === locale ? 'true' : undefined}
-                class:list={['transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
-              >
-                <span aria-hidden="true">{localeMeta[l].short}</span>
-                <span class="sr-only">{localeMeta[l].label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="flex items-center gap-3 sm:gap-4">
+        <ul class="flex gap-3 text-xs tracking-widest" aria-label={t.languageSwitcher}>
+          {
+            locales.map((l) => (
+              <li>
+                <a
+                  href={alternates[l]}
+                  hreflang={localeMeta[l].hreflang}
+                  lang={localeMeta[l].htmlLang}
+                  aria-current={l === locale ? 'true' : undefined}
+                  class:list={['transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
+                >
+                  <span aria-hidden="true">{localeMeta[l].short}</span>
+                  <span class="sr-only">{localeMeta[l].label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <MobileMenu locale={locale} routeKey={routeKey} navKeys={navKeys} />
+      </div>
     </header>
 
     <main id="main" class:list={['w-full flex-1', !fullBleed && 'mx-auto max-w-6xl px-4 sm:px-6']}>
@@ -124,7 +128,7 @@ const jsonLd = {
 
     <footer class="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-4 py-10 text-xs text-muted sm:px-6">
       <p>© {new Date().getFullYear()} {site.legalName}. {t.footer.rights}</p>
-      <nav aria-label="Legal" class="flex gap-4">
+      <nav aria-label={t.landmarks.legal} class="flex gap-4">
         <a href={pathFor('imprint', locale)} class="hover:text-ink">{t.footer.imprint}</a>
         <a href={pathFor('privacy', locale)} class="hover:text-ink">{t.footer.privacy}</a>
       </nav>
