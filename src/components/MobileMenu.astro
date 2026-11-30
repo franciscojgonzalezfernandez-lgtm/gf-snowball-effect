@@ -8,11 +8,13 @@ interface Props {
   locale: Locale;
   routeKey: RouteKey;
   navKeys: readonly ('services' | 'work' | 'about' | 'blog' | 'contact')[];
+  alternates?: Record<Locale, string>;
+  currentToken?: 'page' | 'true';
 }
 
-const { locale, routeKey, navKeys } = Astro.props;
+const { locale, routeKey, navKeys, currentToken = 'page' } = Astro.props;
 const t = ui[locale];
-const alternates = alternatesFor(routeKey);
+const alternates = Astro.props.alternates ?? alternatesFor(routeKey);
 ---
 
 <!--
@@ -54,7 +56,7 @@ const alternates = alternatesFor(routeKey);
             <li class="menu-item" style={`--i: ${i}`}>
               <a
                 href={pathFor(k, locale)}
-                aria-current={k === routeKey ? 'page' : undefined}
+                aria-current={k === routeKey ? currentToken : undefined}
                 class="group flex items-baseline gap-4 border-b border-muted/15 py-4 font-display text-3xl font-semibold transition-colors hover:text-cyan aria-[current=page]:text-cyan"
               >
                 <span class="font-mono text-xs font-normal text-cyan">{String(i + 1).padStart(2, '0')}</span>

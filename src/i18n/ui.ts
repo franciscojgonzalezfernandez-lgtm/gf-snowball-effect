@@ -106,9 +106,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Small moves. Compounding growth.',
       },
       services: {
-        title: 'Services',
-        description: 'Web & app development, SEO, GEO, digital marketing, AI automation and IT consulting.',
-        heading: 'Services',
+        title: 'Services & prices – web, SEO, GEO and AI automation',
+        description:
+          'Web & app development, SEO, GEO, digital marketing, AI automation and IT consulting for Swiss and DACH SMEs, each with a transparent starting price in CHF.',
+        heading: 'Services that compound',
       },
       work: { title: 'Case studies', description: 'Real projects with measurable results.', heading: 'Our work' },
       about: {
@@ -210,9 +211,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Kleine Schritte. Exponentielles Wachstum.',
       },
       services: {
-        title: 'Leistungen',
-        description: 'Web- & App-Entwicklung, SEO, GEO, Online-Marketing, KI-Automatisierung und IT-Beratung.',
-        heading: 'Leistungen',
+        title: 'Leistungen & Preise – Web, SEO, GEO und KI-Automatisierung',
+        description:
+          'Web- & App-Entwicklung, SEO, GEO, Online-Marketing, KI-Automatisierung und IT-Beratung für KMU in der Schweiz und im DACH-Raum – jeweils mit transparentem Einstiegspreis in CHF.',
+        heading: 'Leistungen, die sich verstärken',
       },
       work: { title: 'Projekte', description: 'Echte Projekte mit messbaren Ergebnissen.', heading: 'Unsere Projekte' },
       about: {
@@ -314,9 +316,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Pequeños pasos. Crecimiento exponencial.',
       },
       services: {
-        title: 'Servicios',
-        description: 'Desarrollo web y de apps, SEO, GEO, marketing digital, automatización con IA y consultoría IT.',
-        heading: 'Servicios',
+        title: 'Servicios y precios – web, SEO, GEO y automatización con IA',
+        description:
+          'Desarrollo web y de apps, SEO, GEO, marketing digital, automatización con IA y consultoría IT para pymes en Suiza, DACH y España, cada uno con un precio de partida transparente en CHF.',
+        heading: 'Servicios que se refuerzan',
       },
       work: { title: 'Casos de éxito', description: 'Proyectos reales con resultados medibles.', heading: 'Proyectos' },
       about: {

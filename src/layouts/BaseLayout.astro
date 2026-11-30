@@ -15,19 +15,25 @@ interface Props {
   description?: string;
   /** Let the page control its own width (e.g. the home hero). */
   fullBleed?: boolean;
+  /** Override the per-locale URLs (hreflang, canonical, language switcher) for nested pages. */
+  alternates?: Record<Locale, string>;
+  /** Extra JSON-LD graphs for this page (Service, FAQPage, BreadcrumbList…). */
+  schema?: Record<string, unknown>[];
 }
 
-const { locale, routeKey, fullBleed = false } = Astro.props;
+const { locale, routeKey, fullBleed = false, schema = [] } = Astro.props;
 const t = ui[locale];
 const page = t.pages[routeKey];
 const title = Astro.props.title ?? page.title;
 const description = Astro.props.description ?? page.description;
 const fullTitle = routeKey === 'home' ? `${site.name} · ${title}` : `${title} · ${site.name}`;
 
-const alternates = alternatesFor(routeKey);
+const alternates = Astro.props.alternates ?? alternatesFor(routeKey);
 const canonical = new URL(alternates[locale], Astro.site).href;
 
 const navKeys = ['services', 'work', 'about', 'blog', 'contact'] as const;
+/** On a nested page (e.g. a service detail) the section link is current, but not the page itself. */
+const currentToken = Astro.props.alternates ? 'true' : 'page';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -78,6 +84,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {schema.map((graph) => <script type="application/ld+json" set:html={JSON.stringify(graph)} />)}
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
@@ -93,7 +100,7 @@ const jsonLd = {
       <nav aria-label={t.landmarks.main} class="hidden gap-6 text-sm text-muted md:flex">
         {
           navKeys.map((k) => (
-            <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? 'page' : undefined}>
+            <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? currentToken : undefined}>
               {t.nav[k]}
             </a>
           ))
@@ -118,7 +125,7 @@ const jsonLd = {
             ))
           }
         </ul>
-        <MobileMenu locale={locale} routeKey={routeKey} navKeys={navKeys} />
+        <MobileMenu locale={locale} routeKey={routeKey} navKeys={navKeys} alternates={alternates} currentToken={currentToken} />
       </div>
     </header>
 

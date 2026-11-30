@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../i18n/config';
+import { servicesShared } from '../../i18n/services';
+
+interface Props {
+  locale: Locale;
+}
+
+const s = servicesShared[Astro.props.locale];
+---
+
+<section class="mt-24" aria-labelledby="process-title">
+  <h2 id="process-title" class="font-display text-3xl font-semibold">{s.sections.process}</h2>
+  <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      s.process.map((step, i) => (
+        <li class="border-t border-cyan/40 pt-5">
+          <span class="font-mono text-xs text-cyan">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-2 font-display text-xl font-semibold">{step.title}</h3>
+          <p class="mt-2 text-sm text-muted">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
