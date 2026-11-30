@@ -1,0 +1,215 @@
+---
+import { localeMeta, locales, type Locale } from '../i18n/config';
+import { alternatesFor, pathFor, type RouteKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  navKeys: readonly ('services' | 'work' | 'about' | 'blog' | 'contact')[];
+}
+
+const { locale, routeKey, navKeys } = Astro.props;
+const t = ui[locale];
+const alternates = alternatesFor(routeKey);
+---
+
+<!--
+  Phone/tablet navigation. A modal <dialog> gives focus containment, Escape to
+  close and an inert page behind it for free; the script only opens/closes it.
+-->
+<button
+  type="button"
+  class="menu-toggle relative grid size-11 place-items-center rounded-full border border-muted/30 bg-deep/40 backdrop-blur transition-colors hover:border-ink md:hidden"
+  aria-haspopup="dialog"
+  aria-controls="mobile-menu"
+  aria-expanded="false"
+  data-menu-open
+>
+  <span class="sr-only">{t.menu.open}</span>
+  <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+</button>
+
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title" data-menu>
+  <div class="flex min-h-full flex-col px-4 pt-5 pb-8 sm:px-6">
+    <div class="flex items-center justify-between">
+      <p id="mobile-menu-title" class="text-xs tracking-[0.35em] text-cyan uppercase">{t.menu.title}</p>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full border border-muted/30 transition-colors hover:border-ink"
+        data-menu-close
+      >
+        <span class="sr-only">{t.menu.close}</span>
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"
+          ><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg
+        >
+      </button>
+    </div>
+
+    <nav aria-label={t.landmarks.main} class="mt-10">
+      <ol class="grid gap-1">
+        {
+          navKeys.map((k, i) => (
+            <li class="menu-item" style={`--i: ${i}`}>
+              <a
+                href={pathFor(k, locale)}
+                aria-current={k === routeKey ? 'page' : undefined}
+                class="group flex items-baseline gap-4 border-b border-muted/15 py-4 font-display text-3xl font-semibold transition-colors hover:text-cyan aria-[current=page]:text-cyan"
+              >
+                <span class="font-mono text-xs font-normal text-cyan">{String(i + 1).padStart(2, '0')}</span>
+                {t.nav[k]}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="menu-item mt-10" style={`--i: ${navKeys.length}`}>
+      <a
+        href={pathFor('start', locale)}
+        class="block rounded-full bg-cyan px-6 py-4 text-center font-medium text-deep transition hover:bg-ink"
+      >
+        {t.cta.start}
+      </a>
+    </div>
+
+    <div class="menu-item mt-auto flex items-end justify-between gap-4 pt-10 text-sm" style={`--i: ${navKeys.length + 1}`}>
+      <p class="text-muted">
+        {t.menu.contact}<br />
+        <a href={`mailto:${site.email}`} class="text-ink underline decoration-cyan/50 underline-offset-4 hover:decoration-cyan">
+          {site.email}
+        </a>
+      </p>
+      <ul class="flex gap-3 text-xs tracking-widest" aria-label={t.languageSwitcher}>
+        {
+          locales.map((l) => (
+            <li>
+              <a
+                href={alternates[l]}
+                hreflang={localeMeta[l].hreflang}
+                lang={localeMeta[l].htmlLang}
+                aria-current={l === locale ? 'true' : undefined}
+                class:list={['inline-block py-2 transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
+              >
+                <span aria-hidden="true">{localeMeta[l].short}</span>
+                <span class="sr-only">{localeMeta[l].label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (menu && toggle) {
+    const sync = () => toggle.setAttribute('aria-expanded', String(menu.open));
+    toggle.addEventListener('click', () => {
+      menu.showModal();
+      sync();
+    });
+    menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+    // Click on the backdrop area (outside the content) closes too.
+    menu.addEventListener('click', (e) => e.target === menu && menu.close());
+    menu.addEventListener('close', () => {
+      sync();
+      toggle.focus();
+    });
+    // Rotating to a wide layout shows the desktop nav: don't leave a hidden modal open.
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && menu.close());
+    // Back/forward cache restores pages as they were: never come back to an open menu.
+    window.addEventListener('pagehide', () => menu.close());
+  }
+</script>
+
+<style>
+  .menu-toggle__bars {
+    display: grid;
+    gap: 5px;
+  }
+
+  .menu-toggle__bars i {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .menu-toggle__bars i:last-child {
+    width: 12px;
+    justify-self: end;
+  }
+
+  .mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-ink);
+    background:
+      radial-gradient(28rem 28rem at 90% 0%, color-mix(in oklab, var(--color-blue) 28%, transparent), transparent 70%),
+      color-mix(in oklab, var(--color-deep) 94%, transparent);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-menu::backdrop {
+    background: color-mix(in oklab, var(--color-deep) 60%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  :global(html:has(.mobile-menu[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu {
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
+      opacity: 0;
+      transform: translateY(-0.75rem);
+    }
+
+    .mobile-menu[open] {
+      opacity: 1;
+      transform: none;
+    }
+
+    @starting-style {
+      .mobile-menu[open] {
+        opacity: 0;
+        transform: translateY(-0.75rem);
+      }
+    }
+
+    .menu-item {
+      transition:
+        opacity 0.45s ease calc(0.06s * var(--i) + 0.08s),
+        transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.06s * var(--i) + 0.08s);
+    }
+
+    .mobile-menu:not([open]) .menu-item {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    @starting-style {
+      .mobile-menu[open] .menu-item {
+        opacity: 0;
+        transform: translateY(1rem);
+      }
+    }
+  }
+</style>

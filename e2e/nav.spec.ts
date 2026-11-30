@@ -1,0 +1,96 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { locales } from '../src/i18n/config';
+import { pathFor } from '../src/i18n/routes';
+import { ui } from '../src/i18n/ui';
+
+const navKeys = ['services', 'work', 'about', 'blog', 'contact'] as const;
+
+test.describe('desktop navigation', () => {
+  test.skip(({ isMobile }) => isMobile, 'desktop layout only');
+
+  test('header nav is visible and the menu button is hidden', async ({ page }) => {
+    const t = ui.en;
+    await page.goto(pathFor('home', 'en'));
+    const nav = page.getByRole('navigation', { name: t.landmarks.main });
+    for (const k of navKeys) await expect(nav.getByRole('link', { name: t.nav[k] })).toBeVisible();
+    await expect(page.getByRole('button', { name: t.menu.open })).toBeHidden();
+  });
+});
+
+test.describe('mobile menu', () => {
+  test.skip(({ isMobile }) => !isMobile, 'phone layout only');
+
+  for (const locale of locales) {
+    test(`${locale}: opens, lists every page and closes with Escape`, async ({ page }) => {
+      const t = ui[locale];
+      await page.goto(pathFor('services', locale));
+      const toggle = page.getByRole('button', { name: t.menu.open });
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+      await toggle.click();
+      const menu = page.getByRole('dialog', { name: t.menu.title });
+      await expect(menu).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      for (const k of navKeys) {
+        await expect(menu.getByRole('link', { name: t.nav[k] })).toHaveAttribute('href', pathFor(k, locale));
+      }
+      await expect(menu.getByRole('link', { name: t.nav.services })).toHaveAttribute('aria-current', 'page');
+      await expect(menu.getByRole('link', { name: t.cta.start })).toHaveAttribute('href', pathFor('start', locale));
+      // The page behind the modal does not scroll.
+      await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
+
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(toggle).toBeFocused();
+    });
+  }
+
+  test('close button closes the menu and links navigate', async ({ page }) => {
+    const t = ui.en;
+    await page.goto(pathFor('home', 'en'));
+    const toggle = page.getByRole('button', { name: t.menu.open });
+    const menu = page.getByRole('dialog', { name: t.menu.title });
+
+    await toggle.click();
+    await menu.getByRole('button', { name: t.menu.close }).click();
+    await expect(menu).toBeHidden();
+
+    await toggle.click();
+    await menu.getByRole('link', { name: t.nav.about }).click();
+    await expect(page).toHaveURL(new RegExp(`${pathFor('about', 'en')}$`));
+    await expect(page.getByRole('dialog', { name: t.menu.title })).toBeHidden();
+  });
+
+  test('language links inside the menu keep the equivalent page', async ({ page }) => {
+    await page.goto(pathFor('services', 'en'));
+    await page.getByRole('button', { name: ui.en.menu.open }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Deutsch' }).click();
+    await expect(page).toHaveURL(new RegExp(`${pathFor('services', 'de')}$`));
+  });
+
+  test('header fits on one line without overflow', async ({ page }) => {
+    for (const locale of locales) {
+      await page.goto(pathFor('home', locale));
+      const logo = page.locator('header > a').first();
+      const box = (await logo.boundingBox())!;
+      // One line of the display font is well under 40px tall.
+      expect(box.height, `${locale} logo wraps`).toBeLessThan(40);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test('open menu has no WCAG A/AA violations', async ({ page }) => {
+    await page.goto(pathFor('home', 'de'));
+    await page.getByRole('button', { name: ui.de.menu.open }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    // Let the entrance transition finish so contrast is measured at rest.
+    await page.waitForTimeout(800);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+  });
+});
