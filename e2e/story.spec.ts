@@ -37,9 +37,18 @@ test('cards hand over to each other as the story scrolls', async ({ page }) => {
   // Before the story starts, no card is visible over the hero.
   await expect(cards.first()).toHaveCSS('opacity', '0');
 
+  // Wait for the stack to be sized from the sphere, then its layout must not change
+  // while scrolling (a text reflow shows as a visible jump).
+  await expect(page.locator('[data-story-visuals]')).toHaveAttribute('style', /--orb-r/, { timeout: 20_000 });
+  // Card layout must not change while scrolling (text reflow = visible jump).
+  const layout = () =>
+    cards.evaluateAll((els) => els.map((el) => `${(el as HTMLElement).offsetWidth}x${(el as HTMLElement).offsetHeight}`));
+  const initial = await layout();
+
   for (let i = 0; i < (await cards.count()); i++) {
     await centreStep(page, i);
     await expect(cards.nth(i)).toHaveAttribute('data-on', '');
+    expect(await layout(), `card sizes changed at step ${i}`).toEqual(initial);
     await expect(cards.nth(i)).toHaveCSS('opacity', '1');
     for (let j = 0; j < (await cards.count()); j++) {
       if (j !== i) await expect(cards.nth(j)).not.toHaveAttribute('data-on', '');

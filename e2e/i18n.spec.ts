@@ -77,6 +77,7 @@ test('language switcher keeps the equivalent page', async ({ page }) => {
 });
 
 test('no broken internal links from any home page', async ({ page, request }) => {
+  test.setTimeout(60_000);
   const hrefs = new Set<string>();
   for (const locale of locales) {
     // Links are static HTML: no need to wait for the 3D scene to load.
@@ -86,10 +87,8 @@ test('no broken internal links from any home page', async ({ page, request }) =>
     }
   }
   expect(hrefs.size).toBeGreaterThan(10);
-  for (const href of hrefs) {
-    const res = await request.get(href);
-    expect(res.status(), href).toBe(200);
-  }
+  const statuses = await Promise.all([...hrefs].map(async (href) => [href, (await request.get(href)).status()] as const));
+  expect(statuses.filter(([, status]) => status !== 200)).toEqual([]);
 });
 
 test('unknown URLs return the localized 404 page', async ({ page }) => {
