@@ -19,6 +19,8 @@ interface Props {
   alternates?: Record<Locale, string>;
   /** Extra JSON-LD graphs for this page (Service, FAQPage, BreadcrumbList…). */
   schema?: Record<string, unknown>[];
+  /** Absolute URL of the social preview image. */
+  ogImage?: string;
 }
 
 const { locale, routeKey, fullBleed = false, schema = [] } = Astro.props;
@@ -81,6 +83,7 @@ const jsonLd = {
         .filter((l) => l !== locale)
         .map((l) => <meta property="og:locale:alternate" content={localeMeta[l].ogLocale} />)
     }
+    {Astro.props.ogImage && <meta property="og:image" content={Astro.props.ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

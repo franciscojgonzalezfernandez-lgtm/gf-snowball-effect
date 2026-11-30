@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { projectMeta, projects, type ProjectId } from '../../i18n/work';
+import { projectImages } from '../../assets/work';
+
+interface Props {
+  id: ProjectId;
+  locale: Locale;
+  /** Above the fold on the case study: load eagerly. */
+  priority?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const { id, locale, priority = false, sizes = '(min-width: 1024px) 50vw, 100vw', class: className } = Astro.props;
+const meta = projectMeta[id];
+const cover = projectImages[id].cover;
+const alt = projects[locale][id].alts.cover ?? '';
+// Projects without screenshots yet (e.g. a shop still in development) get a typographic cover.
+---
+
+<div class:list={['project-cover relative aspect-[16/10] overflow-hidden rounded-2xl border border-muted/20 bg-navy', className]}>
+  {
+    cover ? (
+      <Image
+        src={cover}
+        alt={alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="size-full object-cover object-top"
+      />
+    ) : (
+      <div class="typo-cover grid size-full place-items-center" aria-hidden="true">
+        <span class="font-display text-5xl font-semibold tracking-tight sm:text-7xl">{meta.name}</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .typo-cover {
+    color: #3b2f27;
+    background:
+      radial-gradient(60% 80% at 20% 10%, #f3e7da 0%, transparent 70%),
+      radial-gradient(50% 70% at 85% 90%, #d9c3ad 0%, transparent 70%),
+      #ece0d2;
+  }
+</style>

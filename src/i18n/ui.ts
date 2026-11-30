@@ -111,7 +111,12 @@ export const ui: Record<Locale, Dictionary> = {
           'Web & app development, SEO, GEO, digital marketing, AI automation and IT consulting for Swiss and DACH SMEs, each with a transparent starting price in CHF.',
         heading: 'Services that compound',
       },
-      work: { title: 'Case studies', description: 'Real projects with measurable results.', heading: 'Our work' },
+      work: {
+        title: 'Case studies – booking platform, AI visibility SaaS, e-commerce',
+        description:
+          'Case studies from GF Snowball Effect: a commission-free booking platform, the GEOMASTER AI visibility SaaS, a trilingual cosmetics shop and a portfolio built as an operating system.',
+        heading: 'Work that compounds',
+      },
       about: {
         title: 'About us',
         description: 'Engineering and marketing under one roof. Meet the team behind GF Snowball Effect.',
@@ -216,7 +221,12 @@ export const ui: Record<Locale, Dictionary> = {
           'Web- & App-Entwicklung, SEO, GEO, Online-Marketing, KI-Automatisierung und IT-Beratung für KMU in der Schweiz und im DACH-Raum – jeweils mit transparentem Einstiegspreis in CHF.',
         heading: 'Leistungen, die sich verstärken',
       },
-      work: { title: 'Projekte', description: 'Echte Projekte mit messbaren Ergebnissen.', heading: 'Unsere Projekte' },
+      work: {
+        title: 'Projekte & Fallstudien – Buchungsplattform, KI-Sichtbarkeit, E-Commerce',
+        description:
+          'Fallstudien von GF Snowball Effect: eine provisionsfreie Buchungsplattform, das SaaS GEOMASTER für KI-Sichtbarkeit, ein dreisprachiger Kosmetik-Shop und ein Portfolio als Betriebssystem.',
+        heading: 'Projekte, die wirken',
+      },
       about: {
         title: 'Über uns',
         description: 'Technik und Marketing aus einer Hand. Lerne das Team hinter GF Snowball Effect kennen.',
@@ -321,7 +331,12 @@ export const ui: Record<Locale, Dictionary> = {
           'Desarrollo web y de apps, SEO, GEO, marketing digital, automatización con IA y consultoría IT para pymes en Suiza, DACH y España, cada uno con un precio de partida transparente en CHF.',
         heading: 'Servicios que se refuerzan',
       },
-      work: { title: 'Casos de éxito', description: 'Proyectos reales con resultados medibles.', heading: 'Proyectos' },
+      work: {
+        title: 'Casos de éxito – plataforma de reservas, SaaS de visibilidad en IA, e-commerce',
+        description:
+          'Casos de éxito de GF Snowball Effect: una plataforma de reservas sin comisiones, el SaaS GEOMASTER de visibilidad en IA, una tienda de cosmética trilingüe y un portfolio hecho sistema operativo.',
+        heading: 'Proyectos que crecen',
+      },
       about: {
         title: 'Sobre nosotros',
         description: 'Ingeniería y marketing bajo un mismo techo. Conoce al equipo de GF Snowball Effect.',

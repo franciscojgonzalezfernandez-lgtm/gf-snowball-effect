@@ -7,10 +7,12 @@ interface Props {
   locale: Locale;
   /** Pre-selects this service in the wizard (`?service=`). */
   service?: ServiceId;
+  /** Override the default services copy (e.g. on case studies). */
+  copy?: { title: string; text: string; button: string };
 }
 
 const { locale, service } = Astro.props;
-const s = servicesShared[locale];
+const s = { ...servicesShared[locale], cta: Astro.props.copy ?? servicesShared[locale].cta };
 const href = pathFor('start', locale) + (service ? `?service=${serviceSlug(service, locale)}` : '');
 ---
 
