@@ -37,8 +37,9 @@ test('scroll story highlights the step in view', async ({ page }) => {
   await page.goto('/en/');
   const steps = page.locator('[data-story-step]');
   for (const i of [0, 2, 4]) {
-    await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    await expect(steps.nth(i)).toHaveAttribute('data-active', '');
+    // Instant scroll: smooth scrolling under CI load can outlast the assertion timeout.
+    await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(steps.nth(i)).toHaveAttribute('data-active', '', { timeout: 10_000 });
   }
   await expect(steps.nth(0)).not.toHaveAttribute('data-active', '');
 });
