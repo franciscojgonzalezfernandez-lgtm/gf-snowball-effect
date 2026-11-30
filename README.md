@@ -67,7 +67,7 @@ Open <http://localhost:4321>. The root redirects to the version that matches you
 End-to-end tests use [Playwright](https://playwright.dev) on the **production build**, in desktop and mobile Chromium:
 
 - **i18n & SEO:** every page in every language returns 200 with the right `lang`, canonical URL, hreflang tags, Open Graph tags and structured data. Also covered: the language switcher, language negotiation, the localized 404 page, `robots.txt` and the sitemap.
-- **Hero:** the 3D snowball starts with no console errors, the scroll story highlights the right step, reduced motion is respected, and no page scrolls sideways.
+- **Hero:** the 3D snowball starts with no console errors, the scroll story highlights the right step, each service card emerges in the sphere and hands over to the next (without covering the text), reduced motion is respected, and no page scrolls sideways.
 - **Accessibility:** WCAG 2.2 AA checks with [axe](https://github.com/dequelabs/axe-core) in all 3 languages.
 - **Links:** no broken internal links.
 

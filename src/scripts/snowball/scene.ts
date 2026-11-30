@@ -30,6 +30,8 @@ export interface Snowball {
   setProgress(value: number): void;
   setPointer(x: number, y: number): void;
   dispose(): void;
+  /** Sphere centre and radius in CSS pixels, relative to the canvas. */
+  anchor(): { x: number; y: number; r: number };
   /** Debug snapshot: draw calls and a PNG of the current frame. */
   debug(): { calls: number; frame: string };
 }
@@ -379,6 +381,12 @@ export function createSnowball({ canvas, tier, reducedMotion }: SnowballOptions)
     setPointer(x, y) {
       pointer.tx = x;
       pointer.ty = y;
+    },
+    anchor() {
+      const v = stage.position.clone().project(camera);
+      const { clientWidth: w, clientHeight: h } = canvas;
+      const halfHeight = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+      return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, r: ((RADIUS * group.scale.x) / halfHeight) * (h / 2) };
     },
     debug() {
       progress = targetProgress;

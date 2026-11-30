@@ -27,8 +27,9 @@ test('3D snowball boots without errors', async ({ page }) => {
   const canvas = page.locator('[data-snowball-canvas]');
   await expect(canvas).toHaveAttribute('data-ready', '', { timeout: 15_000 });
   expect(await canvas.evaluate((c: HTMLCanvasElement) => c.width > 0 && c.height > 0)).toBe(true);
-  // Decorative layer must be hidden from assistive tech.
-  await expect(page.locator('[data-snowball] > [aria-hidden="true"]')).toHaveCount(1);
+  // Decorative layers (canvas + sphere cards) must be hidden from assistive tech.
+  await expect(page.locator('[data-snowball] > [aria-hidden="true"]')).toHaveCount(2);
+  await expect(page.locator('[aria-hidden="true"] [data-story-visuals]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 

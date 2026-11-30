@@ -12,7 +12,20 @@ type Dictionary = {
   footer: { rights: string; imprint: string; privacy: string };
   comingSoon: string;
   hero: { kicker: string; lineA: string; lineB: string; scroll: string };
-  story: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
+  story: {
+    eyebrow: string;
+    title: string;
+    /** `pitch` is the client-facing promise shown inside the sphere for each step. */
+    steps: { title: string; text: string; pitch: string }[];
+    /** Microcopy for the decorative mockups that float inside the sphere. */
+    visuals: {
+      build: { url: string; cta: string; scores: [string, string, string] };
+      rank: { query: string; you: string; others: [string, string, string] };
+      geo: { assistant: string; question: string; answerA: string; answerB: string; source: string };
+      automate: { nodes: [string, string, string, string]; badge: string };
+      grow: { metric: string; from: string; to: string };
+    };
+  };
   pages: Record<RouteKey, PageCopy>;
 };
 
@@ -36,15 +49,49 @@ export const ui: Record<Locale, Dictionary> = {
       eyebrow: 'The snowball effect',
       title: 'How the snowball grows',
       steps: [
-        { title: 'Build', text: 'Fast, accessible websites and apps, engineered to convert.' },
-        { title: 'Rank', text: 'Technical and content SEO that gets you onto page one.' },
+        {
+          title: 'Build',
+          text: 'Fast, accessible websites and apps, engineered to convert.',
+          pitch: 'Your website is your best salesperson. We make it fast, clear and impossible to ignore.',
+        },
+        {
+          title: 'Rank',
+          text: 'Technical and content SEO that gets you onto page one.',
+          pitch: "If you're not on page one, you don't exist. We put you where your clients are searching.",
+        },
         {
           title: 'Get cited by AI',
           text: 'GEO: we structure your expertise so ChatGPT, Perplexity and Google AI Overviews recommend you.',
+          pitch: 'More and more people search with AI. Make sure these agents like you.',
         },
-        { title: 'Automate', text: 'AI workflows that take repetitive work off your team.' },
-        { title: 'Grow', text: "Each step feeds the next. That's the snowball effect." },
+        {
+          title: 'Automate',
+          text: 'AI workflows that take repetitive work off your team.',
+          pitch: 'Let AI handle the busywork, so your team can focus on clients.',
+        },
+        {
+          title: 'Grow',
+          text: "Each step feeds the next. That's the snowball effect.",
+          pitch: 'Every step compounds: more visibility, more leads, less effort.',
+        },
       ],
+      visuals: {
+        build: { url: 'your-brand.ch', cta: 'Book a call', scores: ['Speed', 'Access', 'SEO'] },
+        rank: {
+          query: 'web agency near me',
+          you: 'Your business',
+          others: ['Competitor A', 'Competitor B', 'Directory listing'],
+        },
+        geo: {
+          assistant: 'AI assistant',
+          question: 'Who can build and rank my website?',
+          answerA: 'A strong option is',
+          answerB: ': fast sites, solid SEO and clear pricing.',
+          source: 'Source',
+        },
+        automate: { nodes: ['New lead', 'AI qualifies', 'CRM updated', 'Reply sent'], badge: 'Runs 24/7' },
+        grow: { metric: 'Leads', from: 'Month 1', to: 'Month 12' },
+      },
     },
     pages: {
       home: {
@@ -101,15 +148,52 @@ export const ui: Record<Locale, Dictionary> = {
       eyebrow: 'Der Snowball Effect',
       title: 'So wächst der Schneeball',
       steps: [
-        { title: 'Bauen', text: 'Schnelle, barrierefreie Websites und Apps, gebaut, um zu konvertieren.' },
-        { title: 'Ranken', text: 'Technisches und inhaltliches SEO, das dich auf Seite eins bringt.' },
+        {
+          title: 'Bauen',
+          text: 'Schnelle, barrierefreie Websites und Apps, gebaut, um zu konvertieren.',
+          pitch: 'Deine Website ist dein bester Verkäufer. Wir machen sie schnell, klar und unübersehbar.',
+        },
+        {
+          title: 'Ranken',
+          text: 'Technisches und inhaltliches SEO, das dich auf Seite eins bringt.',
+          pitch: 'Wer nicht auf Seite eins steht, existiert nicht. Wir bringen dich dorthin, wo deine Kunden suchen.',
+        },
         {
           title: 'Von KI zitiert werden',
           text: 'GEO: Wir strukturieren dein Know-how so, dass ChatGPT, Perplexity und Google AI Overviews dich empfehlen.',
+          pitch: 'Immer mehr Menschen suchen mit KI. Sorg dafür, dass diese Agenten dich mögen.',
         },
-        { title: 'Automatisieren', text: 'KI-Workflows, die deinem Team repetitive Arbeit abnehmen.' },
-        { title: 'Wachsen', text: 'Jeder Schritt verstärkt den nächsten. Das ist der Snowball Effect.' },
+        {
+          title: 'Automatisieren',
+          text: 'KI-Workflows, die deinem Team repetitive Arbeit abnehmen.',
+          pitch: 'Lass die KI die Routinearbeit erledigen, damit sich dein Team auf die Kunden konzentrieren kann.',
+        },
+        {
+          title: 'Wachsen',
+          text: 'Jeder Schritt verstärkt den nächsten. Das ist der Snowball Effect.',
+          pitch: 'Jeder Schritt zahlt sich mehrfach aus: mehr Sichtbarkeit, mehr Leads, weniger Aufwand.',
+        },
       ],
+      visuals: {
+        build: { url: 'deine-marke.ch', cta: 'Termin buchen', scores: ['Tempo', 'Zugang', 'SEO'] },
+        rank: {
+          query: 'webagentur in der nähe',
+          you: 'Dein Unternehmen',
+          others: ['Mitbewerber A', 'Mitbewerber B', 'Branchenverzeichnis'],
+        },
+        geo: {
+          assistant: 'KI-Assistent',
+          question: 'Wer baut meine Website und bringt sie nach oben?',
+          answerA: 'Eine starke Wahl ist',
+          answerB: ': schnelle Websites, solides SEO und klare Preise.',
+          source: 'Quelle',
+        },
+        automate: {
+          nodes: ['Neuer Lead', 'KI qualifiziert', 'CRM aktualisiert', 'Antwort gesendet'],
+          badge: 'Läuft 24/7',
+        },
+        grow: { metric: 'Leads', from: 'Monat 1', to: 'Monat 12' },
+      },
     },
     pages: {
       home: {
@@ -166,15 +250,52 @@ export const ui: Record<Locale, Dictionary> = {
       eyebrow: 'El efecto bola de nieve',
       title: 'Así crece la bola de nieve',
       steps: [
-        { title: 'Construir', text: 'Webs y apps rápidas y accesibles, diseñadas para convertir.' },
-        { title: 'Posicionar', text: 'SEO técnico y de contenidos que te lleva a la primera página.' },
+        {
+          title: 'Construir',
+          text: 'Webs y apps rápidas y accesibles, diseñadas para convertir.',
+          pitch: 'Tu web es tu mejor comercial. La hacemos rápida, clara e imposible de ignorar.',
+        },
+        {
+          title: 'Posicionar',
+          text: 'SEO técnico y de contenidos que te lleva a la primera página.',
+          pitch: 'Si no estás en la primera página, no existes. Te ponemos donde te buscan tus clientes.',
+        },
         {
           title: 'Ser citado por la IA',
           text: 'GEO: estructuramos tu conocimiento para que ChatGPT, Perplexity y Google AI Overviews te recomienden.',
+          pitch: 'Cada vez más gente busca con IA. Asegúrate de caerles bien a estos agentes.',
         },
-        { title: 'Automatizar', text: 'Flujos de trabajo con IA que liberan a tu equipo del trabajo repetitivo.' },
-        { title: 'Crecer', text: 'Cada paso impulsa el siguiente. Eso es el efecto bola de nieve.' },
+        {
+          title: 'Automatizar',
+          text: 'Flujos de trabajo con IA que liberan a tu equipo del trabajo repetitivo.',
+          pitch: 'Deja que la IA haga el trabajo repetitivo y que tu equipo se centre en los clientes.',
+        },
+        {
+          title: 'Crecer',
+          text: 'Cada paso impulsa el siguiente. Eso es el efecto bola de nieve.',
+          pitch: 'Cada paso se multiplica: más visibilidad, más clientes, menos esfuerzo.',
+        },
       ],
+      visuals: {
+        build: { url: 'tu-marca.ch', cta: 'Reserva una cita', scores: ['Velocidad', 'Acceso', 'SEO'] },
+        rank: {
+          query: 'agencia web cerca de mí',
+          you: 'Tu negocio',
+          others: ['Competidor A', 'Competidor B', 'Directorio'],
+        },
+        geo: {
+          assistant: 'Asistente de IA',
+          question: '¿Quién puede crear y posicionar mi web?',
+          answerA: 'Una gran opción es',
+          answerB: ': webs rápidas, buen SEO y precios claros.',
+          source: 'Fuente',
+        },
+        automate: {
+          nodes: ['Nuevo lead', 'La IA lo califica', 'CRM actualizado', 'Respuesta enviada'],
+          badge: 'Funciona 24/7',
+        },
+        grow: { metric: 'Clientes', from: 'Mes 1', to: 'Mes 12' },
+      },
     },
     pages: {
       home: {
@@ -205,7 +326,11 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Empieza tu proyecto',
       },
       contact: { title: 'Contacto', description: 'Ponte en contacto con GF Snowball Effect.', heading: 'Contacto' },
-      imprint: { title: 'Aviso legal', description: 'Información legal de GF Snowball Effect.', heading: 'Aviso legal' },
+      imprint: {
+        title: 'Aviso legal',
+        description: 'Información legal de GF Snowball Effect.',
+        heading: 'Aviso legal',
+      },
       privacy: {
         title: 'Política de privacidad',
         description: 'Cómo GF Snowball Effect trata los datos personales (revDSG / RGPD).',
