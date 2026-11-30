@@ -10,4 +10,6 @@ export const site = {
   themeColor: '#050F24',
   /** Public profiles for `sameAs` (task T-5). */
   sameAs: [] as string[],
+  /** Calendly event link shown after the wizard (task T-7). Empty hides the booking CTA. */
+  calendlyUrl: '' as string,
 } as const;
