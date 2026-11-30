@@ -111,8 +111,8 @@ The wizard posts to `/api/lead/`, which emails the brief through [Resend](https:
 | Variable | Value |
 |---|---|
 | `RESEND_API_KEY` | Resend API key with sending access |
-| `LEAD_TO_EMAIL` | Inbox that receives the briefs |
-| `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain. Until `gf-snowball-effect.ch` is verified: `GF Snowball Effect <onboarding@resend.dev>` (delivers only to your own Resend address, so no auto-reply to prospects yet) |
+| `LEAD_TO_EMAIL` | Inbox that receives the briefs (`hello@gf-snowball-effect.ch`, read in the Resend receiving inbox) |
+| `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain: `GF Snowball Effect <hello@gf-snowball-effect.ch>`. The test sender `onboarding@resend.dev` only delivers to your own Resend address, so prospects get no auto-reply with it |
 
 Env var changes apply from the next deployment. See `.env.example`.
 
