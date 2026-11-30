@@ -30,7 +30,10 @@ export interface Snowball {
   setProgress(value: number): void;
   setPointer(x: number, y: number): void;
   dispose(): void;
-  /** Sphere centre and radius in CSS pixels, relative to the canvas. */
+  /**
+   * Sphere centre and fully grown radius in CSS pixels, relative to the canvas.
+   * The radius ignores scroll growth so overlays sized from it never reflow mid-scroll.
+   */
   anchor(): { x: number; y: number; r: number };
   /** Debug snapshot: draw calls and a PNG of the current frame. */
   debug(): { calls: number; frame: string };
@@ -221,6 +224,10 @@ function buildNetwork(count: number, rand: () => number) {
   return { positions, reveal, colors, sizes, edges };
 }
 
+/** The sphere grows from MIN_SCALE (hero) to MAX_SCALE (end of the story). */
+const MIN_SCALE = 0.74;
+const MAX_SCALE = 0.92;
+
 export function createSnowball({ canvas, tier, reducedMotion }: SnowballOptions): Snowball {
   const rand = mulberry32(42);
   const pixelRatio = Math.min(window.devicePixelRatio, tier === 'high' ? 2 : 1.25);
@@ -358,7 +365,7 @@ export function createSnowball({ canvas, tier, reducedMotion }: SnowballOptions)
     stage.rotation.x = pointer.y * 0.15;
     stage.rotation.y = pointer.x * 0.25;
 
-    const scale = 0.74 + progress * 0.18;
+    const scale = MIN_SCALE + progress * (MAX_SCALE - MIN_SCALE);
     group.scale.setScalar(scale);
     stage.position.x = wide ? Math.min(2.7, 0.75 * camera.aspect + 0.95) : 0;
     stage.position.y = wide ? 0 : 1.9;
@@ -386,12 +393,12 @@ export function createSnowball({ canvas, tier, reducedMotion }: SnowballOptions)
       const v = stage.position.clone().project(camera);
       const { clientWidth: w, clientHeight: h } = canvas;
       const halfHeight = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
-      return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, r: ((RADIUS * group.scale.x) / halfHeight) * (h / 2) };
+      return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, r: ((RADIUS * MAX_SCALE) / halfHeight) * (h / 2) };
     },
     debug() {
       progress = targetProgress;
       uniforms.uProgress.value = progress;
-      group.scale.setScalar(0.74 + progress * 0.18);
+      group.scale.setScalar(MIN_SCALE + progress * (MAX_SCALE - MIN_SCALE));
       renderer.render(scene, camera);
       return { calls: renderer.info.render.calls, frame: canvas.toDataURL('image/png') };
     },
