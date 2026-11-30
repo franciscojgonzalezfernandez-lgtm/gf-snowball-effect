@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { pathFor } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import { servicePath, services, servicesShared } from '../../i18n/services';
+import { projectIds, projectMeta, projectPath, projects, workShared, type ProjectId } from '../../i18n/work';
+import ServiceCta from '../services/ServiceCta.astro';
+import { projectImages } from '../../assets/work';
+import ProjectCover from './ProjectCover.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  locale: Locale;
+  id: ProjectId;
+}
+
+const { locale, id } = Astro.props;
+const t = ui[locale];
+const s = workShared[locale];
+const meta = projectMeta[id];
+const c = projects[locale][id];
+const next = projectIds[(projectIds.indexOf(id) + 1) % projectIds.length]!;
+
+/** Screenshots beyond the cover, in display order. */
+const gallery = (['calendar', 'admin', 'emails', 'mobile'] as const)
+  .map((key) => ({ key, src: projectImages[id][key], alt: c.alts[key] ?? '' }))
+  .filter((g) => g.src);
+const external = { target: '_blank', rel: 'noopener' } as const;
+---
+
+<nav aria-label={servicesShared[locale].breadcrumb} class="pt-10 text-sm text-muted">
+  <ol class="flex flex-wrap gap-2">
+    <li><a href={pathFor('home', locale)} class="hover:text-ink">{servicesShared[locale].breadcrumbHome}</a></li>
+    <li aria-hidden="true">/</li>
+    <li><a href={pathFor('work', locale)} class="hover:text-ink">{t.nav.work}</a></li>
+    <li aria-hidden="true">/</li>
+    <li><span aria-current="page" class="text-ink">{meta.name}</span></li>
+  </ol>
+</nav>
+
+<header class="pt-10">
+  <div class="flex flex-wrap items-center gap-3 text-xs text-muted">
+    <StatusBadge status={meta.status} locale={locale} />
+    <span>{c.industry}</span>
+  </div>
+  <h1 class="mt-5 font-display text-5xl font-semibold tracking-tight text-balance sm:text-7xl">{meta.name}</h1>
+  <p class="mt-4 max-w-3xl font-display text-xl text-balance text-ink/90 sm:text-2xl">{c.tagline}</p>
+</header>
+
+<ProjectCover id={id} locale={locale} priority sizes="(min-width: 1152px) 1104px, 100vw" class="mt-12" />
+
+<div class="mt-12 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+  <p class="text-lg text-pretty text-muted" data-summary>{c.summary}</p>
+
+  <aside aria-label={s.labels.facts}>
+    <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm" data-facts>
+      <dt class="text-muted">{s.labels.client}</dt>
+      <dd>{c.client}</dd>
+      <dt class="text-muted">{s.labels.industry}</dt>
+      <dd>{c.industry}</dd>
+      <dt class="text-muted">{s.labels.year}</dt>
+      <dd>{meta.year}</dd>
+      <dt class="text-muted">{s.labels.services}</dt>
+      <dd>
+        <ul class="flex flex-wrap gap-x-3 gap-y-1">
+          {
+            meta.services.map((sid) => (
+              <li>
+                <a href={servicePath(sid, locale)} class="text-cyan underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan">
+                  {services[locale][sid].name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </dl>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={meta.url}
+        {...external}
+        class="rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-deep transition hover:bg-ink"
+        data-visit
+      >
+        {s.labels.visit} <span aria-hidden="true">↗</span>
+      </a>
+      {
+        meta.repo && (
+          <a
+            href={meta.repo}
+            {...external}
+            class="rounded-full border border-muted/30 px-5 py-2.5 text-sm transition-colors hover:border-ink"
+            data-repo
+          >
+            {s.labels.code} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </aside>
+</div>
+
+<section class="mt-20" aria-labelledby="results-title">
+  <h2 id="results-title" class="font-display text-3xl font-semibold">{s.labels.results}</h2>
+  <dl class="mt-8 grid gap-px overflow-hidden rounded-3xl border border-muted/20 bg-muted/20 sm:grid-cols-2 lg:grid-cols-4" data-results>
+    {
+      c.results.map((r) => (
+        <div class="flex flex-col-reverse justify-end gap-3 bg-deep p-6">
+          <dt class="text-sm text-muted">{r.label}</dt>
+          <dd class="font-display text-4xl font-semibold text-cyan tabular-nums">{r.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section class="mt-20 max-w-3xl" aria-labelledby="challenge-title">
+  <h2 id="challenge-title" class="font-display text-3xl font-semibold">{s.labels.challenge}</h2>
+  <p class="mt-4 text-lg text-pretty text-muted">{c.challenge}</p>
+</section>
+
+<section class="mt-20" aria-labelledby="approach-title">
+  <h2 id="approach-title" class="font-display text-3xl font-semibold">{s.labels.approach}</h2>
+  <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+    {
+      c.approach.map((a, i) => (
+        <li class="rounded-3xl border border-muted/20 bg-navy/30 p-6">
+          <span class="font-mono text-xs text-cyan">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 font-display text-xl font-semibold">{a.title}</h3>
+          <p class="mt-2 text-muted">{a.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+{
+  gallery.length > 0 && (
+    <section class="mt-20" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="font-display text-3xl font-semibold">
+        {s.labels.gallery}
+      </h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2" data-gallery>
+        {gallery.map((g, i) => (
+          <li class:list={[gallery.length % 2 === 1 && i === gallery.length - 1 && 'md:col-span-2']}>
+            <figure>
+              <Image
+                src={g.src!}
+                alt={g.alt}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                class:list={[
+                  'w-full rounded-2xl border border-muted/20 bg-navy',
+                  g.key === 'mobile' && 'mx-auto max-w-xs',
+                ]}
+              />
+              <figcaption class="mt-3 text-sm text-muted">{g.alt}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<section class="mt-20" aria-labelledby="stack-title">
+  <h2 id="stack-title" class="font-display text-2xl font-semibold">{s.labels.stack}</h2>
+  <ul class="mt-6 flex flex-wrap gap-2" data-stack>
+    {meta.stack.map((tech) => <li class="rounded-full border border-muted/30 px-3 py-1.5 font-mono text-xs">{tech}</li>)}
+  </ul>
+</section>
+
+<a
+  href={projectPath(next, locale)}
+  class="group mt-24 flex items-end justify-between gap-6 border-y border-muted/20 py-10"
+  data-next
+>
+  <span>
+    <span class="block text-xs tracking-[0.35em] text-cyan uppercase">{s.labels.next}</span>
+    <span class="mt-3 block font-display text-3xl font-semibold sm:text-5xl">{projectMeta[next].name}</span>
+  </span>
+  <span class="text-3xl text-cyan transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+</a>
+
+<ServiceCta locale={locale} copy={s.cta} />

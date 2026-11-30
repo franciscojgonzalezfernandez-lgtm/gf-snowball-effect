@@ -1,0 +1,51 @@
+---
+import type { Locale } from '../../i18n/config';
+import { projectMeta, projectPath, projects, workShared, type ProjectId } from '../../i18n/work';
+import ProjectCover from './ProjectCover.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  id: ProjectId;
+  locale: Locale;
+  /** Heading level inside the card (h2 on the overview, h3 in "related work"). */
+  level?: 2 | 3;
+  sizes?: string;
+}
+
+const { id, locale, level = 2, sizes } = Astro.props;
+const meta = projectMeta[id];
+const c = projects[locale][id];
+const s = workShared[locale];
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<article class="project-card group relative flex flex-col" data-project={id}>
+  <ProjectCover id={id} locale={locale} sizes={sizes} class="transition-colors group-hover:border-cyan/60" />
+  <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
+    <StatusBadge status={meta.status} locale={locale} />
+    <span>{c.industry}</span>
+    <span aria-hidden="true">·</span>
+    <span>{meta.year}</span>
+  </div>
+  <Heading class="mt-3 font-display text-2xl font-semibold sm:text-3xl">
+    <a href={projectPath(id, locale)} class="after:absolute after:inset-0">{meta.name}</a>
+  </Heading>
+  <p class="mt-2 text-muted">{c.tagline}</p>
+  <p class="mt-4 text-sm text-cyan" aria-hidden="true">
+    {s.overview.cardCta} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+  </p>
+</article>
+
+<style>
+  .project-card:focus-within :global(.project-cover) {
+    border-color: var(--color-cyan);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card :global(.project-cover img) {
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .project-card:hover :global(.project-cover img) {
+      transform: scale(1.03);
+    }
+  }
+</style>

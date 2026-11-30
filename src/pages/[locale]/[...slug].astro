@@ -10,6 +10,12 @@ import ServicesOverview from '../../components/services/ServicesOverview.astro';
 import ServiceDetail from '../../components/services/ServiceDetail.astro';
 import { serviceAlternates, serviceIds, serviceSlug, services, type ServiceId } from '../../i18n/services';
 import { serviceDetailSchema, servicesOverviewSchema } from '../../lib/seo/services';
+import { getImage } from 'astro:assets';
+import WorkOverview from '../../components/work/WorkOverview.astro';
+import CaseStudy from '../../components/work/CaseStudy.astro';
+import { projectAlternates, projectIds, projectMeta, projects, type ProjectId } from '../../i18n/work';
+import { caseStudySchema, workOverviewSchema } from '../../lib/seo/work';
+import { projectImages } from '../../assets/work';
 
 /**
  * One static page per (locale × route key) with localized slugs, plus one page per service
@@ -24,12 +30,18 @@ export function getStaticPaths() {
       params: { locale, slug: `${routes.services[locale]}/${serviceSlug(service, locale)}` },
       props: { routeKey: 'services' as const, service },
     })),
+    ...projectIds.map((project) => ({
+      params: { locale, slug: `${routes.work[locale]}/${project}` },
+      props: { routeKey: 'work' as const, project },
+    })),
   ]);
 }
 
 const locale = Astro.params.locale as Locale;
-const { routeKey, service } = Astro.props as { routeKey: RouteKey; service?: ServiceId };
+const { routeKey, service, project } = Astro.props as { routeKey: RouteKey; service?: ServiceId; project?: ProjectId };
 const t = ui[locale];
+const cover = project && projectImages[project].cover;
+const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
 ---
 
 {
@@ -43,6 +55,22 @@ const t = ui[locale];
       schema={serviceDetailSchema(service, locale)}
     >
       <ServiceDetail locale={locale} id={service} />
+    </BaseLayout>
+  ) : project ? (
+    <BaseLayout
+      locale={locale}
+      routeKey="work"
+      title={projects[locale][project].title}
+      description={projects[locale][project].description}
+      alternates={projectAlternates(project)}
+      schema={caseStudySchema(project, locale, coverUrl)}
+      ogImage={coverUrl}
+    >
+      <CaseStudy locale={locale} id={project} />
+    </BaseLayout>
+  ) : routeKey === 'work' ? (
+    <BaseLayout locale={locale} routeKey="work" schema={workOverviewSchema(locale)}>
+      <WorkOverview locale={locale} />
     </BaseLayout>
   ) : routeKey === 'services' ? (
     <BaseLayout locale={locale} routeKey="services" schema={servicesOverviewSchema(locale)}>

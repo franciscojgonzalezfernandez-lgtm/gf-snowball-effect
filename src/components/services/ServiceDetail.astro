@@ -6,6 +6,8 @@ import { serviceIds, servicePath, serviceSlug, services, servicesShared, type Se
 import PriceTag from './PriceTag.astro';
 import ProcessSteps from './ProcessSteps.astro';
 import ServiceCta from './ServiceCta.astro';
+import ProjectCard from '../work/ProjectCard.astro';
+import { projectsFor, workShared } from '../../i18n/work';
 
 interface Props {
   locale: Locale;
@@ -16,6 +18,7 @@ const { locale, id } = Astro.props;
 const t = ui[locale];
 const s = servicesShared[locale];
 const c = services[locale][id];
+const related = projectsFor(id).slice(0, 2);
 const startHref = `${pathFor('start', locale)}?service=${serviceSlug(id, locale)}`;
 ---
 
@@ -112,6 +115,23 @@ const startHref = `${pathFor('start', locale)}?service=${serviceSlug(id, locale)
     }
   </div>
 </section>
+
+{
+  related.length > 0 && (
+    <section class="mt-24" aria-labelledby="related-title">
+      <h2 id="related-title" class="font-display text-3xl font-semibold">
+        {workShared[locale].labels.related}
+      </h2>
+      <ul class="mt-8 grid gap-8 md:grid-cols-2" data-related-work>
+        {related.map((p) => (
+          <li>
+            <ProjectCard id={p} locale={locale} level={3} sizes="(min-width: 768px) 50vw, 100vw" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 <section class="mt-24" aria-labelledby="others-title">
   <h2 id="others-title" class="font-display text-2xl font-semibold">{s.sections.others}</h2>
