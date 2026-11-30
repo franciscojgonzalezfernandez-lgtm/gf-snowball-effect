@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor, routeKeys } from '../src/i18n/routes';
 
-const SITE = 'https://gfsnowballeffect.ch';
+const SITE = 'https://gf-snowball-effect.ch';
 
 test.skip(({ isMobile }) => isMobile, 'static files, run once');
 

@@ -13,7 +13,7 @@ The website of **GF Snowball Effect**, a Swiss digital agency for web & app deve
 ![Vercel](https://img.shields.io/badge/deployed%20on-Vercel-000?logo=vercel)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
 
-🌐 [gfsnowballeffect.ch](https://gfsnowballeffect.ch) · 🇬🇧 English · 🇩🇪 Deutsch · 🇪🇸 Español
+🌐 [gf-snowball-effect.ch](https://gf-snowball-effect.ch) · 🇬🇧 English · 🇩🇪 Deutsch · 🇪🇸 Español
 
 </div>
 
@@ -87,7 +87,7 @@ src/
 └─ site.ts           # brand/entity data shared by SEO and structured data
 docs/
 ├─ PRD.md            # product requirements
-└─ domain-study.md   # why gfsnowballeffect.ch
+└─ domain-study.md   # why gf-snowball-effect.ch
 ```
 
 ## 🔄 CI/CD
@@ -112,7 +112,7 @@ The wizard posts to `/api/lead/`, which emails the brief through [Resend](https:
 |---|---|
 | `RESEND_API_KEY` | Resend API key with sending access |
 | `LEAD_TO_EMAIL` | Inbox that receives the briefs |
-| `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain. Until `gfsnowballeffect.ch` is verified: `GF Snowball Effect <onboarding@resend.dev>` (delivers only to your own Resend address, so no auto-reply to prospects yet) |
+| `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain. Until `gf-snowball-effect.ch` is verified: `GF Snowball Effect <onboarding@resend.dev>` (delivers only to your own Resend address, so no auto-reply to prospects yet) |
 
 Env var changes apply from the next deployment. See `.env.example`.
 

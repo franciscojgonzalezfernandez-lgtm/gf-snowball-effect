@@ -23,4 +23,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://gfsnowballeffect.ch/sitemap-index.xml
+Sitemap: https://gf-snowball-effect.ch/sitemap-index.xml

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Product** | Agency portal for Gonzalez Fernandez Snowball Effect — **gfsnowballeffect.ch** |
+| **Product** | Agency portal for Gonzalez Fernandez Snowball Effect — **gf-snowball-effect.ch** |
 | **Owner** | Javi González Fernández (founder) |
 | **Status** | Draft v0.2 — 2026-11-29 |
 | **Legal seat / market** | Switzerland · primary market DACH (CH/DE/AT), secondary Spain + international |
@@ -267,16 +267,16 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | 2026-11-29 | 6 services, each with "from CHF X" indicative price; final price only after scope review |
 | 2026-11-29 | Real case studies with metrics available for launch |
 | 2026-11-29 | Calendly booking CTA after wizard submission |
-| 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |
+| 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email) — **superseded 2026-11-30: bought `gf-snowball-effect.ch`** (Vercel registrar); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |
 
 ## 16. Pending tasks
 
 | ID | Task | Owner | Due |
 |---|---|---|---|
-| **T-1** | ✅ **Decided: `gfsnowballeffect.ch`** (site + email); buy `gfsnowballeffect.com` as defensive 301. See [domain-study.md](domain-study.md). Original scope: **Domain study & decision.** Compare candidates keeping the company name (e.g. `itsnowballeffect.ch`, `itsnowballeffect.com`, `gfsnowballeffect.ch/.com`, `snowballeffect.ch`). Criteria: brand match, `.ch` local trust/ranking signal for Swiss SERPs vs `.com` neutrality for DE/AT/ES/international, availability + price, length/spelling ("IT" prefix readability), trademark conflicts, email deliverability. Recommendation: one primary domain with `/en /de /es` paths, others 301 → primary. Buy via Vercel at first deploy. | Javi + Claude | Before M0 deploy |
+| **T-1** | ✅ **Bought `gf-snowball-effect.ch`** on 2026-11-30 (Vercel registrar, attached to the Vercel project with `www` → apex 301). Originally decided `gfsnowballeffect.ch`; defensive `.com` still optional. See [domain-study.md](domain-study.md). Original scope: **Domain study & decision.** Compare candidates keeping the company name (e.g. `itsnowballeffect.ch`, `itsnowballeffect.com`, `gfsnowballeffect.ch/.com`, `snowballeffect.ch`). Criteria: brand match, `.ch` local trust/ranking signal for Swiss SERPs vs `.com` neutrality for DE/AT/ES/international, availability + price, length/spelling ("IT" prefix readability), trademark conflicts, email deliverability. Recommendation: one primary domain with `/en /de /es` paths, others 301 → primary. Buy via Vercel at first deploy. | Javi + Claude | Before M0 deploy |
 | **T-2** | **Pricing research.** Benchmark Swiss/DACH market rates per service (agency + freelancer day rates, package prices) and set "from CHF X" values per service. | Javi + Claude | Before M2 |
 | **T-3** | **Logo vectorization.** Recreate raster logo as SVG lockup, icon-only sphere, mono variants, favicon/app icons; export node coordinates for the WebGL sphere. | Claude | M1 |
 | **T-4** | **Case studies intake.** Per case: client, permission, challenge, solution, stack, metrics (before/after + period), testimonial, images. | Javi | Before M5 |
 | **T-5** | **Founder assets.** Professional portrait photos, short + long bio (3 locales), credentials, LinkedIn/GitHub/other `sameAs` profiles. Placeholder until available. | Javi | Before M2 |
-| **T-6** | **Email setup.** Choose sender (e.g. `hello@<domain>`) and lead inbox once T-1 is done; configure Resend domain (SPF/DKIM/DMARC). | Javi + Claude | M3 (after T-1) |
+| **T-6** | **Email setup.** ✅ Resend domain `gf-snowball-effect.ch` created (eu-west-1) and DKIM/SPF/DMARC (`p=none`) records written to Vercel DNS on 2026-11-30; verification completes once the `.ch` delegation propagates. ✅ Domain-scoped SMTP key for sending as `hello@gf-snowball-effect.ch` (in local `.env`). ⏳ **Pending:** (1) set `LEAD_FROM_EMAIL=GF Snowball Effect <hello@gf-snowball-effect.ch>` once verified; (2) **switch `LEAD_TO_EMAIL` from the founder's personal inbox to `hello@gf-snowball-effect.ch`** once that address can receive mail (mailbox or forwarding); (3) set the three vars in Vercel (Production + Preview); (4) tighten DMARC to `quarantine` after a few weeks of clean reports. | Javi + Claude | M3 |
 | **T-7** | **Calendly.** Create event type ("Discovery call", 30 min), connect calendar, share public link. | Javi | M3 |
