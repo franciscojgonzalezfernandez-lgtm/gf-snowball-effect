@@ -265,6 +265,7 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | 2026-11-29 | Legal seat Switzerland; primary market DACH; x-default EN; currency CHF |
 | 2026-11-29 | German uses informal *du* |
 | 2026-11-29 | 6 services, each with "from CHF X" indicative price; final price only after scope review |
+| 2026-11-30 | T-2 pricing: mid-market "from" prices (see §16 T-2); service pages live at `/{locale}/{services}/{slug}/` |
 | 2026-11-29 | Real case studies with metrics available for launch |
 | 2026-11-29 | Calendly booking CTA after wizard submission |
 | 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email) — **superseded 2026-11-30: bought `gf-snowball-effect.ch`** (Vercel registrar); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |
@@ -274,7 +275,7 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | ID | Task | Owner | Due |
 |---|---|---|---|
 | **T-1** | ✅ **Bought `gf-snowball-effect.ch`** on 2026-11-30 (Vercel registrar, attached to the Vercel project with `www` → apex 301). Originally decided `gfsnowballeffect.ch`; defensive `.com` still optional. See [domain-study.md](domain-study.md). Original scope: **Domain study & decision.** Compare candidates keeping the company name (e.g. `itsnowballeffect.ch`, `itsnowballeffect.com`, `gfsnowballeffect.ch/.com`, `snowballeffect.ch`). Criteria: brand match, `.ch` local trust/ranking signal for Swiss SERPs vs `.com` neutrality for DE/AT/ES/international, availability + price, length/spelling ("IT" prefix readability), trademark conflicts, email deliverability. Recommendation: one primary domain with `/en /de /es` paths, others 301 → primary. Buy via Vercel at first deploy. | Javi + Claude | Before M0 deploy |
-| **T-2** | **Pricing research.** Benchmark Swiss/DACH market rates per service (agency + freelancer day rates, package prices) and set "from CHF X" values per service. | Javi + Claude | Before M2 |
+| **T-2** | ✅ **Decided (2026-11-30): mid-market level**, excl. VAT: Web from CHF 4,900/project · SEO from CHF 900/month · GEO audit from CHF 1,500 · Digital marketing from CHF 900/month + ad spend · AI automation from CHF 2,500/workflow · IT consulting from CHF 160/hour. Benchmarks (Swiss vendor guides): KMU site CHF 2.5k–12k; SEO CHF 500–5k/month; GEO audit CHF 1.4k–2.5k; AI workflow CHF 1.5k–8k; senior consulting CHF 140–250/h. Source of truth: `src/i18n/services.ts`. | Javi + Claude | Before M2 |
 | **T-3** | **Logo vectorization.** Recreate raster logo as SVG lockup, icon-only sphere, mono variants, favicon/app icons; export node coordinates for the WebGL sphere. | Claude | M1 |
 | **T-4** | **Case studies intake.** Per case: client, permission, challenge, solution, stack, metrics (before/after + period), testimonial, images. | Javi | Before M5 |
 | **T-5** | **Founder assets.** Professional portrait photos, short + long bio (3 locales), credentials, LinkedIn/GitHub/other `sameAs` profiles. Placeholder until available. | Javi | Before M2 |

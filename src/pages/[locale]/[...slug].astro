@@ -6,20 +6,49 @@ import { ui } from '../../i18n/ui';
 import { wizard } from '../../i18n/wizard';
 import Wizard from '../../islands/Wizard';
 import { site } from '../../site';
+import ServicesOverview from '../../components/services/ServicesOverview.astro';
+import ServiceDetail from '../../components/services/ServiceDetail.astro';
+import { serviceAlternates, serviceIds, serviceSlug, services, type ServiceId } from '../../i18n/services';
+import { serviceDetailSchema, servicesOverviewSchema } from '../../lib/seo/services';
 
-/** One static page per (locale × route key) with localized slugs. Views are filled in from M2. */
+/**
+ * One static page per (locale × route key) with localized slugs, plus one page per service
+ * under the localized services segment (/de/leistungen/seo/).
+ */
 export function getStaticPaths() {
-  return locales.flatMap((locale) =>
-    routeKeys
+  return locales.flatMap((locale) => [
+    ...routeKeys
       .filter((key) => key !== 'home')
       .map((key) => ({ params: { locale, slug: routes[key][locale] }, props: { routeKey: key } })),
-  );
+    ...serviceIds.map((service) => ({
+      params: { locale, slug: `${routes.services[locale]}/${serviceSlug(service, locale)}` },
+      props: { routeKey: 'services' as const, service },
+    })),
+  ]);
 }
 
 const locale = Astro.params.locale as Locale;
-const { routeKey } = Astro.props as { routeKey: RouteKey };
+const { routeKey, service } = Astro.props as { routeKey: RouteKey; service?: ServiceId };
 const t = ui[locale];
 ---
+
+{
+  service ? (
+    <BaseLayout
+      locale={locale}
+      routeKey="services"
+      title={services[locale][service].title}
+      description={services[locale][service].description}
+      alternates={serviceAlternates(service)}
+      schema={serviceDetailSchema(service, locale)}
+    >
+      <ServiceDetail locale={locale} id={service} />
+    </BaseLayout>
+  ) : routeKey === 'services' ? (
+    <BaseLayout locale={locale} routeKey="services" schema={servicesOverviewSchema(locale)}>
+      <ServicesOverview locale={locale} />
+    </BaseLayout>
+  ) : (
 
 <BaseLayout locale={locale} routeKey={routeKey}>
   <section class="py-20">
@@ -50,3 +79,5 @@ const t = ui[locale];
     }
   </section>
 </BaseLayout>
+  )
+}

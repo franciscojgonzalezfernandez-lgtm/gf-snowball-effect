@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../../i18n/config';
+import { formatChf, servicePrices, servicesShared, type ServiceId } from '../../i18n/services';
+
+interface Props {
+  id: ServiceId;
+  locale: Locale;
+  size?: 'sm' | 'lg';
+}
+
+const { id, locale, size = 'sm' } = Astro.props;
+const { amount, unit } = servicePrices[id];
+const p = servicesShared[locale].price;
+---
+
+<p class="price-tag flex flex-wrap items-baseline gap-x-2" data-price={amount}>
+  <span class="text-xs tracking-[0.25em] text-muted uppercase">{p.from}</span>
+  <strong
+    class:list={['font-display font-semibold text-ink tabular-nums', size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-2xl']}
+  >
+    {formatChf(amount, locale)}
+  </strong>
+  <span class="text-sm text-muted">{p.units[unit]}</span>
+</p>

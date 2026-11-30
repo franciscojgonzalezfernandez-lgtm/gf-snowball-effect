@@ -58,7 +58,8 @@ test.describe('every localized page', () => {
         );
 
         await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', localeMeta[locale].ogLocale);
-        const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+        // The organization graph comes first; pages may add more (Service, FAQPage…).
+        const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}');
         expect(jsonLd['@type']).toBe('ProfessionalService');
         expect(jsonLd.url).toBe(SITE);
       });

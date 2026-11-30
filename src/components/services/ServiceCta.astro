@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../i18n/config';
+import { pathFor } from '../../i18n/routes';
+import { serviceSlug, servicesShared, type ServiceId } from '../../i18n/services';
+
+interface Props {
+  locale: Locale;
+  /** Pre-selects this service in the wizard (`?service=`). */
+  service?: ServiceId;
+}
+
+const { locale, service } = Astro.props;
+const s = servicesShared[locale];
+const href = pathFor('start', locale) + (service ? `?service=${serviceSlug(service, locale)}` : '');
+---
+
+<section
+  class="relative isolate mt-24 mb-8 overflow-hidden rounded-3xl border border-muted/20 bg-navy/50 px-6 py-12 text-center sm:px-12 sm:py-16"
+  aria-labelledby="cta-title"
+>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40rem_20rem_at_50%_0%,color-mix(in_oklab,var(--color-blue)_30%,transparent),transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <h2 id="cta-title" class="font-display text-3xl font-semibold text-balance sm:text-4xl">{s.cta.title}</h2>
+  <p class="mx-auto mt-4 max-w-xl text-muted">{s.cta.text}</p>
+  <a
+    href={href}
+    class="mt-8 inline-block rounded-full bg-cyan px-8 py-4 font-medium text-deep transition hover:bg-ink"
+    data-service-cta
+  >
+    {s.cta.button}
+  </a>
+</section>
