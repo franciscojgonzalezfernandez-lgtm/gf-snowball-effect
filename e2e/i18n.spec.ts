@@ -79,7 +79,8 @@ test('language switcher keeps the equivalent page', async ({ page }) => {
 test('no broken internal links from any home page', async ({ page, request }) => {
   const hrefs = new Set<string>();
   for (const locale of locales) {
-    await page.goto(pathFor('home', locale));
+    // Links are static HTML: no need to wait for the 3D scene to load.
+    await page.goto(pathFor('home', locale), { waitUntil: 'domcontentloaded' });
     for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
       hrefs.add(href.split('#')[0]!);
     }
