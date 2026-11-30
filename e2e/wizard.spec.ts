@@ -161,7 +161,7 @@ test.describe('project wizard', () => {
     });
     await fillWizard(page);
     await page.getByRole('button', { name: t.submit }).click();
-    await expect(page.getByRole('alert')).toContainText('hello@gfsnowballeffect.ch');
+    await expect(page.getByRole('alert')).toContainText('hello@gf-snowball-effect.ch');
     await page.getByRole('button', { name: t.submit }).click();
     await heading(page, t.success.title);
   });

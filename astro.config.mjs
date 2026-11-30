@@ -9,7 +9,7 @@ import preact from '@astrojs/preact';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://gfsnowballeffect.ch',
+  site: 'https://gf-snowball-effect.ch',
   trailingSlash: 'always',
 
   // Static by default; only routes with `prerender = false` (root language redirect, /api/lead) become Vercel Functions.

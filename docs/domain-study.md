@@ -2,6 +2,8 @@
 
 _Date: 2026-11-29 · Status: **DECIDED** — primary domain `gfsnowballeffect.ch` (founder decision, also used for email)_
 
+> **Update 2026-11-30:** the domain actually bought is **`gf-snowball-effect.ch`** (hyphenated, Vercel registrar). The analysis below still applies; read `gfsnowballeffect` as `gf-snowball-effect`. Email: `hello@gf-snowball-effect.ch`, sent through Resend on the root domain (Resend's bounce/SPF records live on the `send.` subdomain, so the root MX stays free for a mailbox).
+
 ## 0. Decision & consequences
 
 - **Primary:** `https://gfsnowballeffect.ch/{en,de,es}/`; `www` → apex 301. Email `hello@gfsnowballeffect.ch`; Resend sends from `mail.gfsnowballeffect.ch`.

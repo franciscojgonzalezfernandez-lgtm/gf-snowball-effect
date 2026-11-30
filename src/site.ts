@@ -2,8 +2,8 @@
 export const site = {
   name: 'GF Snowball Effect',
   legalName: 'Gonzalez Fernandez Snowball Effect',
-  url: 'https://gfsnowballeffect.ch',
-  email: 'hello@gfsnowballeffect.ch',
+  url: 'https://gf-snowball-effect.ch',
+  email: 'hello@gf-snowball-effect.ch',
   founder: 'Javi González Fernández',
   country: 'CH',
   areaServed: ['CH', 'DE', 'AT', 'ES'],

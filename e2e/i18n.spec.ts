@@ -3,7 +3,7 @@ import { localeMeta, locales, negotiateLocale } from '../src/i18n/config';
 import { alternatesFor, pathFor, routeKeys } from '../src/i18n/routes';
 import { ui } from '../src/i18n/ui';
 
-const SITE = 'https://gfsnowballeffect.ch';
+const SITE = 'https://gf-snowball-effect.ch';
 
 test.describe('language negotiation (root redirect)', () => {
   test.skip(({ isMobile }) => isMobile, 'pure logic, run once');

@@ -1,4 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "git": { "deploymentEnabled": false }
+  "git": {
+    "deploymentEnabled": false
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gf-snowball-effect.ch"
+        }
+      ],
+      "destination": "https://gf-snowball-effect.ch/:path*",
+      "permanent": true
+    }
+  ]
 }
