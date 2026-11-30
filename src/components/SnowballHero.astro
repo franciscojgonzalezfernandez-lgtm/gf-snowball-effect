@@ -2,6 +2,7 @@
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
 import { ui } from '../i18n/ui';
+import StoryVisuals from './StoryVisuals.astro';
 
 interface Props {
   locale: Locale;
@@ -20,6 +21,10 @@ const t = ui[locale];
   <div class="pointer-events-none sticky top-0 -mb-[100dvh] h-dvh overflow-hidden" aria-hidden="true">
     <div class="snowball-glow absolute inset-0"></div>
     <canvas class="snowball-canvas absolute inset-0 size-full" data-snowball-canvas></canvas>
+  </div>
+  <!-- Own layer above the text, so on phones the card covers receded steps instead of sitting behind them. -->
+  <div class="pointer-events-none sticky top-0 z-10 -mb-[100dvh] h-dvh overflow-hidden" aria-hidden="true">
+    <StoryVisuals locale={locale} />
   </div>
 
   <section class="relative mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-6xl flex-col justify-center gap-8 px-4 pb-16 sm:px-6">
@@ -51,10 +56,12 @@ const t = ui[locale];
     <ol class="mt-6">
       {
         t.story.steps.map((step, i) => (
-          <li class="story-step flex min-h-[65vh] max-w-md flex-col justify-center" data-story-step>
+          <li class="story-step flex min-h-[65vh] max-w-md flex-col justify-end pb-[6vh] md:justify-center md:pb-0" data-story-step>
             <span class="font-mono text-sm text-cyan">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="mt-2 font-display text-3xl font-semibold sm:text-5xl">{step.title}</h3>
             <p class="mt-4 text-lg text-pretty text-muted">{step.text}</p>
+            {/* The pitch is shown visually inside the sphere (decorative layer). */}
+            <p class="sr-only">{step.pitch}</p>
           </li>
         ))
       }
