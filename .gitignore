@@ -24,6 +24,7 @@ pnpm-debug.log*
 .idea/
 .vercel
 .env*
+!.env.example
 
 # Playwright
 /test-results/

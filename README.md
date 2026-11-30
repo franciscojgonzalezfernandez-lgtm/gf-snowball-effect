@@ -104,6 +104,18 @@ All deployments go through [GitHub Actions](.github/workflows/ci-cd.yml):
 
 Required repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 
+### 📬 Lead emails (project wizard)
+
+The wizard posts to `/api/lead/`, which emails the brief through [Resend](https://resend.com). **Without these Vercel env vars (Production and Preview), every submission fails with `503 not_configured`:**
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | Resend API key with sending access |
+| `LEAD_TO_EMAIL` | Inbox that receives the briefs |
+| `LEAD_FROM_EMAIL` | Sender on a Resend-verified domain. Until `gfsnowballeffect.ch` is verified: `GF Snowball Effect <onboarding@resend.dev>` (delivers only to your own Resend address, so no auto-reply to prospects yet) |
+
+Env var changes apply from the next deployment. See `.env.example`.
+
 ## 🤝 Contributing
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`feat(i18n): …`, `fix(seo): …`), and a git hook checks them. See [CONTRIBUTING.md](CONTRIBUTING.md).
