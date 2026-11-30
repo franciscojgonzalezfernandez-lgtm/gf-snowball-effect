@@ -1,3 +1,4 @@
+import { getSecret } from 'astro:env/server';
 import type { Locale } from '../../i18n/config';
 import { wizard } from '../../i18n/wizard';
 import { site } from '../../site';
@@ -11,11 +12,12 @@ export type Mail = { to: string; subject: string; text: string; html: string; re
 
 export type MailConfig = { apiKey: string; from: string; to: string };
 
-export function mailConfig(env: Record<string, string | undefined> = process.env): MailConfig | null {
-  const apiKey = env.RESEND_API_KEY;
-  const to = env.LEAD_TO_EMAIL;
+/** Reads `.env` locally and Vercel env vars at runtime (astro:env, see astro.config.mjs). */
+export function mailConfig(): MailConfig | null {
+  const apiKey = getSecret('RESEND_API_KEY');
+  const to = getSecret('LEAD_TO_EMAIL');
   if (!apiKey || !to) return null;
-  return { apiKey, to, from: env.LEAD_FROM_EMAIL || `${site.name} <${site.email}>` };
+  return { apiKey, to, from: getSecret('LEAD_FROM_EMAIL') || `${site.name} <${site.email}>` };
 }
 
 export async function sendMail(config: MailConfig, mail: Mail): Promise<void> {
