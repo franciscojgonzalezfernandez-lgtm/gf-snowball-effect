@@ -52,7 +52,7 @@ const t = ui[locale];
     <ol class="mt-6">
       {
         t.story.steps.map((step) => (
-          <li class="story-step flex min-h-[65vh] max-w-md flex-col justify-end pb-[6vh] md:justify-center md:pb-0" data-story-step>
+          <li class="story-step flex max-w-md flex-col" data-story-step>
             <h3 class="font-display text-3xl font-semibold sm:text-5xl">{step.title}</h3>
             <p class="mt-4 text-lg text-pretty text-muted">{step.text}</p>
             {/* The pitch is shown visually inside the sphere (decorative layer). */}
@@ -76,9 +76,28 @@ const t = ui[locale];
       radial-gradient(30rem 30rem at 85% 40%, color-mix(in oklab, var(--color-cyan) 12%, transparent), transparent 70%);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (max-aspect-ratio: 21/20) {
     .snowball-glow {
       background: radial-gradient(28rem 28rem at 50% 28%, color-mix(in oklab, var(--color-blue) 24%, transparent), transparent 70%);
+    }
+  }
+
+  /*
+   * Narrow = phones and portrait tablets, matching scene.ts (sphere centred when the
+   * viewport aspect is <= 1.05). There the card sits above the text, so each step gets a
+   * full screen: the card shows with its text below it, and init.ts fades the card while
+   * text scrolls past it. Wide: text left, sphere and card right.
+   */
+  .story-step {
+    min-height: 65vh;
+    justify-content: center;
+  }
+
+  @media (max-width: 767px), (max-aspect-ratio: 21/20) {
+    .story-step {
+      min-height: 100svh;
+      justify-content: flex-end;
+      padding-bottom: 6vh;
     }
   }
 
@@ -92,7 +111,7 @@ const t = ui[locale];
   }
 
   /* On narrow screens the sphere sits behind the text: keep text legible. */
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (max-aspect-ratio: 21/20) {
     .snowball-canvas[data-ready] {
       opacity: 0.6;
     }

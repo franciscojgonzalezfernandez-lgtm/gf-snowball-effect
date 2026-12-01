@@ -80,6 +80,66 @@ test('the card does not cover the text of the step in view', async ({ page }) =>
   }
 });
 
+/**
+ * Scrolls through the whole hero + story in small steps and checks every frame, not just
+ * the moment a step is centred: no visible sphere card may sit over a heading, paragraph
+ * or link. (Checking only centred steps missed cards covering text mid-transition.)
+ */
+async function expectNoCardOverText(page: Page) {
+  // Dozens of scroll positions with software WebGL: allow 3× the default timeout.
+  test.slow();
+  await waitForScrub(page);
+  const end = await page.locator('[data-story]').evaluate((el) => el.getBoundingClientRect().bottom + window.scrollY);
+  const step = Math.round(page.viewportSize()!.height / 8);
+  for (let y = 0; y < end; y += step) {
+    await page.evaluate(async (top) => {
+      window.scrollTo({ top, behavior: 'instant' });
+      // Two frames: ScrollTrigger scrubs the cards on the next one.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }, y);
+    const hits = await page.evaluate(() => {
+      const stack = document.querySelector<HTMLElement>('[data-story-visuals]')!;
+      const stackOpacity = Number(getComputedStyle(stack).opacity);
+      const texts = [...document.querySelectorAll<HTMLElement>('[data-snowball] section :is(h1, h2, h3, p:not(.sr-only), a)')];
+      const found: string[] = [];
+      for (const card of document.querySelectorAll<HTMLElement>('[data-story-visual]')) {
+        const opacity = Number(getComputedStyle(card).opacity) * stackOpacity;
+        if (opacity < 0.05) continue;
+        const a = card.getBoundingClientRect();
+        for (const t of texts) {
+          const b = t.getBoundingClientRect();
+          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+            found.push(`${card.dataset.storyVisual} (opacity ${opacity.toFixed(2)}) over <${t.tagName.toLowerCase()}> "${t.textContent!.trim().slice(0, 30)}"`);
+          }
+        }
+      }
+      return found;
+    });
+    expect(hits, `at scrollY ${y}`).toEqual([]);
+  }
+}
+
+test('no card covers any text at any point of the scroll', async ({ page }) => {
+  await page.goto('/de/'); // German: longest words and texts
+  await expectNoCardOverText(page);
+});
+
+test.describe('tablet', () => {
+  test.use({ viewport: { width: 820, height: 1180 } });
+  test('no card covers any text at any point of the scroll', async ({ page }) => {
+    await page.goto('/es/');
+    await expectNoCardOverText(page);
+  });
+});
+
+test.describe('small phone', () => {
+  test.use({ viewport: { width: 360, height: 640 } });
+  test('no card covers any text at any point of the scroll', async ({ page }) => {
+    await page.goto('/en/');
+    await expectNoCardOverText(page);
+  });
+});
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
