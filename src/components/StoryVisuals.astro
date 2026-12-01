@@ -164,11 +164,12 @@ const ringLength = 2 * Math.PI * 15.9;
     transform: translate(-50%, -50%);
   }
 
-  @media (max-width: 767px) {
+  /* Narrow: same rule as scene.ts and SnowballHero (sphere centred). */
+  @media (max-width: 767px), (max-aspect-ratio: 21/20) {
     .story-visuals {
       left: var(--orb-x, 50%);
       top: var(--orb-y, 28%);
-      width: min(86vw, 20rem);
+      width: min(86vw, 22rem);
     }
 
     .story-visuals .sv-card {

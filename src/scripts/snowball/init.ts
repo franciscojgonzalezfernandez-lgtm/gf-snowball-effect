@@ -45,6 +45,52 @@ function scrubCard(card: HTMLElement, p: number) {
   else if (opacity < 0.05) delete card.dataset.on;
 }
 
+/** Gap (px) between the card stack and story text at which the stack starts to fade out. */
+const TEXT_CLEARANCE = 32;
+
+/**
+ * The card layer sits above the text (so it covers receded steps), which means it must
+ * never sit over text that is being read. Wherever the layout puts them (phones stack the
+ * card above the text, tablets can be tight), the whole stack fades out as any heading or
+ * paragraph comes within TEXT_CLEARANCE of it, and back in once the text has passed.
+ */
+function guardText(stage: HTMLElement, visuals: HTMLElement, cards: HTMLElement[]) {
+  const texts = [...stage.querySelectorAll<HTMLElement>('section :is(h1, h2, h3, p:not(.sr-only), a)')];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    // Measure the cards as drawn: they scale past the stack box while dissolving.
+    const shown = cards.filter((c) => c.style.visibility !== 'hidden' && getComputedStyle(c).opacity !== '0');
+    if (!shown.length) return;
+    const rects = shown.map((c) => c.getBoundingClientRect());
+    const band = {
+      top: Math.min(...rects.map((r) => r.top)),
+      bottom: Math.max(...rects.map((r) => r.bottom)),
+      left: Math.min(...rects.map((r) => r.left)),
+      right: Math.max(...rects.map((r) => r.right)),
+    };
+    let gap = Infinity;
+    for (const el of texts) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      if (r.right <= band.left || r.left >= band.right) continue;
+      // Negative when the text overlaps the stack vertically.
+      gap = Math.min(gap, Math.max(band.top - r.bottom, r.top - band.bottom));
+    }
+    const o = smooth(0, TEXT_CLEARANCE, gap);
+    visuals.style.opacity = o >= 1 ? '' : o.toFixed(3);
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+  return update;
+}
+
 function whenIdle(cb: () => void) {
   const run = () => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200));
   if (document.readyState === 'complete') run();
@@ -68,6 +114,7 @@ export function initSnowball() {
   // Story steps: highlight the one in view. Works without WebGL too.
   // With reduced motion the matching sphere card is simply swapped in, no scrub.
   if (!reducedMotion) stage.dataset.motion = 'on';
+  const guard = visuals ? guardText(stage, visuals, cards) : () => {};
   const stepObserver = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -96,8 +143,8 @@ export function initSnowball() {
           trigger: step,
           start: 'top bottom',
           end: 'bottom top',
-          onUpdate: (self) => scrubCard(card, self.progress),
-          onRefresh: (self) => scrubCard(card, self.progress),
+          onUpdate: (self) => (scrubCard(card, self.progress), guard()),
+          onRefresh: (self) => (scrubCard(card, self.progress), guard()),
         });
       });
       if (visuals) visuals.dataset.ready = '';
@@ -121,6 +168,7 @@ export function initSnowball() {
         visuals.style.setProperty('--orb-x', `${a.x.toFixed(1)}px`);
         visuals.style.setProperty('--orb-y', `${a.y.toFixed(1)}px`);
         visuals.style.setProperty('--orb-r', `${a.r.toFixed(1)}px`);
+        guard();
       });
     }
 
