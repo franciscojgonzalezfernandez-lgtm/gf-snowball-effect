@@ -33,7 +33,7 @@ const t = ui[locale];
       <span class="block">{t.hero.lineA}</span>
       <span class="hero-gradient block">{t.hero.lineB}</span>
     </h1>
-    <p class="max-w-xl text-base text-pretty text-muted sm:text-lg">{t.pages.home.description}</p>
+    <p class="max-w-xl text-base text-pretty text-muted sm:text-lg">{t.hero.lead}</p>
     <div class="flex flex-wrap gap-4">
       <a href={pathFor('start', locale)} class="rounded-full bg-cyan px-6 py-3 font-medium text-deep transition hover:bg-ink">
         {t.cta.start}
@@ -45,20 +45,15 @@ const t = ui[locale];
         {t.cta.work}
       </a>
     </div>
-    <p class="scroll-hint mt-6 flex items-center gap-3 text-xs tracking-[0.25em] text-muted uppercase">
-      <span class="scroll-hint__line" aria-hidden="true"></span>{t.hero.scroll}
-    </p>
   </section>
 
   <section class="relative mx-auto w-full max-w-6xl px-4 pb-[30vh] sm:px-6" data-story aria-labelledby="story-title">
-    <p class="text-xs tracking-[0.35em] text-cyan uppercase">{t.story.eyebrow}</p>
-    <h2 id="story-title" class="mt-3 font-display text-3xl font-semibold sm:text-4xl">{t.story.title}</h2>
+    <h2 id="story-title" class="font-display text-3xl font-semibold sm:text-4xl">{t.story.title}</h2>
     <ol class="mt-6">
       {
-        t.story.steps.map((step, i) => (
+        t.story.steps.map((step) => (
           <li class="story-step flex min-h-[65vh] max-w-md flex-col justify-end pb-[6vh] md:justify-center md:pb-0" data-story-step>
-            <span class="font-mono text-sm text-cyan">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-2 font-display text-3xl font-semibold sm:text-5xl">{step.title}</h3>
+            <h3 class="font-display text-3xl font-semibold sm:text-5xl">{step.title}</h3>
             <p class="mt-4 text-lg text-pretty text-muted">{step.text}</p>
             {/* The pitch is shown visually inside the sphere (decorative layer). */}
             <p class="sr-only">{step.pitch}</p>
@@ -110,13 +105,6 @@ const t = ui[locale];
     color: transparent;
   }
 
-  .scroll-hint__line {
-    display: inline-block;
-    width: 2.5rem;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-cyan));
-  }
-
   /*
    * Story steps recede until in view (only when motion is allowed). Dimming uses
    * colour, not opacity, so inactive text still meets WCAG AA contrast (≥ 4.5:1).
@@ -139,20 +127,4 @@ const t = ui[locale];
     transform: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-hint__line {
-      animation: hint 2.4s ease-in-out infinite;
-      transform-origin: left;
-    }
-  }
-
-  @keyframes hint {
-    0%,
-    100% {
-      transform: scaleX(0.3);
-    }
-    50% {
-      transform: scaleX(1);
-    }
-  }
 </style>

@@ -14,9 +14,8 @@ type Dictionary = {
   cta: { start: string; work: string };
   footer: { rights: string; imprint: string; privacy: string };
   comingSoon: string;
-  hero: { kicker: string; lineA: string; lineB: string; scroll: string };
+  hero: { kicker: string; lineA: string; lineB: string; lead: string };
   story: {
-    eyebrow: string;
     title: string;
     /** `pitch` is the client-facing promise shown inside the sphere for each step. */
     steps: { title: string; text: string; pitch: string }[];
@@ -45,39 +44,38 @@ export const ui: Record<Locale, Dictionary> = {
     footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy' },
     comingSoon: 'This page is being built.',
     hero: {
-      kicker: 'Web · SEO · GEO · AI automation',
+      kicker: 'Digital agency in Switzerland',
       lineA: 'Small moves.',
       lineB: 'Compounding growth.',
-      scroll: 'Scroll to see the effect',
+      lead: 'We build fast websites, get them found on Google and in AI answers, and automate the repetitive work.',
     },
     story: {
-      eyebrow: 'The snowball effect',
       title: 'How the snowball grows',
       steps: [
         {
           title: 'Build',
-          text: 'Fast, accessible websites and apps, engineered to convert.',
-          pitch: 'Your website is your best salesperson. We make it fast, clear and impossible to ignore.',
+          text: 'Fast, accessible websites and apps that turn visitors into enquiries.',
+          pitch: 'Your website answers questions before a client calls you. We make it fast and clear.',
         },
         {
           title: 'Rank',
           text: 'Technical and content SEO that gets you onto page one.',
-          pitch: "If you're not on page one, you don't exist. We put you where your clients are searching.",
+          pitch: 'Most clients start on Google. We put you on page one for the searches that matter.',
         },
         {
           title: 'Get cited by AI',
           text: 'GEO: we structure your expertise so ChatGPT, Perplexity and Google AI Overviews recommend you.',
-          pitch: 'More and more people search with AI. Make sure these agents like you.',
+          pitch: 'More people ask ChatGPT before they search. We make sure the answer names you.',
         },
         {
           title: 'Automate',
           text: 'AI workflows that take repetitive work off your team.',
-          pitch: 'Let AI handle the busywork, so your team can focus on clients.',
+          pitch: 'AI handles the repetitive work, so your team has more time for clients.',
         },
         {
           title: 'Grow',
-          text: "Each step feeds the next. That's the snowball effect.",
-          pitch: 'Every step compounds: more visibility, more leads, less effort.',
+          text: "Each step makes the next one work better.",
+          pitch: 'Each step builds on the last: more visibility, more leads, less manual work.',
         },
       ],
       visuals: {
@@ -106,13 +104,13 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Small moves. Compounding growth.',
       },
       services: {
-        title: 'Services & prices – web, SEO, GEO and AI automation',
+        title: 'Services & prices: web, SEO, GEO and AI automation',
         description:
           'Web & app development, SEO, GEO, digital marketing, AI automation and IT consulting for Swiss and DACH SMEs, each with a transparent starting price in CHF.',
         heading: 'Services that compound',
       },
       work: {
-        title: 'Case studies – booking platform, AI visibility SaaS, e-commerce',
+        title: 'Case studies: booking platform, AI visibility SaaS, e-commerce',
         description:
           'Case studies from GF Snowball Effect: a commission-free booking platform, the GEOMASTER AI visibility SaaS, a trilingual cosmetics shop and a portfolio built as an operating system.',
         heading: 'Work that compounds',
@@ -129,7 +127,7 @@ export const ui: Record<Locale, Dictionary> = {
       },
       start: {
         title: 'Start your project',
-        description: 'Tell us what you need in a few steps and get a tailored proposal.',
+        description: 'Tell us what you need in a few steps and get a written proposal with scope and price.',
         heading: 'Start your project',
       },
       contact: { title: 'Contact', description: 'Get in touch with GF Snowball Effect.', heading: 'Contact' },
@@ -152,39 +150,38 @@ export const ui: Record<Locale, Dictionary> = {
     footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz' },
     comingSoon: 'Diese Seite ist im Aufbau.',
     hero: {
-      kicker: 'Web · SEO · GEO · KI-Automatisierung',
+      kicker: 'Digitalagentur in der Schweiz',
       lineA: 'Kleine Schritte.',
       lineB: 'Exponentielles Wachstum.',
-      scroll: 'Scroll und sieh den Effekt',
+      lead: 'Wir bauen schnelle Websites, bringen sie in Google und KI-Antworten nach vorne und automatisieren Routinearbeit.',
     },
     story: {
-      eyebrow: 'Der Snowball Effect',
       title: 'So wächst der Schneeball',
       steps: [
         {
           title: 'Bauen',
-          text: 'Schnelle, barrierefreie Websites und Apps, gebaut, um zu konvertieren.',
-          pitch: 'Deine Website ist dein bester Verkäufer. Wir machen sie schnell, klar und unübersehbar.',
+          text: 'Schnelle, barrierefreie Websites und Apps, die aus Besuchern Anfragen machen.',
+          pitch: 'Deine Website beantwortet Fragen, bevor ein Kunde anruft. Wir machen sie schnell und klar.',
         },
         {
           title: 'Ranken',
           text: 'Technisches und inhaltliches SEO, das dich auf Seite eins bringt.',
-          pitch: 'Wer nicht auf Seite eins steht, existiert nicht. Wir bringen dich dorthin, wo deine Kunden suchen.',
+          pitch: 'Die meisten Kunden starten bei Google. Wir bringen dich für die wichtigen Suchanfragen auf Seite eins.',
         },
         {
           title: 'Von KI zitiert werden',
           text: 'GEO: Wir strukturieren dein Know-how so, dass ChatGPT, Perplexity und Google AI Overviews dich empfehlen.',
-          pitch: 'Immer mehr Menschen suchen mit KI. Sorg dafür, dass diese Agenten dich mögen.',
+          pitch: 'Immer mehr Menschen fragen zuerst ChatGPT. Wir sorgen dafür, dass die Antwort dich nennt.',
         },
         {
           title: 'Automatisieren',
           text: 'KI-Workflows, die deinem Team repetitive Arbeit abnehmen.',
-          pitch: 'Lass die KI die Routinearbeit erledigen, damit sich dein Team auf die Kunden konzentrieren kann.',
+          pitch: 'Die KI übernimmt die Routinearbeit, und dein Team hat mehr Zeit für Kunden.',
         },
         {
           title: 'Wachsen',
-          text: 'Jeder Schritt verstärkt den nächsten. Das ist der Snowball Effect.',
-          pitch: 'Jeder Schritt zahlt sich mehrfach aus: mehr Sichtbarkeit, mehr Leads, weniger Aufwand.',
+          text: 'Jeder Schritt macht den nächsten wirksamer.',
+          pitch: 'Jeder Schritt baut auf dem letzten auf: mehr Sichtbarkeit, mehr Leads, weniger Handarbeit.',
         },
       ],
       visuals: {
@@ -216,13 +213,13 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Kleine Schritte. Exponentielles Wachstum.',
       },
       services: {
-        title: 'Leistungen & Preise – Web, SEO, GEO und KI-Automatisierung',
+        title: 'Leistungen & Preise: Web, SEO, GEO und KI-Automatisierung',
         description:
-          'Web- & App-Entwicklung, SEO, GEO, Online-Marketing, KI-Automatisierung und IT-Beratung für KMU in der Schweiz und im DACH-Raum – jeweils mit transparentem Einstiegspreis in CHF.',
+          'Web- & App-Entwicklung, SEO, GEO, Online-Marketing, KI-Automatisierung und IT-Beratung für KMU in der Schweiz und im DACH-Raum, jeweils mit transparentem Einstiegspreis in CHF.',
         heading: 'Leistungen, die sich verstärken',
       },
       work: {
-        title: 'Projekte & Fallstudien – Buchungsplattform, KI-Sichtbarkeit, E-Commerce',
+        title: 'Projekte & Fallstudien: Buchungsplattform, KI-Sichtbarkeit, E-Commerce',
         description:
           'Fallstudien von GF Snowball Effect: eine provisionsfreie Buchungsplattform, das SaaS GEOMASTER für KI-Sichtbarkeit, ein dreisprachiger Kosmetik-Shop und ein Portfolio als Betriebssystem.',
         heading: 'Projekte, die wirken',
@@ -239,7 +236,7 @@ export const ui: Record<Locale, Dictionary> = {
       },
       start: {
         title: 'Starte dein Projekt',
-        description: 'Erzähl uns in wenigen Schritten, was du brauchst, und erhalte ein massgeschneidertes Angebot.',
+        description: 'Erzähl uns in wenigen Schritten, was du brauchst, und erhalte ein schriftliches Angebot mit Umfang und Preis.',
         heading: 'Starte dein Projekt',
       },
       contact: { title: 'Kontakt', description: 'Nimm Kontakt mit GF Snowball Effect auf.', heading: 'Kontakt' },
@@ -262,39 +259,38 @@ export const ui: Record<Locale, Dictionary> = {
     footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad' },
     comingSoon: 'Esta página está en construcción.',
     hero: {
-      kicker: 'Web · SEO · GEO · Automatización con IA',
+      kicker: 'Agencia digital en Suiza',
       lineA: 'Pequeños pasos.',
       lineB: 'Crecimiento exponencial.',
-      scroll: 'Haz scroll para ver el efecto',
+      lead: 'Creamos webs rápidas, las hacemos visibles en Google y en las respuestas de la IA y automatizamos el trabajo repetitivo.',
     },
     story: {
-      eyebrow: 'El efecto bola de nieve',
       title: 'Así crece la bola de nieve',
       steps: [
         {
           title: 'Construir',
-          text: 'Webs y apps rápidas y accesibles, diseñadas para convertir.',
-          pitch: 'Tu web es tu mejor comercial. La hacemos rápida, clara e imposible de ignorar.',
+          text: 'Webs y apps rápidas y accesibles que convierten visitas en solicitudes.',
+          pitch: 'Tu web responde las dudas antes de que un cliente te llame. La hacemos rápida y clara.',
         },
         {
           title: 'Posicionar',
           text: 'SEO técnico y de contenidos que te lleva a la primera página.',
-          pitch: 'Si no estás en la primera página, no existes. Te ponemos donde te buscan tus clientes.',
+          pitch: 'La mayoría de clientes empieza en Google. Te llevamos a la primera página en las búsquedas que importan.',
         },
         {
           title: 'Ser citado por la IA',
           text: 'GEO: estructuramos tu conocimiento para que ChatGPT, Perplexity y Google AI Overviews te recomienden.',
-          pitch: 'Cada vez más gente busca con IA. Asegúrate de caerles bien a estos agentes.',
+          pitch: 'Cada vez más gente pregunta primero a ChatGPT. Nos aseguramos de que la respuesta te mencione.',
         },
         {
           title: 'Automatizar',
           text: 'Flujos de trabajo con IA que liberan a tu equipo del trabajo repetitivo.',
-          pitch: 'Deja que la IA haga el trabajo repetitivo y que tu equipo se centre en los clientes.',
+          pitch: 'La IA se encarga del trabajo repetitivo y tu equipo gana tiempo para los clientes.',
         },
         {
           title: 'Crecer',
-          text: 'Cada paso impulsa el siguiente. Eso es el efecto bola de nieve.',
-          pitch: 'Cada paso se multiplica: más visibilidad, más clientes, menos esfuerzo.',
+          text: 'Cada paso hace que el siguiente funcione mejor.',
+          pitch: 'Cada paso se apoya en el anterior: más visibilidad, más clientes, menos trabajo manual.',
         },
       ],
       visuals: {
@@ -326,13 +322,13 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Pequeños pasos. Crecimiento exponencial.',
       },
       services: {
-        title: 'Servicios y precios – web, SEO, GEO y automatización con IA',
+        title: 'Servicios y precios: web, SEO, GEO y automatización con IA',
         description:
           'Desarrollo web y de apps, SEO, GEO, marketing digital, automatización con IA y consultoría IT para pymes en Suiza, DACH y España, cada uno con un precio de partida transparente en CHF.',
         heading: 'Servicios que se refuerzan',
       },
       work: {
-        title: 'Casos de éxito – plataforma de reservas, SaaS de visibilidad en IA, e-commerce',
+        title: 'Casos de éxito: plataforma de reservas, SaaS de visibilidad en IA, e-commerce',
         description:
           'Casos de éxito de GF Snowball Effect: una plataforma de reservas sin comisiones, el SaaS GEOMASTER de visibilidad en IA, una tienda de cosmética trilingüe y un portfolio hecho sistema operativo.',
         heading: 'Proyectos que crecen',
@@ -349,7 +345,7 @@ export const ui: Record<Locale, Dictionary> = {
       },
       start: {
         title: 'Empieza tu proyecto',
-        description: 'Cuéntanos qué necesitas en unos pasos y recibe una propuesta a medida.',
+        description: 'Cuéntanos qué necesitas en unos pasos y recibe una propuesta por escrito con alcance y precio.',
         heading: 'Empieza tu proyecto',
       },
       contact: { title: 'Contacto', description: 'Ponte en contacto con GF Snowball Effect.', heading: 'Contacto' },

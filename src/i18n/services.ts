@@ -55,7 +55,7 @@ export type ServiceCopy = {
 };
 
 type Shared = {
-  overview: { eyebrow: string; lead: string; cardCta: string };
+  overview: { lead: string; cardCta: string };
   price: { label: string; from: string; units: Record<PriceUnit, string>; vat: string; note: string; adSpend: string };
   sections: { offers: string; deliverables: string; process: string; faq: string; others: string };
   process: { title: string; text: string }[];
@@ -67,7 +67,6 @@ type Shared = {
 export const servicesShared: Record<Locale, Shared> = {
   en: {
     overview: {
-      eyebrow: 'What we do',
       lead: 'Six services that compound: a fast site, found on Google and in AI answers, filled by marketing and run by automation. Every service shows a transparent starting price.',
       cardCta: 'Details & pricing',
     },
@@ -102,7 +101,6 @@ export const servicesShared: Record<Locale, Shared> = {
   },
   de: {
     overview: {
-      eyebrow: 'Was wir machen',
       lead: 'Sechs Leistungen, die sich gegenseitig verstärken: eine schnelle Website, gefunden auf Google und in KI-Antworten, gefüllt durch Marketing und entlastet durch Automatisierung. Jede Leistung mit transparentem Einstiegspreis.',
       cardCta: 'Details & Preise',
     },
@@ -124,7 +122,7 @@ export const servicesShared: Record<Locale, Shared> = {
     process: [
       { title: 'Verstehen', text: 'Ein kostenloses Gespräch über deine Ziele, Zahlen und Rahmenbedingungen.' },
       { title: 'Planen', text: 'Ein schriftlicher Umfang mit Fixpreis oder klarem Monatsbudget.' },
-      { title: 'Umsetzen', text: 'Kurze Iterationen, die du siehst und testen kannst – in deiner Sprache.' },
+      { title: 'Umsetzen', text: 'Kurze Iterationen, die du siehst und testen kannst, in deiner Sprache.' },
       { title: 'Wachsen', text: 'Wir messen, lernen und halten den Schneeball am Rollen.' },
     ],
     cta: {
@@ -137,7 +135,6 @@ export const servicesShared: Record<Locale, Shared> = {
   },
   es: {
     overview: {
-      eyebrow: 'Qué hacemos',
       lead: 'Seis servicios que se refuerzan entre sí: una web rápida, encontrada en Google y en las respuestas de la IA, alimentada por marketing y aligerada por la automatización. Cada servicio con un precio de partida transparente.',
       cardCta: 'Detalles y precios',
     },
@@ -177,7 +174,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     web: {
       name: 'Web & app development',
       summary: 'Fast, accessible websites and web apps that turn visitors into enquiries.',
-      title: 'Web & app development in Switzerland – from CHF 4,900',
+      title: 'Web & app development in Switzerland, from CHF 4,900',
       description:
         'Custom websites and web apps for Swiss and DACH SMEs: fast, accessible, multilingual and built to convert. Indicative price from CHF 4,900 per project.',
       answer:
@@ -193,7 +190,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         { title: 'Redesigns & migrations', text: 'We move you off slow builders without losing rankings, with redirects mapped page by page.' },
       ],
       deliverables: [
-        'UX structure and design tailored to your brand',
+        'UX structure and design built around your brand',
         'Responsive, accessible build (WCAG 2.2 AA)',
         'Technical SEO and structured data from day one',
         'Analytics and conversion tracking, privacy-friendly',
@@ -206,7 +203,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'How long does a website project take?',
-          a: 'A marketing site with 5–10 pages usually takes 4–8 weeks from kickoff to launch. Web apps and MVPs take longer and are planned in short, visible iterations.',
+          a: 'A marketing site with 5-10 pages usually takes 4-8 weeks from kickoff to launch. Web apps and MVPs take longer and are planned in short, visible iterations.',
         },
         {
           q: 'Can I edit the content myself?',
@@ -221,14 +218,14 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     seo: {
       name: 'SEO',
       summary: 'Technical, on-page and local SEO that puts you where your clients search.',
-      title: 'SEO agency in Switzerland – from CHF 900 per month',
+      title: 'SEO agency in Switzerland, from CHF 900 per month',
       description:
         'Technical, on-page and local SEO for Swiss and DACH SMEs. Clear reporting, no lock-in. Indicative price from CHF 900 per month.',
       answer:
         'We help SMEs rank on Google in Switzerland, Germany, Austria and Spain through technical SEO, content and local search. You get a prioritized plan, hands-on implementation and monthly reporting in plain language. Ongoing SEO starts from CHF 900 per month; the final budget depends on your market and goals.',
       problem: {
         title: 'If you are not on page one, you do not exist',
-        text: 'Most clicks go to the first few results. Many SME sites have technical issues that block indexing, pages that do not match what people search, and no local presence on Google Maps. Competitors with weaker offers win the client simply because they are found first.',
+        text: 'Most clicks go to the first few results. Many SME sites have technical issues that block indexing, pages that do not match what people search, and no local presence on Google Maps. Competitors with weaker offers win the client because they are found first.',
       },
       offers: [
         { title: 'Technical SEO', text: 'Crawling, indexing, Core Web Vitals, structured data and international setup (hreflang).' },
@@ -250,7 +247,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'How long until SEO shows results?',
-          a: 'Technical fixes can show effects within weeks; content and authority typically need 3–6 months. That is why SEO compounds: every improvement keeps working after it is done.',
+          a: 'Technical fixes can show effects within weeks; content and authority typically need 3-6 months. That is why SEO compounds: every improvement keeps working after it is done.',
         },
         {
           q: 'Is there a minimum contract term?',
@@ -263,16 +260,16 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       ],
     },
     geo: {
-      name: 'GEO – AI search visibility',
+      name: 'GEO: AI search visibility',
       summary: 'Get recommended by ChatGPT, Perplexity, Gemini and Google AI Overviews.',
-      title: 'GEO agency: get cited by ChatGPT & AI search – from CHF 1,500',
+      title: 'GEO agency: get cited by ChatGPT & AI search, from CHF 1,500',
       description:
         'Generative Engine Optimization (GEO) for Swiss and DACH companies: we measure and improve how AI assistants mention your brand. GEO audit from CHF 1,500.',
       answer:
         'GEO (Generative Engine Optimization) makes your company visible in answers from ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews. We measure how often AI assistants mention you today, find the gaps and fix your content, structure and reputation signals. A GEO audit starts from CHF 1,500; ongoing work is quoted after it.',
       problem: {
         title: 'More and more people ask AI instead of searching',
-        text: 'When someone asks an assistant "Which agency in Zurich should I hire?", it names two or three companies. If your site is hard for machines to read, your prices and services are vague, or nobody else mentions you, the AI simply recommends someone else, and you never see that lost lead.',
+        text: 'When someone asks an assistant "Which agency in Zurich should I hire?", it names two or three companies. If your site is hard for machines to read, your prices and services are vague, or nobody else mentions you, the AI recommends someone else, and you never see that lost lead.',
       },
       offers: [
         { title: 'AI visibility audit', text: 'We test the real questions your clients ask across major assistants and languages, and benchmark you against competitors.' },
@@ -294,7 +291,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'How much does GEO cost?',
-          a: 'In Switzerland, GEO audits typically cost CHF 1,400–2,500 and ongoing programmes from around CHF 700 per month. Our GEO audit starts from CHF 1,500 excl. VAT; ongoing work is quoted based on its findings.',
+          a: 'In Switzerland, GEO audits typically cost CHF 1,400-2,500 and ongoing programmes from around CHF 700 per month. Our GEO audit starts from CHF 1,500 excl. VAT; ongoing work is quoted based on its findings.',
         },
         {
           q: 'Can you guarantee that ChatGPT recommends us?',
@@ -309,7 +306,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     marketing: {
       name: 'Digital marketing',
       summary: 'Search ads, social, analytics and CRO that turn budget into qualified leads.',
-      title: 'Digital marketing for SMEs in Switzerland – from CHF 900 per month',
+      title: 'Digital marketing for SMEs in Switzerland, from CHF 900 per month',
       description:
         'Google Ads, social media, analytics and conversion optimization for Swiss and DACH SMEs. Management from CHF 900 per month plus ad spend.',
       answer:
@@ -321,7 +318,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       offers: [
         { title: 'Search ads (SEA)', text: 'Google and Microsoft Ads campaigns built around intent, with tight keywords and landing pages that convert.' },
         { title: 'Social media', text: 'Paid and organic campaigns on LinkedIn, Instagram and Meta for awareness and lead generation.' },
-        { title: 'Analytics & tracking', text: 'GA4, consent-friendly tracking and dashboards that show leads, not vanity metrics.' },
+        { title: 'Analytics & tracking', text: 'GA4, consent-friendly tracking and dashboards that show leads and sales.' },
         { title: 'Conversion optimization', text: 'A/B tests and UX improvements so more of your visitors become enquiries.' },
       ],
       deliverables: [
@@ -338,7 +335,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'What ad budget do I need?',
-          a: 'For search ads in Switzerland, we recommend starting with at least CHF 1,000–1,500 per month in ad spend to gather meaningful data. We size it to your market during the scope review.',
+          a: 'For search ads in Switzerland, we recommend starting with at least CHF 1,000-1,500 per month in ad spend to gather meaningful data. We size it to your market during the scope review.',
         },
         {
           q: 'Who owns the ad accounts?',
@@ -346,14 +343,14 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Which channels are right for my business?',
-          a: 'It depends on how your clients buy. B2B often works best with search ads and LinkedIn, local services with Google Ads and Maps. We decide based on data, not habit.',
+          a: 'It depends on how your clients buy. B2B often works best with search ads and LinkedIn, local services with Google Ads and Maps. We pick the channels from your data.',
         },
       ],
     },
     ai: {
       name: 'AI workflows & automation',
       summary: 'Let AI handle repetitive work, so your team can focus on clients.',
-      title: 'AI automation for SMEs in Switzerland – from CHF 2,500 per workflow',
+      title: 'AI automation for SMEs in Switzerland, from CHF 2,500 per workflow',
       description:
         'AI workflows and process automation for Swiss and DACH SMEs with n8n, Make and LLMs, privacy-first. From CHF 2,500 per workflow.',
       answer:
@@ -378,7 +375,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'How much does AI automation cost for an SME?',
-          a: 'A single automated workflow typically costs CHF 1,500–8,000 in Switzerland, depending on the systems involved. Ours start from CHF 2,500 excl. VAT. Running costs for tools and AI usage are usually low and shown transparently in the offer.',
+          a: 'A single automated workflow typically costs CHF 1,500-8,000 in Switzerland, depending on the systems involved. Ours start from CHF 2,500 excl. VAT. Running costs for tools and AI usage are usually low and shown transparently in the offer.',
         },
         {
           q: 'Is our data safe?',
@@ -397,7 +394,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     consulting: {
       name: 'IT consulting',
       summary: 'Independent advice on stack, architecture and digital projects.',
-      title: 'IT consulting for SMEs and startups – from CHF 160 per hour',
+      title: 'IT consulting for SMEs and startups, from CHF 160 per hour',
       description:
         'Independent IT consulting for Swiss and DACH SMEs and startups: tech stack, architecture, vendor selection and project rescue. From CHF 160 per hour.',
       answer:
@@ -422,7 +419,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'What does IT consulting cost in Switzerland?',
-          a: 'Senior IT consultants in Switzerland typically charge CHF 140–250 per hour. We start from CHF 160 per hour excl. VAT, and offer fixed prices for audits and workshops so you know the cost upfront.',
+          a: 'Senior IT consultants in Switzerland typically charge CHF 140-250 per hour. We start from CHF 160 per hour excl. VAT, and offer fixed prices for audits and workshops so you know the cost upfront.',
         },
         {
           q: 'Are you independent of vendors?',
@@ -444,20 +441,20 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     web: {
       name: 'Web- & App-Entwicklung',
       summary: 'Schnelle, barrierefreie Websites und Web-Apps, die Besucher zu Anfragen machen.',
-      title: 'Webentwicklung in der Schweiz – ab CHF 4’900',
+      title: 'Webentwicklung in der Schweiz, ab CHF 4’900',
       description:
         'Massgeschneiderte Websites und Web-Apps für KMU in der Schweiz und im DACH-Raum: schnell, barrierefrei, mehrsprachig und auf Anfragen ausgelegt. Richtpreis ab CHF 4’900 pro Projekt.',
       answer:
         'Wir gestalten und entwickeln massgeschneiderte Websites und Web-Apps für KMU und Startups in der Schweiz, im DACH-Raum und in Spanien. Jede Website ist schnell (Core Web Vitals im grünen Bereich), barrierefrei (WCAG 2.2 AA), mehrsprachig und bereit für Suchmaschinen und KI-Assistenten. Projekte starten ab CHF 4’900; der finale Preis folgt nach der Umfangsklärung.',
       problem: {
         title: 'Eine langsame, austauschbare Website kostet dich täglich Kunden',
-        text: 'Die meisten KMU-Websites basieren auf schweren Templates: Sie laden auf dem Handy langsam, sehen aus wie die Konkurrenz und lassen Besucher im Unklaren, was sie tun sollen. Suchmaschinen und KI-Assistenten verstehen sie schlecht – die Website verkauft nicht und wird nicht gefunden. Wir reparieren zuerst das Fundament, denn alle anderen Kanäle schicken Besucher dorthin.',
+        text: 'Die meisten KMU-Websites basieren auf schweren Templates: Sie laden auf dem Handy langsam, sehen aus wie die Konkurrenz und lassen Besucher im Unklaren, was sie tun sollen. Suchmaschinen und KI-Assistenten verstehen sie schlecht. Die Website verkauft nicht und wird nicht gefunden. Wir reparieren zuerst das Fundament, denn alle anderen Kanäle schicken Besucher dorthin.',
       },
       offers: [
-        { title: 'Marketing-Websites', text: 'Klare Struktur, präzise Texte und ein Design, das sich nach deiner Marke anfühlt – mit Astro gebaut für fast sofortige Ladezeiten.' },
+        { title: 'Marketing-Websites', text: 'Klare Struktur, präzise Texte und ein Design, das sich nach deiner Marke anfühlt, mit Astro gebaut für fast sofortige Ladezeiten.' },
         { title: 'Web-Apps & MVPs', text: 'Kundenportale, Buchungsstrecken und interne Tools mit modernen Stacks (TypeScript, React, Node.js).' },
-        { title: 'Mehrsprachige Websites', text: 'Deutsch, Englisch, Spanisch und mehr – mit sauberem hreflang, lokalisierten URLs und Schweizer Formaten.' },
-        { title: 'Redesigns & Migrationen', text: 'Wir holen dich von langsamen Baukästen weg, ohne Rankings zu verlieren – mit Weiterleitungen Seite für Seite.' },
+        { title: 'Mehrsprachige Websites', text: 'Deutsch, Englisch, Spanisch und mehr, mit sauberem hreflang, lokalisierten URLs und Schweizer Formaten.' },
+        { title: 'Redesigns & Migrationen', text: 'Wir holen dich von langsamen Baukästen weg, ohne Rankings zu verlieren, mit Weiterleitungen Seite für Seite.' },
       ],
       deliverables: [
         'UX-Struktur und Design passend zu deiner Marke',
@@ -469,11 +466,11 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'Was kostet eine Website in der Schweiz?',
-          a: 'Eine professionelle KMU-Website mit eigenem Design kostet in der Schweiz meist zwischen CHF 3’000 und 12’000. Unsere Projekte starten ab CHF 4’900 exkl. MWST. Der Preis hängt von Seiten, Sprachen und Funktionen wie Buchung oder Shop ab – wir legen ihn nach der Umfangsklärung schriftlich fest.',
+          a: 'Eine professionelle KMU-Website mit eigenem Design kostet in der Schweiz meist zwischen CHF 3’000 und 12’000. Unsere Projekte starten ab CHF 4’900 exkl. MWST. Der Preis hängt von Seiten, Sprachen und Funktionen wie Buchung oder Shop ab. Wir legen ihn nach der Umfangsklärung schriftlich fest.',
         },
         {
           q: 'Wie lange dauert ein Website-Projekt?',
-          a: 'Eine Marketing-Website mit 5–10 Seiten dauert meist 4–8 Wochen vom Kickoff bis zum Launch. Web-Apps und MVPs dauern länger und werden in kurzen, sichtbaren Iterationen geplant.',
+          a: 'Eine Marketing-Website mit 5-10 Seiten dauert meist 4-8 Wochen vom Kickoff bis zum Launch. Web-Apps und MVPs dauern länger und werden in kurzen, sichtbaren Iterationen geplant.',
         },
         {
           q: 'Kann ich Inhalte selbst bearbeiten?',
@@ -487,12 +484,12 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     },
     seo: {
       name: 'SEO',
-      summary: 'Technisches, On-Page- und lokales SEO – damit dich deine Kunden finden.',
-      title: 'SEO-Agentur Schweiz – ab CHF 900 pro Monat',
+      summary: 'Technisches, On-Page- und lokales SEO, damit dich deine Kunden finden.',
+      title: 'SEO-Agentur Schweiz, ab CHF 900 pro Monat',
       description:
         'Technisches, On-Page- und lokales SEO für KMU in der Schweiz und im DACH-Raum. Klares Reporting, keine Knebelverträge. Richtpreis ab CHF 900 pro Monat.',
       answer:
-        'Wir bringen KMU in der Schweiz, in Deutschland, Österreich und Spanien auf Google nach vorne – mit technischem SEO, Inhalten und lokaler Suche. Du bekommst einen priorisierten Plan, konkrete Umsetzung und ein monatliches Reporting in verständlicher Sprache. Laufendes SEO startet ab CHF 900 pro Monat; das finale Budget hängt von Markt und Zielen ab.',
+        'Wir bringen KMU in der Schweiz, in Deutschland, Österreich und Spanien auf Google nach vorne, mit technischem SEO, Inhalten und lokaler Suche. Du bekommst einen priorisierten Plan, konkrete Umsetzung und ein monatliches Reporting in verständlicher Sprache. Laufendes SEO startet ab CHF 900 pro Monat; das finale Budget hängt von Markt und Zielen ab.',
       problem: {
         title: 'Wer nicht auf Seite eins steht, existiert nicht',
         text: 'Die meisten Klicks gehen an die ersten Ergebnisse. Viele KMU-Websites haben technische Fehler, die die Indexierung blockieren, Seiten, die nicht zu den Suchanfragen passen, und keine lokale Präsenz auf Google Maps. Konkurrenten mit schwächerem Angebot gewinnen den Kunden, nur weil sie zuerst gefunden werden.',
@@ -501,7 +498,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         { title: 'Technisches SEO', text: 'Crawling, Indexierung, Core Web Vitals, strukturierte Daten und internationales Setup (hreflang).' },
         { title: 'Keyword- & Content-Strategie', text: 'Recherche pro Markt und Sprache, dann Seiten, die echte Fragen besser beantworten als die Konkurrenz.' },
         { title: 'Lokales SEO', text: 'Google-Unternehmensprofil, lokale Einträge und Bewertungen für Suchen wie «Agentur in der Nähe».' },
-        { title: 'Monitoring & Reporting', text: 'Rankings, Traffic und Anfragen in einem Monatsbericht – mit bereits priorisierten nächsten Schritten.' },
+        { title: 'Monitoring & Reporting', text: 'Rankings, Traffic und Anfragen in einem Monatsbericht, mit bereits priorisierten nächsten Schritten.' },
       ],
       deliverables: [
         'SEO-Audit mit priorisiertem Massnahmenplan',
@@ -517,11 +514,11 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Wann zeigt SEO Wirkung?',
-          a: 'Technische Korrekturen wirken oft innerhalb weniger Wochen; Inhalte und Autorität brauchen meist 3–6 Monate. Darum wirkt SEO wie ein Schneeball: Jede Verbesserung arbeitet weiter, auch wenn sie längst umgesetzt ist.',
+          a: 'Technische Korrekturen wirken oft innerhalb weniger Wochen; Inhalte und Autorität brauchen meist 3-6 Monate. Darum wirkt SEO wie ein Schneeball: Jede Verbesserung arbeitet weiter, auch wenn sie längst umgesetzt ist.',
         },
         {
           q: 'Gibt es eine Mindestlaufzeit?',
-          a: 'Keine lange Bindung. Wir empfehlen mindestens drei Monate, um einen Trend zu sehen – danach ist die Betreuung monatlich kündbar.',
+          a: 'Keine lange Bindung. Wir empfehlen mindestens drei Monate, um einen Trend zu sehen. Danach ist die Betreuung monatlich kündbar.',
         },
         {
           q: 'Garantiert ihr Platz eins auf Google?',
@@ -530,16 +527,16 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       ],
     },
     geo: {
-      name: 'GEO – Sichtbarkeit in KI-Suche',
+      name: 'GEO: Sichtbarkeit in KI-Suche',
       summary: 'Werde von ChatGPT, Perplexity, Gemini und Google AI Overviews empfohlen.',
-      title: 'GEO-Agentur: in ChatGPT & KI-Suche zitiert werden – ab CHF 1’500',
+      title: 'GEO-Agentur: in ChatGPT & KI-Suche zitiert werden, ab CHF 1’500',
       description:
         'Generative Engine Optimization (GEO) für Unternehmen in der Schweiz und im DACH-Raum: Wir messen und verbessern, wie KI-Assistenten deine Marke nennen. GEO-Audit ab CHF 1’500.',
       answer:
         'GEO (Generative Engine Optimization) macht dein Unternehmen in den Antworten von ChatGPT, Perplexity, Gemini, Claude und Google AI Overviews sichtbar. Wir messen, wie oft KI-Assistenten dich heute nennen, finden die Lücken und verbessern Inhalte, Struktur und Reputationssignale. Ein GEO-Audit startet ab CHF 1’500; die laufende Arbeit offerieren wir danach.',
       problem: {
         title: 'Immer mehr Menschen fragen die KI statt zu suchen',
-        text: 'Wenn jemand einen Assistenten fragt «Welche Agentur in Zürich soll ich nehmen?», nennt er zwei oder drei Firmen. Ist deine Website für Maschinen schwer lesbar, sind Preise und Leistungen vage oder erwähnt dich niemand sonst, empfiehlt die KI einfach jemand anderen – und du siehst diese verlorene Anfrage nie.',
+        text: 'Wenn jemand einen Assistenten fragt «Welche Agentur in Zürich soll ich nehmen?», nennt er zwei oder drei Firmen. Ist deine Website für Maschinen schwer lesbar, sind Preise und Leistungen vage oder erwähnt dich niemand sonst, empfiehlt die KI jemand anderen, und du siehst diese verlorene Anfrage nie.',
       },
       offers: [
         { title: 'KI-Sichtbarkeits-Audit', text: 'Wir testen die echten Fragen deiner Kunden in den wichtigsten Assistenten und Sprachen und vergleichen dich mit der Konkurrenz.' },
@@ -557,11 +554,11 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'Was ist der Unterschied zwischen SEO und GEO?',
-          a: 'SEO optimiert für Platzierungen in den Suchergebnissen. GEO optimiert dafür, in KI-generierten Antworten genannt und zitiert zu werden. Beide teilen die Basis – eine schnelle, gut strukturierte Website –, aber GEO ergänzt answer-first-Inhalte, konsistente Firmendaten und Zugang für KI-Crawler.',
+          a: 'SEO optimiert für Platzierungen in den Suchergebnissen. GEO optimiert dafür, in KI-generierten Antworten genannt und zitiert zu werden. Beide teilen die Basis (eine schnelle, gut strukturierte Website), aber GEO ergänzt answer-first-Inhalte, konsistente Firmendaten und Zugang für KI-Crawler.',
         },
         {
           q: 'Was kostet GEO?',
-          a: 'In der Schweiz kosten GEO-Audits meist CHF 1’400–2’500, laufende Programme ab etwa CHF 700 pro Monat. Unser GEO-Audit startet ab CHF 1’500 exkl. MWST; die laufende Arbeit offerieren wir auf Basis der Ergebnisse.',
+          a: 'In der Schweiz kosten GEO-Audits meist CHF 1’400-2’500, laufende Programme ab etwa CHF 700 pro Monat. Unser GEO-Audit startet ab CHF 1’500 exkl. MWST; die laufende Arbeit offerieren wir auf Basis der Ergebnisse.',
         },
         {
           q: 'Könnt ihr garantieren, dass ChatGPT uns empfiehlt?',
@@ -569,18 +566,18 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Brauche ich zuerst SEO?',
-          a: 'Nicht unbedingt, aber beides verstärkt sich. Viele KI-Assistenten nutzen Suchergebnisse als Quelle – eine solide SEO-Basis lässt GEO schneller wirken.',
+          a: 'Nicht unbedingt, aber beides verstärkt sich. Viele KI-Assistenten nutzen Suchergebnisse als Quelle. Eine solide SEO-Basis lässt GEO schneller wirken.',
         },
       ],
     },
     marketing: {
       name: 'Online-Marketing',
       summary: 'Suchanzeigen, Social Media, Analytics und CRO, die Budget in Anfragen verwandeln.',
-      title: 'Online-Marketing für KMU in der Schweiz – ab CHF 900 pro Monat',
+      title: 'Online-Marketing für KMU in der Schweiz, ab CHF 900 pro Monat',
       description:
         'Google Ads, Social Media, Analytics und Conversion-Optimierung für KMU in der Schweiz und im DACH-Raum. Betreuung ab CHF 900 pro Monat plus Werbebudget.',
       answer:
-        'Wir planen und betreuen Online-Marketing für KMU: Google und Microsoft Ads, Social-Media-Kampagnen, E-Mail, Analytics und Conversion-Optimierung (CRO). Jeder Franken wird bis zur Anfrage und zum Verkauf gemessen – so weisst du, was wirkt. Die Kampagnenbetreuung startet ab CHF 900 pro Monat; das Werbebudget zahlst du direkt an die Plattformen.',
+        'Wir planen und betreuen Online-Marketing für KMU: Google und Microsoft Ads, Social-Media-Kampagnen, E-Mail, Analytics und Conversion-Optimierung (CRO). Jeder Franken wird bis zur Anfrage und zum Verkauf gemessen. So weisst du, was wirkt. Die Kampagnenbetreuung startet ab CHF 900 pro Monat; das Werbebudget zahlst du direkt an die Plattformen.',
       problem: {
         title: 'Werbegeld ausgeben, ohne zu wissen, was es bringt',
         text: 'Viele KMU schalten beworbene Posts oder breite Kampagnen ohne sauberes Tracking. Das Budget verschwindet, Berichte zeigen Klicks statt Kunden, und niemand kann sagen, welcher Kanal sich lohnt. Gutes Marketing beginnt mit Messung und investiert dann nur dort, wo es zurückkommt.',
@@ -588,7 +585,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       offers: [
         { title: 'Suchmaschinenwerbung (SEA)', text: 'Google- und Microsoft-Ads-Kampagnen nach Suchabsicht, mit präzisen Keywords und Landingpages, die konvertieren.' },
         { title: 'Social Media', text: 'Bezahlte und organische Kampagnen auf LinkedIn, Instagram und Meta für Bekanntheit und Leads.' },
-        { title: 'Analytics & Tracking', text: 'GA4, einwilligungsfreundliches Tracking und Dashboards, die Anfragen zeigen statt Eitelkeitskennzahlen.' },
+        { title: 'Analytics & Tracking', text: 'GA4, einwilligungsfreundliches Tracking und Dashboards, die Anfragen und Verkäufe zeigen.' },
         { title: 'Conversion-Optimierung', text: 'A/B-Tests und UX-Verbesserungen, damit mehr Besucher zu Anfragen werden.' },
       ],
       deliverables: [
@@ -601,11 +598,11 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'Was kostet die Betreuung von Online-Marketing?',
-          a: 'Unsere Kampagnenbetreuung startet ab CHF 900 pro Monat exkl. MWST für ein bis zwei Kanäle. Das Werbebudget kommt dazu und geht direkt an Google, Meta oder LinkedIn – so behältst du immer die Kontrolle darüber.',
+          a: 'Unsere Kampagnenbetreuung startet ab CHF 900 pro Monat exkl. MWST für ein bis zwei Kanäle. Das Werbebudget kommt dazu und geht direkt an Google, Meta oder LinkedIn. So behältst du immer die Kontrolle darüber.',
         },
         {
           q: 'Welches Werbebudget brauche ich?',
-          a: 'Für Suchanzeigen in der Schweiz empfehlen wir zum Start mindestens CHF 1’000–1’500 Werbebudget pro Monat, um aussagekräftige Daten zu sammeln. Wir dimensionieren es bei der Umfangsklärung passend zu deinem Markt.',
+          a: 'Für Suchanzeigen in der Schweiz empfehlen wir zum Start mindestens CHF 1’000-1’500 Werbebudget pro Monat, um aussagekräftige Daten zu sammeln. Wir dimensionieren es bei der Umfangsklärung passend zu deinem Markt.',
         },
         {
           q: 'Wem gehören die Werbekonten?',
@@ -613,18 +610,18 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Welche Kanäle passen zu meinem Unternehmen?',
-          a: 'Das hängt davon ab, wie deine Kunden kaufen. B2B funktioniert oft am besten mit Suchanzeigen und LinkedIn, lokale Dienstleistungen mit Google Ads und Maps. Wir entscheiden nach Daten, nicht nach Gewohnheit.',
+          a: 'Das hängt davon ab, wie deine Kunden kaufen. B2B funktioniert oft am besten mit Suchanzeigen und LinkedIn, lokale Dienstleistungen mit Google Ads und Maps. Wir wählen die Kanäle anhand deiner Daten.',
         },
       ],
     },
     ai: {
       name: 'KI-Workflows & Automatisierung',
       summary: 'Lass die KI Routinearbeit erledigen, damit sich dein Team auf Kunden konzentriert.',
-      title: 'KI-Automatisierung für KMU in der Schweiz – ab CHF 2’500 pro Workflow',
+      title: 'KI-Automatisierung für KMU in der Schweiz, ab CHF 2’500 pro Workflow',
       description:
-        'KI-Workflows und Prozessautomatisierung für KMU in der Schweiz und im DACH-Raum mit n8n, Make und LLMs – datenschutzfreundlich. Ab CHF 2’500 pro Workflow.',
+        'KI-Workflows und Prozessautomatisierung für KMU in der Schweiz und im DACH-Raum mit n8n, Make und LLMs, datenschutzfreundlich. Ab CHF 2’500 pro Workflow.',
       answer:
-        'Wir automatisieren wiederkehrende Geschäftsprozesse mit KI: Lead-Bearbeitung, E-Mail-Triage, Dokumentenverarbeitung, Reporting und interne Assistenten. Wir setzen Tools wie n8n, Make und moderne Sprachmodelle ein – mit Blick auf Datenschutz (Hosting-Optionen in der Schweiz und der EU). Ein erster Workflow startet ab CHF 2’500; der Preis hängt von Systemen und Komplexität ab.',
+        'Wir automatisieren wiederkehrende Geschäftsprozesse mit KI: Lead-Bearbeitung, E-Mail-Triage, Dokumentenverarbeitung, Reporting und interne Assistenten. Wir setzen Tools wie n8n, Make und moderne Sprachmodelle ein, mit Blick auf Datenschutz (Hosting-Optionen in der Schweiz und der EU). Ein erster Workflow startet ab CHF 2’500; der Preis hängt von Systemen und Komplexität ab.',
       problem: {
         title: 'Dein Team verbringt Stunden mit Arbeit, die eine Maschine erledigen kann',
         text: 'Daten zwischen Tools kopieren, immer gleiche Fragen beantworten, E-Mails sortieren, Berichte vorbereiten: In vielen KMU frisst das pro Person mehrere Stunden pro Woche. Es ist langsam, fehleranfällig und hält Leute von Kunden fern. Das meiste lässt sich sicher und Schritt für Schritt automatisieren.',
@@ -633,7 +630,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         { title: 'Prozessanalyse', text: 'Wir finden die Aufgaben mit dem besten Verhältnis von Aufwand zu Ersparnis, bevor wir den ersten Workflow bauen.' },
         { title: 'Workflow-Automatisierung', text: 'Wir verbinden CRM, E-Mail, Formulare und Tabellen, damit Daten ohne Handarbeit fliessen.' },
         { title: 'KI-Assistenten', text: 'Assistenten, die Antworten entwerfen, Dokumente zusammenfassen oder aus deiner Wissensbasis antworten.' },
-        { title: 'Datenschutz zuerst', text: 'Selbst gehostet oder mit Hosting in der Schweiz/EU – mit klaren Regeln, welche Daten wohin gehen.' },
+        { title: 'Datenschutz zuerst', text: 'Selbst gehostet oder mit Hosting in der Schweiz/EU, mit klaren Regeln, welche Daten wohin gehen.' },
       ],
       deliverables: [
         'Prozesslandkarte mit geschätzter Zeitersparnis',
@@ -645,7 +642,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'Was kostet KI-Automatisierung für ein KMU?',
-          a: 'Ein einzelner automatisierter Workflow kostet in der Schweiz meist CHF 1’500–8’000, je nach beteiligten Systemen. Unsere starten ab CHF 2’500 exkl. MWST. Die laufenden Kosten für Tools und KI-Nutzung sind meist tief und stehen transparent in der Offerte.',
+          a: 'Ein einzelner automatisierter Workflow kostet in der Schweiz meist CHF 1’500-8’000, je nach beteiligten Systemen. Unsere starten ab CHF 2’500 exkl. MWST. Die laufenden Kosten für Tools und KI-Nutzung sind meist tief und stehen transparent in der Offerte.',
         },
         {
           q: 'Sind unsere Daten sicher?',
@@ -653,7 +650,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Welche Tools nutzt ihr?',
-          a: 'Meist n8n und Make für Workflows sowie Sprachmodelle von OpenAI, Anthropic oder Open-Source-Modelle – je nach Anwendungsfall. Wir verbinden die Tools, die du schon nutzt.',
+          a: 'Meist n8n und Make für Workflows sowie Sprachmodelle von OpenAI, Anthropic oder Open-Source-Modelle, je nach Anwendungsfall. Wir verbinden die Tools, die du schon nutzt.',
         },
         {
           q: 'Was passiert, wenn ein Workflow ausfällt?',
@@ -664,7 +661,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     consulting: {
       name: 'IT-Beratung',
       summary: 'Unabhängige Beratung zu Stack, Architektur und digitalen Projekten.',
-      title: 'IT-Beratung für KMU und Startups – ab CHF 160 pro Stunde',
+      title: 'IT-Beratung für KMU und Startups, ab CHF 160 pro Stunde',
       description:
         'Unabhängige IT-Beratung für KMU und Startups in der Schweiz und im DACH-Raum: Tech-Stack, Architektur, Anbieterwahl und Projektrettung. Ab CHF 160 pro Stunde.',
       answer:
@@ -689,11 +686,11 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: 'Was kostet IT-Beratung in der Schweiz?',
-          a: 'Erfahrene IT-Berater verrechnen in der Schweiz meist CHF 140–250 pro Stunde. Wir starten ab CHF 160 pro Stunde exkl. MWST und bieten Fixpreise für Audits und Workshops, damit du die Kosten im Voraus kennst.',
+          a: 'Erfahrene IT-Berater verrechnen in der Schweiz meist CHF 140-250 pro Stunde. Wir starten ab CHF 160 pro Stunde exkl. MWST und bieten Fixpreise für Audits und Workshops, damit du die Kosten im Voraus kennst.',
         },
         {
           q: 'Seid ihr unabhängig von Anbietern?',
-          a: 'Ja. Wir nehmen keine Provisionen von Software-Anbietern oder Agenturen – unsere Empfehlungen sind nur in deinem Interesse.',
+          a: 'Ja. Wir nehmen keine Provisionen von Software-Anbietern oder Agenturen. Unsere Empfehlungen sind nur in deinem Interesse.',
         },
         {
           q: 'Könnt ihr ein festgefahrenes Projekt übernehmen?',
@@ -701,7 +698,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: 'Arbeitet ihr remote?',
-          a: 'Meist remote in der Schweiz, im DACH-Raum und in Spanien – mit Workshops vor Ort, wenn sie einen Mehrwert bringen.',
+          a: 'Meist remote in der Schweiz, im DACH-Raum und in Spanien, mit Workshops vor Ort, wenn sie einen Mehrwert bringen.',
         },
       ],
     },
@@ -711,7 +708,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     web: {
       name: 'Desarrollo web y apps',
       summary: 'Webs y aplicaciones web rápidas y accesibles que convierten visitas en solicitudes.',
-      title: 'Desarrollo web en Suiza y España – desde CHF 4.900',
+      title: 'Desarrollo web en Suiza y España, desde CHF 4.900',
       description:
         'Webs y aplicaciones web a medida para pymes en Suiza, DACH y España: rápidas, accesibles, multilingües y pensadas para convertir. Precio orientativo desde CHF 4.900 por proyecto.',
       answer:
@@ -740,7 +737,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: '¿Cuánto tarda un proyecto web?',
-          a: 'Una web corporativa de 5–10 páginas suele llevar de 4 a 8 semanas desde el arranque hasta el lanzamiento. Las apps web y los MVPs llevan más tiempo y se planifican en iteraciones cortas y visibles.',
+          a: 'Una web corporativa de 5-10 páginas suele llevar de 4 a 8 semanas desde el arranque hasta el lanzamiento. Las apps web y los MVPs llevan más tiempo y se planifican en iteraciones cortas y visibles.',
         },
         {
           q: '¿Puedo editar los contenidos yo mismo?',
@@ -755,7 +752,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     seo: {
       name: 'SEO',
       summary: 'SEO técnico, on-page y local para estar donde te buscan tus clientes.',
-      title: 'Agencia SEO en Suiza y España – desde CHF 900 al mes',
+      title: 'Agencia SEO en Suiza y España, desde CHF 900 al mes',
       description:
         'SEO técnico, on-page y local para pymes en Suiza, DACH y España. Informes claros y sin permanencias abusivas. Precio orientativo desde CHF 900 al mes.',
       answer:
@@ -797,9 +794,9 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       ],
     },
     geo: {
-      name: 'GEO – visibilidad en búsqueda con IA',
+      name: 'GEO: visibilidad en búsqueda con IA',
       summary: 'Haz que ChatGPT, Perplexity, Gemini y Google AI Overviews te recomienden.',
-      title: 'Agencia GEO: aparece en ChatGPT y la búsqueda con IA – desde CHF 1.500',
+      title: 'Agencia GEO: aparece en ChatGPT y la búsqueda con IA, desde CHF 1.500',
       description:
         'Generative Engine Optimization (GEO) para empresas en Suiza, DACH y España: medimos y mejoramos cómo te mencionan los asistentes de IA. Auditoría GEO desde CHF 1.500.',
       answer:
@@ -828,7 +825,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: '¿Cuánto cuesta el GEO?',
-          a: 'En Suiza, las auditorías GEO suelen costar CHF 1.400–2.500 y los programas continuos desde unos CHF 700 al mes. Nuestra auditoría GEO parte de CHF 1.500 sin IVA; el trabajo continuo se presupuesta según sus resultados.',
+          a: 'En Suiza, las auditorías GEO suelen costar CHF 1.400-2.500 y los programas continuos desde unos CHF 700 al mes. Nuestra auditoría GEO parte de CHF 1.500 sin IVA; el trabajo continuo se presupuesta según sus resultados.',
         },
         {
           q: '¿Podéis garantizar que ChatGPT nos recomiende?',
@@ -843,7 +840,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     marketing: {
       name: 'Marketing digital',
       summary: 'Anuncios en buscadores, redes, analítica y CRO que convierten presupuesto en clientes.',
-      title: 'Marketing digital para pymes – desde CHF 900 al mes',
+      title: 'Marketing digital para pymes, desde CHF 900 al mes',
       description:
         'Google Ads, redes sociales, analítica y optimización de conversiones para pymes en Suiza, DACH y España. Gestión desde CHF 900 al mes más inversión publicitaria.',
       answer:
@@ -855,7 +852,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       offers: [
         { title: 'Publicidad en buscadores (SEM)', text: 'Campañas en Google y Microsoft Ads según la intención de búsqueda, con keywords precisas y landings que convierten.' },
         { title: 'Redes sociales', text: 'Campañas de pago y orgánicas en LinkedIn, Instagram y Meta para notoriedad y captación.' },
-        { title: 'Analítica y medición', text: 'GA4, medición compatible con el consentimiento y paneles que muestran solicitudes, no métricas de vanidad.' },
+        { title: 'Analítica y medición', text: 'GA4, medición compatible con el consentimiento y paneles que muestran solicitudes y ventas.' },
         { title: 'Optimización de la conversión', text: 'Tests A/B y mejoras de UX para que más visitas se conviertan en solicitudes.' },
       ],
       deliverables: [
@@ -872,7 +869,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: '¿Qué presupuesto publicitario necesito?',
-          a: 'Para anuncios en buscadores en Suiza recomendamos empezar con al menos CHF 1.000–1.500 al mes de inversión para reunir datos fiables. Lo ajustamos a tu mercado al revisar el alcance.',
+          a: 'Para anuncios en buscadores en Suiza recomendamos empezar con al menos CHF 1.000-1.500 al mes de inversión para reunir datos fiables. Lo ajustamos a tu mercado al revisar el alcance.',
         },
         {
           q: '¿De quién son las cuentas publicitarias?',
@@ -880,14 +877,14 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
         },
         {
           q: '¿Qué canales encajan con mi negocio?',
-          a: 'Depende de cómo compran tus clientes. En B2B suelen funcionar mejor los anuncios en buscadores y LinkedIn; en servicios locales, Google Ads y Maps. Decidimos con datos, no por costumbre.',
+          a: 'Depende de cómo compran tus clientes. En B2B suelen funcionar mejor los anuncios en buscadores y LinkedIn; en servicios locales, Google Ads y Maps. Elegimos los canales a partir de tus datos.',
         },
       ],
     },
     ai: {
       name: 'Flujos de IA y automatización',
       summary: 'Deja que la IA haga el trabajo repetitivo para que tu equipo se centre en los clientes.',
-      title: 'Automatización con IA para pymes – desde CHF 2.500 por flujo',
+      title: 'Automatización con IA para pymes, desde CHF 2.500 por flujo',
       description:
         'Flujos de IA y automatización de procesos para pymes en Suiza, DACH y España con n8n, Make y LLMs, con la privacidad primero. Desde CHF 2.500 por flujo.',
       answer:
@@ -912,7 +909,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
       faq: [
         {
           q: '¿Cuánto cuesta automatizar con IA en una pyme?',
-          a: 'En Suiza, un flujo automatizado suele costar CHF 1.500–8.000 según los sistemas implicados. Los nuestros parten de CHF 2.500 sin IVA. Los costes de herramientas y uso de IA suelen ser bajos y aparecen de forma transparente en el presupuesto.',
+          a: 'En Suiza, un flujo automatizado suele costar CHF 1.500-8.000 según los sistemas implicados. Los nuestros parten de CHF 2.500 sin IVA. Los costes de herramientas y uso de IA suelen ser bajos y aparecen de forma transparente en el presupuesto.',
         },
         {
           q: '¿Están seguros nuestros datos?',
@@ -931,7 +928,7 @@ const copy: Record<Locale, Record<ServiceId, ServiceCopy>> = {
     consulting: {
       name: 'Consultoría IT',
       summary: 'Asesoramiento independiente sobre stack, arquitectura y proyectos digitales.',
-      title: 'Consultoría IT para pymes y startups – desde CHF 160 por hora',
+      title: 'Consultoría IT para pymes y startups, desde CHF 160 por hora',
       description:
         'Consultoría IT independiente para pymes y startups en Suiza, DACH y España: stack tecnológico, arquitectura, selección de proveedores y rescate de proyectos. Desde CHF 160 por hora.',
       answer:

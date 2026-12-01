@@ -51,7 +51,7 @@ export const projectMeta: Record<
     name: 'Sijôu',
     url: 'https://sijou.vercel.app',
     repo: 'https://github.com/franciscojgonzalezfernandez-lgtm/sijou',
-    year: '2026–2027',
+    year: '2026-2027',
     status: 'building',
     services: ['web', 'seo', 'consulting'],
     stack: ['Next.js', 'Payload CMS 3', 'Neon Postgres', 'Better Auth', 'Stripe Checkout + TWINT', 'Vercel Blob', 'Resend', 'Sentry', 'Lighthouse CI', 'Playwright'],
@@ -91,7 +91,7 @@ export type ProjectCopy = {
 };
 
 type Shared = {
-  overview: { eyebrow: string; lead: string; cardCta: string };
+  overview: { lead: string; cardCta: string };
   status: Record<ProjectStatus, string>;
   labels: {
     client: string;
@@ -115,8 +115,7 @@ type Shared = {
 export const workShared: Record<Locale, Shared> = {
   en: {
     overview: {
-      eyebrow: 'Selected work',
-      lead: 'Real products we designed, built and run: a booking platform, an AI-visibility SaaS, an online shop and a portfolio that behaves like an operating system. Every number on these pages is measured, not promised.',
+      lead: 'Real products we designed, built and run: a booking platform, an AI-visibility SaaS, an online shop and a portfolio that behaves like an operating system. The numbers on these pages come from the live products.',
       cardCta: 'Read the case study',
     },
     status: { live: 'Live', beta: 'Closed beta', building: 'In development' },
@@ -144,8 +143,7 @@ export const workShared: Record<Locale, Shared> = {
   },
   de: {
     overview: {
-      eyebrow: 'Ausgewählte Projekte',
-      lead: 'Echte Produkte, die wir gestaltet, gebaut und betrieben haben: eine Buchungsplattform, ein SaaS für KI-Sichtbarkeit, ein Onlineshop und ein Portfolio, das sich wie ein Betriebssystem verhält. Jede Zahl auf diesen Seiten ist gemessen, nicht versprochen.',
+      lead: 'Echte Produkte, die wir gestaltet, gebaut und betrieben haben: eine Buchungsplattform, ein SaaS für KI-Sichtbarkeit, ein Onlineshop und ein Portfolio, das sich wie ein Betriebssystem verhält. Die Zahlen auf diesen Seiten stammen aus den laufenden Produkten.',
       cardCta: 'Zur Fallstudie',
     },
     status: { live: 'Live', beta: 'Geschlossene Beta', building: 'In Entwicklung' },
@@ -173,8 +171,7 @@ export const workShared: Record<Locale, Shared> = {
   },
   es: {
     overview: {
-      eyebrow: 'Proyectos seleccionados',
-      lead: 'Productos reales que hemos diseñado, construido y operamos: una plataforma de reservas, un SaaS de visibilidad en IA, una tienda online y un portfolio que se comporta como un sistema operativo. Cada cifra de estas páginas está medida, no prometida.',
+      lead: 'Productos reales que hemos diseñado, construido y operamos: una plataforma de reservas, un SaaS de visibilidad en IA, una tienda online y un portfolio que se comporta como un sistema operativo. Las cifras de estas páginas salen de los productos en producción.',
       cardCta: 'Ver el caso',
     },
     status: { live: 'En producción', beta: 'Beta cerrada', building: 'En desarrollo' },
@@ -244,9 +241,9 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       summary:
         'GEOMASTER is our generative engine optimization (GEO) platform. It asks real questions to ChatGPT, Gemini and Claude with web search on, in English, German, French and Spanish, extracts which brands they recommend and which pages they cite, and turns the gaps into recommendations whose impact is checked on the next scan.',
       challenge:
-        'When someone asks an AI assistant for a recommendation, the answer names two or three brands and the decision is made there. A brand that is not named simply disappears, and has no reliable way to find out. AI answers also change from one run to the next, so a single screenshot of a chat proves nothing.',
+        'When someone asks an AI assistant for a recommendation, the answer names two or three brands and the decision is made there. A brand that is not named disappears, and has no reliable way to find out. AI answers also change from one run to the next, so a single screenshot of a chat proves nothing.',
       approach: [
-        { title: 'Statistics, not anecdotes', text: 'Every answer is treated as a sample. Each metric comes with a 95 % confidence interval (Wilson and bootstrap) and any breakdown under 30 answers shows “insufficient data” instead of a number.' },
+        { title: 'Confidence intervals on every metric', text: 'Every answer is treated as a sample. Each metric comes with a 95 % confidence interval (Wilson and bootstrap) and any breakdown under 30 answers shows “insufficient data” instead of a number.' },
         { title: 'One GEO Score, five axes', text: 'Presence, prominence, share of voice, authority (citations of your own domain) and a technical audit: AI bots in robots.txt, llms.txt, structured data and hreflang.' },
         { title: 'Three AI providers behind one layer', text: 'OpenAI, Gemini and Claude with their web search tools, behind a provider adapter that records model, tokens and real cost for every call, with a budget guard.' },
         { title: 'Built for Swiss data rules', text: 'Next.js on Vercel and a Java core on Fly.io, both in Frankfurt, Neon Postgres in the EU, and tracing without prompt text by default.' },
@@ -325,14 +322,14 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       client: 'Ride Flumserberg (die eigene Snowboardschule unseres Gründers)',
       industry: 'Sport & Tourismus',
       summary:
-        'Ride Flumserberg ist eine private Snowboardschule in den Schweizer Alpen. Wir haben die Markenwebsite und eine komplette Buchungsplattform gebaut: eine Buchung in fünf Schritten auf Englisch, Deutsch und Spanisch, Zahlung per Karte, TWINT, Apple Pay und Google Pay sowie Backoffices für den Inhaber und jeden Instruktor – ohne Provision an Buchungsportale.',
+        'Ride Flumserberg ist eine private Snowboardschule in den Schweizer Alpen. Wir haben die Markenwebsite und eine komplette Buchungsplattform gebaut: eine Buchung in fünf Schritten auf Englisch, Deutsch und Spanisch, Zahlung per Karte, TWINT, Apple Pay und Google Pay sowie Backoffices für den Inhaber und jeden Instruktor, ohne Provision an Buchungsportale.',
       challenge:
         'Standard-Buchungstools wie Bókun, Peek oder FareHarbor funktionieren, sehen aber aus wie bei jeder anderen Schule und behalten bis zu 18 % Provision pro Lektion. Eine kleine Premium-Schule brauchte eine eigene Marke, eine Buchung, die Touristen auf dem Handy in ihrer Sprache abschliessen, und Werkzeuge für die Saison: Preise, Verfügbarkeiten, Schlechtwettertage und Marketingkampagnen.',
       approach: [
         { title: 'Buchung in fünf Schritten', text: 'Lektion → Datum → Zeit und Instruktor → Angaben → Zahlung, auf einer Seite, die deinen Fortschritt nie verliert. Ein smarter Kalender zeigt einen Tag nur als frei, wenn ein Instruktor verfügbar ist.' },
-        { title: 'Zahlungen, denen man vertraut', text: 'Stripe Payment Element mit Karte, TWINT, Apple Pay und Google Pay. Buchungen werden über einen signierten, idempotenten Webhook in einer einzigen Datenbanktransaktion bestätigt – nie vom Browser.' },
+        { title: 'Zahlungen, denen man vertraut', text: 'Stripe Payment Element mit Karte, TWINT, Apple Pay und Google Pay. Buchungen werden über einen signierten, idempotenten Webhook in einer einzigen Datenbanktransaktion bestätigt, nie vom Browser.' },
         { title: 'Cockpit für den Inhaber', text: 'Preise pro Lektion mit Aktionspreisen, Saisonkalender, Rabattcodes für Partner, Banner auf der Startseite, Kampagnen-Tracking per QR-Code und UTM und ein Schlechtwetter-Tool, das einen Tag absagt und jede Buchung erstattet.' },
-        { title: 'Instruktoren-Panel & E-Mails', text: 'Jeder Coach verwaltet Verfügbarkeit, öffentliches Profil und private Notizen zu Schülern. Bestätigung mit Kalendereinladung, Erinnerung am Vortag und eine E-Mail nach der Lektion mit Bitte um Google-Bewertung – in der Sprache des Buchenden.' },
+        { title: 'Instruktoren-Panel & E-Mails', text: 'Jeder Coach verwaltet Verfügbarkeit, öffentliches Profil und private Notizen zu Schülern. Bestätigung mit Kalendereinladung, Erinnerung am Vortag und eine E-Mail nach der Lektion mit Bitte um Google-Bewertung, in der Sprache des Buchenden.' },
       ],
       results: [
         { value: '1,65 s', label: 'Largest Contentful Paint bei echten Nutzern (p75)' },
@@ -355,20 +352,20 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       client: 'Unser eigenes Produkt',
       industry: 'SaaS · KI-Suche (GEO)',
       summary:
-        'GEOMASTER ist unsere Plattform für Generative Engine Optimization (GEO). Sie stellt ChatGPT, Gemini und Claude echte Fragen mit aktivierter Websuche – auf Englisch, Deutsch, Französisch und Spanisch –, erkennt, welche Marken empfohlen und welche Seiten zitiert werden, und macht aus den Lücken Empfehlungen, deren Wirkung beim nächsten Scan geprüft wird.',
+        'GEOMASTER ist unsere Plattform für Generative Engine Optimization (GEO). Sie stellt ChatGPT, Gemini und Claude echte Fragen mit aktivierter Websuche auf Englisch, Deutsch, Französisch und Spanisch, erkennt, welche Marken empfohlen und welche Seiten zitiert werden, und macht aus den Lücken Empfehlungen, deren Wirkung beim nächsten Scan geprüft wird.',
       challenge:
-        'Fragt jemand einen KI-Assistenten nach einer Empfehlung, nennt die Antwort zwei oder drei Marken – und dort fällt die Entscheidung. Eine Marke, die nicht genannt wird, verschwindet einfach und hat keine verlässliche Möglichkeit, das zu erfahren. Zudem ändern sich KI-Antworten von Durchlauf zu Durchlauf: Ein einzelner Screenshot eines Chats beweist nichts.',
+        'Fragt jemand einen KI-Assistenten nach einer Empfehlung, nennt die Antwort zwei oder drei Marken, und dort fällt die Entscheidung. Eine Marke, die nicht genannt wird, verschwindet und hat keine verlässliche Möglichkeit, das zu erfahren. Zudem ändern sich KI-Antworten von Durchlauf zu Durchlauf: Ein einzelner Screenshot eines Chats beweist nichts.',
       approach: [
-        { title: 'Statistik statt Anekdoten', text: 'Jede Antwort ist eine Stichprobe. Jede Kennzahl kommt mit einem 95-%-Konfidenzintervall (Wilson und Bootstrap), und jede Aufschlüsselung mit weniger als 30 Antworten zeigt «zu wenige Daten» statt einer Zahl.' },
+        { title: 'Konfidenzintervall für jede Kennzahl', text: 'Jede Antwort ist eine Stichprobe. Jede Kennzahl kommt mit einem 95-%-Konfidenzintervall (Wilson und Bootstrap), und jede Aufschlüsselung mit weniger als 30 Antworten zeigt «zu wenige Daten» statt einer Zahl.' },
         { title: 'Ein GEO-Score, fünf Achsen', text: 'Präsenz, Prominenz, Share of Voice, Autorität (Zitate der eigenen Domain) und ein technisches Audit: KI-Bots in robots.txt, llms.txt, strukturierte Daten und hreflang.' },
-        { title: 'Drei KI-Anbieter hinter einer Schicht', text: 'OpenAI, Gemini und Claude mit ihren Websuche-Tools, hinter einem Provider-Adapter, der Modell, Tokens und echte Kosten jedes Aufrufs erfasst – mit Budgetschutz.' },
+        { title: 'Drei KI-Anbieter hinter einer Schicht', text: 'OpenAI, Gemini und Claude mit ihren Websuche-Tools, hinter einem Provider-Adapter, der Modell, Tokens und echte Kosten jedes Aufrufs erfasst, mit Budgetschutz.' },
         { title: 'Für Schweizer Datenschutz gebaut', text: 'Next.js auf Vercel und ein Java-Core auf Fly.io, beide in Frankfurt, Neon Postgres in der EU und Tracing standardmässig ohne Prompt-Texte.' },
       ],
       results: [
         { value: '3', label: 'Gemessene KI-Assistenten: ChatGPT, Gemini und Claude' },
         { value: '4', label: 'Sprachen pro Scan: EN, DE, FR, ES' },
         { value: '95 %', label: 'Konfidenzintervall bei jeder Kennzahl' },
-        { value: '20 %', label: 'Ausgangswert der KI-Erwähnungen unseres ersten Kunden – die Zahl, die wir jetzt steigern' },
+        { value: '20 %', label: 'Ausgangswert der KI-Erwähnungen unseres ersten Kunden (die Zahl, die wir jetzt steigern)' },
       ],
       alts: {
         cover: 'GEOMASTER-Vorschau: ein GEO-Score von 62 mit 95-%-Konfidenzintervall und Erwähnungsraten für ChatGPT, Gemini und Claude.',
@@ -384,7 +381,7 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       summary:
         'Sijôu ist eine Schweizer Ein-Frau-Marke für Naturkosmetik. Wir bauen ihren Onlineshop auf Englisch, Deutsch und Spanisch, mit Preisen in CHF und Zahlung per TWINT und Karte, dazu ein spanisches Admin-Panel, in dem die Inhaberin Produkte, Lager mit Chargen und Ablaufdaten, Bestellungen und Inhalte vom Handy aus verwaltet.',
       challenge:
-        'Kosmetik hat Chargen und Ablaufdaten, Produkte sind ausverkauft und kommen wieder, und die Inhaberin macht alles allein. Shop-Baukästen verstecken diese Komplexität oder können sie nicht abbilden – und liefern selten schnelle, barrierefreie Seiten in drei Sprachen. Der Shop muss ohne Entwickler bedienbar und schnell genug sein, um in der Suche mitzuhalten.',
+        'Kosmetik hat Chargen und Ablaufdaten, Produkte sind ausverkauft und kommen wieder, und die Inhaberin macht alles allein. Shop-Baukästen verstecken diese Komplexität oder können sie nicht abbilden und liefern selten schnelle, barrierefreie Seiten in drei Sprachen. Der Shop muss ohne Entwickler bedienbar und schnell genug sein, um in der Suche mitzuhalten.',
       approach: [
         { title: 'Ein Admin, den sie allein bedient', text: 'Payload CMS mit spanischem Admin: Produkte mit Varianten, Sets und übersetzten Inhalten, die erst veröffentlicht werden können, wenn alle drei Sprachen vollständig sind.' },
         { title: 'Lager, das Ablaufdaten respektiert', text: 'Der Bestand besteht aus Chargen; Verkäufe verbrauchen zuerst die Charge, die am frühesten abläuft, abgelaufene Einheiten werden automatisch ausgebucht und Produkte kurz vor Ablauf wandern in einen Angebotsbereich.' },
@@ -407,12 +404,12 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       client: 'Javi González, unser Gründer',
       industry: 'Personal Brand',
       summary:
-        'JaviOS ist das Portfolio unseres Gründers, gebaut als nachgemachtes Betriebssystem: ein macOS-Desktop auf grossen Bildschirmen und ein iOS-Homescreen auf dem Handy. Projekte, Lebenslauf, Zertifikate und Kontakt leben in Fenstern und Apps – auf Englisch, Deutsch und Spanisch –, und jede Route liefert trotzdem crawlbares HTML für Suchmaschinen.',
+        'JaviOS ist das Portfolio unseres Gründers, gebaut als nachgemachtes Betriebssystem: ein macOS-Desktop auf grossen Bildschirmen und ein iOS-Homescreen auf dem Handy. Projekte, Lebenslauf, Zertifikate und Kontakt leben in Fenstern und Apps (auf Englisch, Deutsch und Spanisch), und jede Route liefert trotzdem crawlbares HTML für Suchmaschinen.',
       challenge:
-        'Entwickler-Portfolios sehen meist gleich aus: ein Hero, ein Raster aus Karten und ein Kontaktformular. Dieses sollte so einprägsam sein, dass Recruiter und Kunden es erkunden wollen – und trotzdem schnell, per Link teilbar und für Suchmaschinen lesbar bleiben, die in einer App-ähnlichen Oberfläche normalerweise nichts sehen.',
+        'Entwickler-Portfolios sehen meist gleich aus: ein Hero, ein Raster aus Karten und ein Kontaktformular. Dieses sollte so einprägsam sein, dass Recruiter und Kunden es erkunden wollen, und trotzdem schnell, per Link teilbar und für Suchmaschinen lesbar bleiben, die in einer App-ähnlichen Oberfläche normalerweise nichts sehen.',
       approach: [
         { title: 'Zwei Oberflächen, eine Codebasis', text: 'Ein Fenstermanager mit Ordnern, Dock und Widgets auf dem Desktop; ein iOS-Homescreen mit Apps auf dem Handy.' },
-        { title: 'Deep Links überall', text: 'Jedes Fenster hat eine eigene URL, und die Adresszeile folgt dem Fenster im Vordergrund – so lässt sich jedes Projekt direkt teilen.' },
+        { title: 'Deep Links überall', text: 'Jedes Fenster hat eine eigene URL, und die Adresszeile folgt dem Fenster im Vordergrund. So lässt sich jedes Projekt direkt teilen.' },
         { title: 'Crawlbar by Design', text: 'Jede Route liefert ihren echten Inhalt als statisches HTML, damit Suchmaschinen die Texte und Links der Fenster sehen.' },
         { title: 'Kein Server nötig', text: 'Next.js 16 als statischer Export, per GitHub Actions auf GitHub Pages deployt, mit typisierten Übersetzungen, die den Build abbrechen, wenn eine Sprache fehlt.' },
       ],
@@ -470,9 +467,9 @@ export const projects: Record<Locale, Record<ProjectId, ProjectCopy>> = {
       summary:
         'GEOMASTER es nuestra plataforma de Generative Engine Optimization (GEO). Hace preguntas reales a ChatGPT, Gemini y Claude con la búsqueda web activada, en inglés, alemán, francés y español, extrae qué marcas recomiendan y qué páginas citan, y convierte los huecos en recomendaciones cuyo impacto se comprueba en el siguiente escaneo.',
       challenge:
-        'Cuando alguien pide una recomendación a un asistente de IA, la respuesta nombra dos o tres marcas y la decisión se toma ahí. Una marca que no aparece simplemente desaparece, y no tiene una forma fiable de saberlo. Además, las respuestas de la IA cambian de una ejecución a otra, así que una captura de un chat no demuestra nada.',
+        'Cuando alguien pide una recomendación a un asistente de IA, la respuesta nombra dos o tres marcas y la decisión se toma ahí. Una marca que no aparece desaparece, y no tiene una forma fiable de saberlo. Además, las respuestas de la IA cambian de una ejecución a otra, así que una captura de un chat no demuestra nada.',
       approach: [
-        { title: 'Estadística, no anécdotas', text: 'Cada respuesta es una muestra. Cada métrica lleva un intervalo de confianza del 95 % (Wilson y bootstrap), y cualquier desglose con menos de 30 respuestas muestra «datos insuficientes» en lugar de una cifra.' },
+        { title: 'Intervalo de confianza en cada métrica', text: 'Cada respuesta es una muestra. Cada métrica lleva un intervalo de confianza del 95 % (Wilson y bootstrap), y cualquier desglose con menos de 30 respuestas muestra «datos insuficientes» en lugar de una cifra.' },
         { title: 'Un GEO Score, cinco ejes', text: 'Presencia, prominencia, cuota de voz, autoridad (citas a tu propio dominio) y una auditoría técnica: bots de IA en robots.txt, llms.txt, datos estructurados y hreflang.' },
         { title: 'Tres proveedores de IA tras una capa', text: 'OpenAI, Gemini y Claude con sus herramientas de búsqueda web, tras un adaptador que registra modelo, tokens y coste real de cada llamada, con control de presupuesto.' },
         { title: 'Pensado para la normativa suiza', text: 'Next.js en Vercel y un núcleo Java en Fly.io, ambos en Fráncfort, Neon Postgres en la UE y trazas sin texto de los prompts por defecto.' },
