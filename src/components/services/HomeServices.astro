@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../../i18n/config';
+import { pathFor } from '../../i18n/routes';
+import { servicesShared } from '../../i18n/services';
+import ServiceGrid from './ServiceGrid.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = servicesShared[locale];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="home-services-title" data-home-services>
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-2xl">
+      <p class="text-xs tracking-[0.35em] text-cyan uppercase">{s.home.eyebrow}</p>
+      <h2 id="home-services-title" class="mt-4 font-display text-4xl font-semibold text-balance sm:text-5xl">
+        {s.home.heading}
+      </h2>
+      <p class="mt-5 text-lg text-pretty text-muted">{s.home.lead}</p>
+    </div>
+    <a
+      href={pathFor('services', locale)}
+      class="group inline-flex items-center gap-2 rounded-full border border-muted/30 px-5 py-2.5 text-sm transition-colors hover:border-cyan"
+      data-all-services
+    >
+      {s.home.all}
+      <span class="text-cyan transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="mt-12">
+    <ServiceGrid locale={locale} headingLevel={3} />
+  </div>
+  <p class="mt-6 max-w-3xl text-sm text-dim">{s.price.note} {s.price.vat}.</p>
+</section>

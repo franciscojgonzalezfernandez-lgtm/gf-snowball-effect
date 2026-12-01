@@ -56,6 +56,8 @@ export type ServiceCopy = {
 
 type Shared = {
   overview: { lead: string; cardCta: string };
+  /** Services section on the home page. */
+  home: { eyebrow: string; heading: string; lead: string; all: string };
   price: { label: string; from: string; units: Record<PriceUnit, string>; vat: string; note: string; adSpend: string };
   sections: { offers: string; deliverables: string; process: string; faq: string; others: string };
   process: { title: string; text: string }[];
@@ -66,6 +68,12 @@ type Shared = {
 
 export const servicesShared: Record<Locale, Shared> = {
   en: {
+    home: {
+      eyebrow: 'Services',
+      heading: 'What we build for you',
+      lead: 'Six services that work together, each with a transparent starting price. Pick one or combine them.',
+      all: 'All services and prices',
+    },
     overview: {
       lead: 'Six services that compound: a fast site, found on Google and in AI answers, filled by marketing and run by automation. Every service shows a transparent starting price.',
       cardCta: 'Details & pricing',
@@ -100,6 +108,12 @@ export const servicesShared: Record<Locale, Shared> = {
     breadcrumb: 'Breadcrumb',
   },
   de: {
+    home: {
+      eyebrow: 'Leistungen',
+      heading: 'Was wir für dich bauen',
+      lead: 'Sechs Leistungen, die zusammenspielen, jede mit transparentem Einstiegspreis. Wähle eine oder kombiniere sie.',
+      all: 'Alle Leistungen und Preise',
+    },
     overview: {
       lead: 'Sechs Leistungen, die sich gegenseitig verstärken: eine schnelle Website, gefunden auf Google und in KI-Antworten, gefüllt durch Marketing und entlastet durch Automatisierung. Jede Leistung mit transparentem Einstiegspreis.',
       cardCta: 'Details & Preise',
@@ -134,6 +148,12 @@ export const servicesShared: Record<Locale, Shared> = {
     breadcrumb: 'Navigationspfad',
   },
   es: {
+    home: {
+      eyebrow: 'Servicios',
+      heading: 'Lo que construimos para ti',
+      lead: 'Seis servicios que funcionan juntos, cada uno con un precio de partida transparente. Elige uno o combínalos.',
+      all: 'Todos los servicios y precios',
+    },
     overview: {
       lead: 'Seis servicios que se refuerzan entre sí: una web rápida, encontrada en Google y en las respuestas de la IA, alimentada por marketing y aligerada por la automatización. Cada servicio con un precio de partida transparente.',
       cardCta: 'Detalles y precios',
