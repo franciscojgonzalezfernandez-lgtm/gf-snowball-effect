@@ -22,9 +22,7 @@ const ringLength = 2 * Math.PI * 15.9;
   {
     kinds.map((kind, i) => (
       <figure class="sv-card" data-story-visual={kind}>
-        <p class="sv-step">
-          {String(i + 1).padStart(2, '0')} · {steps[i]?.title}
-        </p>
+        <p class="sv-step">{steps[i]?.title}</p>
         <p class="sv-pitch">{steps[i]?.pitch}</p>
 
         {kind === 'build' && (
