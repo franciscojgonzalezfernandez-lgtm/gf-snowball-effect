@@ -16,6 +16,7 @@ import CaseStudy from '../../components/work/CaseStudy.astro';
 import { projectAlternates, projectIds, projectMeta, projects, type ProjectId } from '../../i18n/work';
 import { caseStudySchema, workOverviewSchema } from '../../lib/seo/work';
 import { projectImages } from '../../assets/work';
+import LegalPage from '../../components/legal/LegalPage.astro';
 
 /**
  * One static page per (locale × route key) with localized slugs, plus one page per service
@@ -71,6 +72,10 @@ const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, form
   ) : routeKey === 'work' ? (
     <BaseLayout locale={locale} routeKey="work" schema={workOverviewSchema(locale)}>
       <WorkOverview locale={locale} />
+    </BaseLayout>
+  ) : routeKey === 'imprint' || routeKey === 'privacy' ? (
+    <BaseLayout locale={locale} routeKey={routeKey}>
+      <LegalPage locale={locale} page={routeKey} />
     </BaseLayout>
   ) : routeKey === 'services' ? (
     <BaseLayout locale={locale} routeKey="services" schema={servicesOverviewSchema(locale)}>

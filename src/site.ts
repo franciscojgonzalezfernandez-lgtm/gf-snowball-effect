@@ -6,6 +6,15 @@ export const site = {
   email: 'hello@gf-snowball-effect.ch',
   founder: 'Javi González Fernández',
   country: 'CH',
+  /** Legal entity behind the brand (imprint, privacy policy, Organization JSON-LD). */
+  legal: {
+    owner: 'Francisco Javier González Fernández',
+    streetAddress: 'Josefstrasse 4',
+    postalCode: '8610',
+    locality: 'Uster',
+    region: 'ZH',
+    phone: '+41 76 638 18 70',
+  },
   areaServed: ['CH', 'DE', 'AT', 'ES'],
   themeColor: '#050F24',
   /** Public profiles for `sameAs` (task T-5). */
