@@ -16,6 +16,9 @@ import CaseStudy from '../../components/work/CaseStudy.astro';
 import { projectAlternates, projectIds, projectMeta, projects, type ProjectId } from '../../i18n/work';
 import { caseStudySchema, workOverviewSchema } from '../../lib/seo/work';
 import { projectImages } from '../../assets/work';
+import AboutPage from '../../components/about/AboutPage.astro';
+import { aboutSchema } from '../../lib/seo/about';
+import founderHero from '../../assets/about/founder-hero.jpg';
 import LegalPage from '../../components/legal/LegalPage.astro';
 
 /**
@@ -43,6 +46,8 @@ const { routeKey, service, project } = Astro.props as { routeKey: RouteKey; serv
 const t = ui[locale];
 const cover = project && projectImages[project].cover;
 const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
+const founderUrl =
+  routeKey === 'about' ? new URL((await getImage({ src: founderHero, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
 ---
 
 {
@@ -72,6 +77,10 @@ const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, form
   ) : routeKey === 'work' ? (
     <BaseLayout locale={locale} routeKey="work" schema={workOverviewSchema(locale)}>
       <WorkOverview locale={locale} />
+    </BaseLayout>
+  ) : routeKey === 'about' ? (
+    <BaseLayout locale={locale} routeKey="about" schema={aboutSchema(locale, founderUrl!)} ogImage={founderUrl}>
+      <AboutPage locale={locale} />
     </BaseLayout>
   ) : routeKey === 'imprint' || routeKey === 'privacy' ? (
     <BaseLayout locale={locale} routeKey={routeKey}>

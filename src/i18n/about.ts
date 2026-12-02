@@ -1,0 +1,273 @@
+import type { Locale } from './config';
+
+/**
+ * About page copy. Founder facts come from the public portfolio
+ * (javier-gonzalez-portfolio.com/experience) and the PRD; no invented numbers.
+ * No em/en dashes in visible copy; German uses "du" and Swiss spelling.
+ */
+
+/** Public profiles of the founder, used for links and `Person.sameAs`. */
+export const founderProfiles = {
+  linkedin: 'https://www.linkedin.com/in/fjgonzalezfernandez/',
+  github: 'https://github.com/franciscojgonzalezfernandez-lgtm',
+  portfolio: 'https://javier-gonzalez-portfolio.com',
+} as const;
+
+export type ProfileKey = keyof typeof founderProfiles;
+
+/** Tools grouped by what they are used for. Names are proper nouns, so they are not translated. */
+export const stackGroups = {
+  build: ['Astro', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Java + Spring Boot', 'Tailwind CSS', 'Three.js'],
+  data: ['PostgreSQL', 'Prisma', 'Vercel', 'AWS', 'Google Cloud', 'Docker', 'GitHub Actions', 'Playwright'],
+  grow: ['Google Search Console', 'Schema.org', 'GEOMASTER', 'Resend', 'Stripe + TWINT'],
+  ai: ['OpenAI', 'Gemini', 'Claude', 'Langfuse', 'pgvector'],
+} as const;
+
+export type StackGroup = keyof typeof stackGroups;
+
+type AboutCopy = {
+  lead: string;
+  photoAlt: { hero: string; portrait: string };
+  story: { title: string; paragraphs: string[] };
+  founder: {
+    title: string;
+    name: string;
+    role: string;
+    bio: string[];
+    timelineTitle: string;
+    timeline: { year: string; role: string; place: string }[];
+    credentials: string[];
+    profiles: Record<ProfileKey, string>;
+  };
+  principles: { title: string; items: { title: string; text: string }[] };
+  stack: { title: string; lead: string; groups: Record<StackGroup, string> };
+  markets: { title: string; lead: string; items: { name: string; text: string }[] };
+  cta: { title: string; text: string; button: string };
+  /** Short job title for `Person.jobTitle`. */
+  jobTitle: string;
+};
+
+export const about: Record<Locale, AboutCopy> = {
+  en: {
+    lead: 'GF Snowball Effect is a digital agency in Switzerland, founded by full-stack engineer Javi González Fernández. We build websites and web apps, get them found in Google and in AI answers, and automate the routine work around them, for small and mid-sized companies in Switzerland, Germany, Austria and Spain.',
+    photoAlt: {
+      hero: 'Javi González Fernández, founder of GF Snowball Effect, arms crossed, in a navy shirt.',
+      portrait: 'Portrait of Javi González Fernández.',
+    },
+    story: {
+      title: 'Why "Snowball Effect"',
+      paragraphs: [
+        'A faster page ranks a little better. Better rankings bring more visitors, more visitors tell you which pages convert, and the time saved by automation goes into the next improvement. Each step is small. Together they compound.',
+        'The sphere in our logo shows the idea: every node is one piece of work, and every new node connects to the ones already there. We plan projects the same way, starting with the change that pays off first and building on it.',
+      ],
+    },
+    founder: {
+      title: 'The founder',
+      name: 'Javi González Fernández',
+      role: 'Founder and full-stack engineer',
+      bio: [
+        'Javi wrote his first production code in 2017 at the University of Granada. He then spent seven years at Telefónica: four as a full-stack developer, then as lead engineer for a team of 30 building React and Next.js apps, and finally as product owner and project manager for a 40-person team.',
+        'In 2026 he moved to independent work in Switzerland and founded GF Snowball Effect, alongside Ride Flumserberg, his own snowboard school. Its booking platform is one of our case studies. He holds a Master in Digital Marketing and works with clients in English, German and Spanish.',
+      ],
+      timelineTitle: 'Career',
+      timeline: [
+        { year: '2026', role: 'Founder', place: 'GF Snowball Effect and Ride Flumserberg' },
+        { year: '2024', role: 'Product owner and project manager, team of 40', place: 'Telefónica' },
+        { year: '2022', role: 'Lead software engineer, team of 30', place: 'Telefónica' },
+        { year: '2018', role: 'Full-stack developer', place: 'Telefónica' },
+        { year: '2017', role: 'Junior web developer', place: 'University of Granada' },
+      ],
+      credentials: ['Master in Digital Marketing', 'Full-stack engineer since 2017', 'English, German, Spanish'],
+      profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
+    },
+    principles: {
+      title: 'How we work',
+      items: [
+        {
+          title: 'One team from code to ranking',
+          text: 'The people who build your site also handle its SEO and analytics. A technical fix for a ranking problem does not wait for a ticket at another agency.',
+        },
+        {
+          title: 'Prices up front',
+          text: 'Every service shows a starting price in CHF. The final price comes in writing after we have reviewed the full scope with you.',
+        },
+        {
+          title: 'Numbers you can check',
+          text: 'We report from your own Search Console and analytics. For AI search we repeat each measurement and show the margin of error, because one chat screenshot proves nothing.',
+        },
+        {
+          title: 'Senior work on every project',
+          text: 'The founder plans and reviews every project. You talk directly to the person who writes the code.',
+        },
+      ],
+    },
+    stack: {
+      title: 'What we build with',
+      lead: 'The tools behind our case studies. We pick per project, based on what your team can run after launch.',
+      groups: { build: 'Build', data: 'Data and hosting', grow: 'Search and growth', ai: 'AI' },
+    },
+    markets: {
+      title: 'Where we work',
+      lead: 'Based in Switzerland, working remotely across the DACH region and Spain.',
+      items: [
+        { name: 'Switzerland', text: 'Our home market. Prices in CHF, hosting in the EU and data handling under the Swiss revDSG.' },
+        { name: 'Germany and Austria', text: 'German-language sites, with SEO researched for local search intent in each country.' },
+        { name: 'Spain', text: 'Spanish is our founder’s first language, so Spanish sites are written natively.' },
+      ],
+    },
+    cta: {
+      title: 'Work with us',
+      text: 'Tell us about your project in two minutes. You get a first assessment within one business day.',
+      button: 'Start your project',
+    },
+    jobTitle: 'Founder and full-stack engineer',
+  },
+  de: {
+    lead: 'GF Snowball Effect ist eine Digitalagentur in der Schweiz, gegründet vom Full-Stack-Entwickler Javi González Fernández. Wir bauen Websites und Web-Apps, bringen sie in Google und in KI-Antworten nach vorne und automatisieren die Routinearbeit drumherum, für KMU in der Schweiz, in Deutschland, Österreich und Spanien.',
+    photoAlt: {
+      hero: 'Javi González Fernández, Gründer von GF Snowball Effect, mit verschränkten Armen im dunkelblauen Hemd.',
+      portrait: 'Porträt von Javi González Fernández.',
+    },
+    story: {
+      title: 'Warum «Snowball Effect»',
+      paragraphs: [
+        'Eine schnellere Seite rankt ein wenig besser. Bessere Rankings bringen mehr Besucher, mehr Besucher zeigen, welche Seiten konvertieren, und die Zeit, die Automatisierung spart, fliesst in die nächste Verbesserung. Jeder Schritt ist klein. Zusammen wachsen sie exponentiell.',
+        'Die Kugel in unserem Logo zeigt die Idee: Jeder Knoten ist ein Stück Arbeit, und jeder neue Knoten verbindet sich mit den bestehenden. So planen wir auch Projekte: Wir beginnen mit der Änderung, die sich zuerst auszahlt, und bauen darauf auf.',
+      ],
+    },
+    founder: {
+      title: 'Der Gründer',
+      name: 'Javi González Fernández',
+      role: 'Gründer und Full-Stack-Entwickler',
+      bio: [
+        'Javi schrieb 2017 an der Universität Granada seinen ersten produktiven Code. Danach war er sieben Jahre bei Telefónica: vier Jahre als Full-Stack-Entwickler, dann als Lead Engineer für ein 30-köpfiges Team, das React- und Next.js-Apps baute, und zuletzt als Product Owner und Projektleiter für ein Team von 40 Personen.',
+        '2026 machte er sich in der Schweiz selbstständig und gründete GF Snowball Effect, dazu seine eigene Snowboardschule Ride Flumserberg. Deren Buchungsplattform ist eine unserer Fallstudien. Er hat einen Master in Digital Marketing und arbeitet mit Kunden auf Englisch, Deutsch und Spanisch.',
+      ],
+      timelineTitle: 'Werdegang',
+      timeline: [
+        { year: '2026', role: 'Gründer', place: 'GF Snowball Effect und Ride Flumserberg' },
+        { year: '2024', role: 'Product Owner und Projektleiter, Team von 40', place: 'Telefónica' },
+        { year: '2022', role: 'Lead Software Engineer, Team von 30', place: 'Telefónica' },
+        { year: '2018', role: 'Full-Stack-Entwickler', place: 'Telefónica' },
+        { year: '2017', role: 'Junior-Webentwickler', place: 'Universität Granada' },
+      ],
+      credentials: ['Master in Digital Marketing', 'Full-Stack-Entwickler seit 2017', 'Englisch, Deutsch, Spanisch'],
+      profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
+    },
+    principles: {
+      title: 'So arbeiten wir',
+      items: [
+        {
+          title: 'Ein Team vom Code bis zum Ranking',
+          text: 'Wer deine Website baut, kümmert sich auch um SEO und Analytics. Ein technischer Fix für ein Ranking-Problem wartet nicht auf ein Ticket bei einer anderen Agentur.',
+        },
+        {
+          title: 'Preise vorab',
+          text: 'Jede Leistung zeigt einen Startpreis in CHF. Den finalen Preis bekommst du schriftlich, nachdem wir den ganzen Umfang mit dir besprochen haben.',
+        },
+        {
+          title: 'Zahlen, die du prüfen kannst',
+          text: 'Wir berichten aus deiner eigenen Search Console und deinem Analytics. Bei KI-Suche wiederholen wir jede Messung und zeigen die Fehlermarge, denn ein einzelner Chat-Screenshot beweist nichts.',
+        },
+        {
+          title: 'Erfahrung in jedem Projekt',
+          text: 'Der Gründer plant und prüft jedes Projekt. Du sprichst direkt mit der Person, die den Code schreibt.',
+        },
+      ],
+    },
+    stack: {
+      title: 'Womit wir bauen',
+      lead: 'Die Werkzeuge hinter unseren Fallstudien. Wir wählen pro Projekt, je nachdem, was dein Team nach dem Launch selbst betreiben kann.',
+      groups: { build: 'Entwicklung', data: 'Daten und Hosting', grow: 'Suche und Wachstum', ai: 'KI' },
+    },
+    markets: {
+      title: 'Wo wir arbeiten',
+      lead: 'Mit Sitz in der Schweiz, remote im ganzen DACH-Raum und in Spanien.',
+      items: [
+        { name: 'Schweiz', text: 'Unser Heimmarkt. Preise in CHF, Hosting in der EU und Datenschutz nach revDSG.' },
+        { name: 'Deutschland und Österreich', text: 'Deutschsprachige Websites, mit SEO recherchiert für die lokalen Suchabsichten in jedem Land.' },
+        { name: 'Spanien', text: 'Spanisch ist die Muttersprache unseres Gründers, spanische Websites schreiben wir deshalb nativ.' },
+      ],
+    },
+    cta: {
+      title: 'Arbeite mit uns',
+      text: 'Beschreib dein Projekt in zwei Minuten. Du bekommst innerhalb eines Arbeitstags eine erste Einschätzung.',
+      button: 'Projekt starten',
+    },
+    jobTitle: 'Gründer und Full-Stack-Entwickler',
+  },
+  es: {
+    lead: 'GF Snowball Effect es una agencia digital en Suiza, fundada por el ingeniero full-stack Javi González Fernández. Creamos webs y aplicaciones web, las posicionamos en Google y en las respuestas de la IA y automatizamos el trabajo rutinario que las rodea, para pymes de Suiza, Alemania, Austria y España.',
+    photoAlt: {
+      hero: 'Javi González Fernández, fundador de GF Snowball Effect, de brazos cruzados con camisa azul marino.',
+      portrait: 'Retrato de Javi González Fernández.',
+    },
+    story: {
+      title: 'Por qué «Snowball Effect»',
+      paragraphs: [
+        'Una página más rápida posiciona un poco mejor. Mejores posiciones traen más visitas, más visitas muestran qué páginas convierten, y el tiempo que ahorra la automatización se invierte en la siguiente mejora. Cada paso es pequeño. Juntos se acumulan.',
+        'La esfera de nuestro logo resume la idea: cada nodo es una pieza de trabajo, y cada nodo nuevo se conecta con los que ya existen. Así planificamos los proyectos: empezamos por el cambio que antes da resultado y construimos sobre él.',
+      ],
+    },
+    founder: {
+      title: 'El fundador',
+      name: 'Javi González Fernández',
+      role: 'Fundador e ingeniero full-stack',
+      bio: [
+        'Javi escribió su primer código en producción en 2017, en la Universidad de Granada. Después pasó siete años en Telefónica: cuatro como desarrollador full-stack, luego como lead engineer de un equipo de 30 personas que creaba aplicaciones en React y Next.js, y por último como product owner y project manager de un equipo de 40.',
+        'En 2026 empezó a trabajar por su cuenta en Suiza y fundó GF Snowball Effect, junto con Ride Flumserberg, su propia escuela de snowboard. Su plataforma de reservas es uno de nuestros casos de éxito. Tiene un Máster en Marketing Digital y trabaja con clientes en inglés, alemán y español.',
+      ],
+      timelineTitle: 'Trayectoria',
+      timeline: [
+        { year: '2026', role: 'Fundador', place: 'GF Snowball Effect y Ride Flumserberg' },
+        { year: '2024', role: 'Product owner y project manager, equipo de 40', place: 'Telefónica' },
+        { year: '2022', role: 'Lead software engineer, equipo de 30', place: 'Telefónica' },
+        { year: '2018', role: 'Desarrollador full-stack', place: 'Telefónica' },
+        { year: '2017', role: 'Desarrollador web junior', place: 'Universidad de Granada' },
+      ],
+      credentials: ['Máster en Marketing Digital', 'Ingeniero full-stack desde 2017', 'Inglés, alemán, español'],
+      profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
+    },
+    principles: {
+      title: 'Cómo trabajamos',
+      items: [
+        {
+          title: 'Un equipo del código al posicionamiento',
+          text: 'Quien construye tu web también se ocupa del SEO y la analítica. Un arreglo técnico para un problema de posicionamiento no espera a un ticket en otra agencia.',
+        },
+        {
+          title: 'Precios por adelantado',
+          text: 'Cada servicio muestra un precio desde, en CHF. El precio final llega por escrito, después de revisar contigo el alcance completo.',
+        },
+        {
+          title: 'Cifras que puedes comprobar',
+          text: 'Informamos con tu propia Search Console y tu analítica. En búsqueda con IA repetimos cada medición y mostramos el margen de error, porque una captura de un chat no demuestra nada.',
+        },
+        {
+          title: 'Experiencia en cada proyecto',
+          text: 'El fundador planifica y revisa cada proyecto. Hablas con quien escribe el código, sin intermediarios.',
+        },
+      ],
+    },
+    stack: {
+      title: 'Con qué construimos',
+      lead: 'Las herramientas detrás de nuestros casos de éxito. Elegimos en cada proyecto según lo que tu equipo pueda mantener después del lanzamiento.',
+      groups: { build: 'Desarrollo', data: 'Datos y hosting', grow: 'Búsqueda y crecimiento', ai: 'IA' },
+    },
+    markets: {
+      title: 'Dónde trabajamos',
+      lead: 'Con sede en Suiza y trabajo en remoto en toda la región DACH y en España.',
+      items: [
+        { name: 'Suiza', text: 'Nuestro mercado principal. Precios en CHF, hosting en la UE y tratamiento de datos según la revDSG suiza.' },
+        { name: 'Alemania y Austria', text: 'Webs en alemán y SEO para la intención de búsqueda local, con palabras clave investigadas en cada idioma.' },
+        { name: 'España', text: 'El español es la lengua materna de nuestro fundador, así que las webs en español se escriben de forma nativa.' },
+      ],
+    },
+    cta: {
+      title: 'Trabaja con nosotros',
+      text: 'Cuéntanos tu proyecto en dos minutos. Recibirás una primera valoración en un día laborable.',
+      button: 'Empieza tu proyecto',
+    },
+    jobTitle: 'Fundador e ingeniero full-stack',
+  },
+};
