@@ -46,7 +46,7 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   slogan: t.tagline,
-  founder: { '@type': 'Person', name: site.founder },
+  founder: { '@type': 'Person', '@id': `${site.url}/#founder`, name: site.founder },
   address: { '@type': 'PostalAddress', addressCountry: site.country },
   areaServed: site.areaServed.map((c) => ({ '@type': 'Country', name: c })),
   knowsLanguage: [...locales],

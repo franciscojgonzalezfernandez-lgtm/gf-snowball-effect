@@ -118,7 +118,7 @@ export const ui: Record<Locale, Dictionary> = {
       about: {
         title: 'About us',
         description: 'Engineering and marketing under one roof. Meet the team behind GF Snowball Effect.',
-        heading: 'About GF Snowball Effect',
+        heading: 'Engineering and marketing under one roof',
       },
       blog: {
         title: 'Insights',
@@ -227,7 +227,7 @@ export const ui: Record<Locale, Dictionary> = {
       about: {
         title: 'Über uns',
         description: 'Technik und Marketing aus einer Hand. Lerne das Team hinter GF Snowball Effect kennen.',
-        heading: 'Über GF Snowball Effect',
+        heading: 'Technik und Marketing aus einer Hand',
       },
       blog: {
         title: 'Insights',
@@ -336,7 +336,7 @@ export const ui: Record<Locale, Dictionary> = {
       about: {
         title: 'Sobre nosotros',
         description: 'Ingeniería y marketing bajo un mismo techo. Conoce al equipo de GF Snowball Effect.',
-        heading: 'Sobre GF Snowball Effect',
+        heading: 'Ingeniería y marketing bajo un mismo techo',
       },
       blog: {
         title: 'Insights',
