@@ -1,8 +1,8 @@
 ---
 import type { Locale } from '../../i18n/config';
 import { ui } from '../../i18n/ui';
-import { serviceIds, servicePath, services, servicesShared } from '../../i18n/services';
-import PriceTag from './PriceTag.astro';
+import { servicesShared } from '../../i18n/services';
+import ServiceGrid from './ServiceGrid.astro';
 import ServiceCta from './ServiceCta.astro';
 import ProcessSteps from './ProcessSteps.astro';
 
@@ -20,53 +20,9 @@ const s = servicesShared[locale];
   <p class="mt-6 max-w-2xl text-lg text-pretty text-muted">{s.overview.lead}</p>
 </section>
 
-<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-service-grid>
-  {
-    serviceIds.map((id, i) => {
-      const c = services[locale][id];
-      return (
-        <li class="service-card group relative flex flex-col rounded-3xl border border-muted/20 bg-navy/40 p-6 backdrop-blur transition-colors hover:border-cyan/60">
-          <span class="font-mono text-xs text-cyan" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h2 class="mt-6 font-display text-2xl font-semibold">
-            <a href={servicePath(id, locale)} class="after:absolute after:inset-0 after:rounded-3xl">
-              {c.name}
-            </a>
-          </h2>
-          <p class="mt-3 flex-1 text-muted">{c.summary}</p>
-          <div class="mt-8 flex items-end justify-between gap-4 border-t border-muted/15 pt-5">
-            <PriceTag id={id} locale={locale} />
-            <span
-              class="grid size-10 shrink-0 place-items-center rounded-full border border-muted/30 text-cyan transition group-hover:translate-x-1 group-hover:border-cyan"
-              aria-hidden="true"
-            >
-              →
-            </span>
-          </div>
-        </li>
-      );
-    })
-  }
-</ul>
+<ServiceGrid locale={locale} headingLevel={2} />
 
 <p class="mt-6 max-w-3xl text-sm text-dim">{s.price.note} {s.price.vat}.</p>
 
 <ProcessSteps locale={locale} />
 <ServiceCta locale={locale} />
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    .service-card {
-      transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-    }
-    .service-card:hover {
-      box-shadow: 0 0 2.5rem -0.5rem color-mix(in oklab, var(--color-cyan) 35%, transparent);
-    }
-  }
-  .service-card:focus-within {
-    border-color: var(--color-cyan);
-  }
-</style>

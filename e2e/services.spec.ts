@@ -92,6 +92,35 @@ for (const locale of locales) {
   });
 }
 
+test.describe('home page services section', () => {
+  for (const locale of locales) {
+    test(`${locale}: lists every service under an h2 and links to the overview`, async ({ page }) => {
+      const s = servicesShared[locale];
+      await page.goto(pathFor('home', locale));
+      const section = page.locator('[data-home-services]');
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(s.home.heading);
+      const cards = section.locator('[data-service-grid] > li');
+      await expect(cards).toHaveCount(serviceIds.length);
+      for (const [i, id] of serviceIds.entries()) {
+        const c = services[locale][id];
+        // h3 under the section h2 keeps the home outline valid.
+        await expect(cards.nth(i).getByRole('heading', { level: 3 })).toHaveText(c.name);
+        await expect(cards.nth(i).getByRole('link', { name: c.name })).toHaveAttribute('href', servicePath(id, locale));
+      }
+      await expect(section.locator('[data-all-services]')).toHaveAttribute('href', pathFor('services', locale));
+    });
+  }
+
+  test('a home service card opens its page', async ({ page }) => {
+    await page.goto(pathFor('home', 'es'));
+    const card = page.locator('[data-home-services] [data-service-grid] > li').first();
+    await card.scrollIntoViewIfNeeded();
+    const box = (await card.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height - 20);
+    await expect(page).toHaveURL(new RegExp(`${servicePath(serviceIds[0], 'es')}$`));
+  });
+});
+
 test.describe('service detail pages', () => {
   test.skip(({ isMobile }) => isMobile, 'content and metadata are viewport-independent');
 

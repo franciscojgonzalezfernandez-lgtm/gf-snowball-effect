@@ -7,6 +7,8 @@
  */
 export default {
   extends: ['@commitlint/config-conventional'],
+  // Dependabot writes "ci: Bump x from 1 to 2" (sentence case) and its titles cannot be configured.
+  ignores: [(message) => /^(ci|chore\(deps\)): Bump /.test(message)],
   rules: {
     'scope-enum': [
       1,

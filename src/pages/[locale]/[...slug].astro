@@ -19,6 +19,7 @@ import { projectImages } from '../../assets/work';
 import AboutPage from '../../components/about/AboutPage.astro';
 import { aboutSchema } from '../../lib/seo/about';
 import founderHero from '../../assets/about/founder-hero.jpg';
+import LegalPage from '../../components/legal/LegalPage.astro';
 
 /**
  * One static page per (locale × route key) with localized slugs, plus one page per service
@@ -80,6 +81,10 @@ const founderUrl =
   ) : routeKey === 'about' ? (
     <BaseLayout locale={locale} routeKey="about" schema={aboutSchema(locale, founderUrl!)} ogImage={founderUrl}>
       <AboutPage locale={locale} />
+    </BaseLayout>
+  ) : routeKey === 'imprint' || routeKey === 'privacy' ? (
+    <BaseLayout locale={locale} routeKey={routeKey}>
+      <LegalPage locale={locale} page={routeKey} />
     </BaseLayout>
   ) : routeKey === 'services' ? (
     <BaseLayout locale={locale} routeKey="services" schema={servicesOverviewSchema(locale)}>
