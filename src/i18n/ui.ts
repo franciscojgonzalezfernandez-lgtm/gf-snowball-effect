@@ -130,7 +130,11 @@ export const ui: Record<Locale, Dictionary> = {
         description: 'Tell us what you need in a few steps and get a written proposal with scope and price.',
         heading: 'Start your project',
       },
-      contact: { title: 'Contact', description: 'Get in touch with GF Snowball Effect.', heading: 'Contact' },
+      contact: {
+        title: 'Contact',
+        description: 'Email or call GF Snowball Effect in Uster, Zurich. Web development, SEO, GEO and marketing in English, German and Spanish.',
+        heading: 'Contact',
+      },
       imprint: { title: 'Imprint', description: 'Legal information about GF Snowball Effect.', heading: 'Imprint' },
       privacy: {
         title: 'Privacy policy',
@@ -239,7 +243,11 @@ export const ui: Record<Locale, Dictionary> = {
         description: 'Erzähl uns in wenigen Schritten, was du brauchst, und erhalte ein schriftliches Angebot mit Umfang und Preis.',
         heading: 'Starte dein Projekt',
       },
-      contact: { title: 'Kontakt', description: 'Nimm Kontakt mit GF Snowball Effect auf.', heading: 'Kontakt' },
+      contact: {
+        title: 'Kontakt',
+        description: 'Schreib oder ruf GF Snowball Effect in Uster, Zürich an. Webentwicklung, SEO, GEO und Marketing auf Deutsch, Englisch und Spanisch.',
+        heading: 'Kontakt',
+      },
       imprint: { title: 'Impressum', description: 'Rechtliche Angaben zu GF Snowball Effect.', heading: 'Impressum' },
       privacy: {
         title: 'Datenschutzerklärung',
@@ -348,7 +356,11 @@ export const ui: Record<Locale, Dictionary> = {
         description: 'Cuéntanos qué necesitas en unos pasos y recibe una propuesta por escrito con alcance y precio.',
         heading: 'Empieza tu proyecto',
       },
-      contact: { title: 'Contacto', description: 'Ponte en contacto con GF Snowball Effect.', heading: 'Contacto' },
+      contact: {
+        title: 'Contacto',
+        description: 'Escribe o llama a GF Snowball Effect en Uster, Zúrich. Desarrollo web, SEO, GEO y marketing en español, alemán e inglés.',
+        heading: 'Contacto',
+      },
       imprint: {
         title: 'Aviso legal',
         description: 'Información legal de GF Snowball Effect.',
