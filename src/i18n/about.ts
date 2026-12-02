@@ -15,13 +15,49 @@ export const founderProfiles = {
 
 export type ProfileKey = keyof typeof founderProfiles;
 
+/**
+ * A tool in the stack. `icon` is a simple-icons slug (see src/lib/stack-icons.ts); tools without
+ * a published logo get a monogram tile in `color` instead.
+ */
+export type Tool = { name: string; icon?: string; mono?: string; color?: string };
+
 /** Tools grouped by what they are used for. Names are proper nouns, so they are not translated. */
 export const stackGroups = {
-  build: ['Astro', 'Next.js', 'React', 'TypeScript', 'Node.js', 'Java + Spring Boot', 'Tailwind CSS', 'Three.js'],
-  data: ['PostgreSQL', 'Prisma', 'Vercel', 'AWS', 'Google Cloud', 'Docker', 'GitHub Actions', 'Playwright'],
-  grow: ['Google Search Console', 'Schema.org', 'GEOMASTER', 'Resend', 'Stripe + TWINT'],
-  ai: ['OpenAI', 'Gemini', 'Claude', 'Langfuse', 'pgvector'],
-} as const;
+  build: [
+    { name: 'Astro', icon: 'astro' },
+    { name: 'Next.js', icon: 'nextdotjs' },
+    { name: 'React', icon: 'react' },
+    { name: 'TypeScript', icon: 'typescript' },
+    { name: 'Node.js', icon: 'nodedotjs' },
+    { name: 'Java + Spring Boot', icon: 'springboot' },
+    { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    { name: 'Three.js', icon: 'threedotjs' },
+  ],
+  data: [
+    { name: 'PostgreSQL', icon: 'postgresql' },
+    { name: 'Prisma', icon: 'prisma' },
+    { name: 'Vercel', icon: 'vercel' },
+    { name: 'AWS', mono: 'AWS', color: '#FF9900' },
+    { name: 'Google Cloud', icon: 'googlecloud' },
+    { name: 'Docker', icon: 'docker' },
+    { name: 'GitHub Actions', icon: 'githubactions' },
+    { name: 'Playwright', mono: 'Pw', color: '#45BA4B' },
+  ],
+  grow: [
+    { name: 'Google Search Console', icon: 'googlesearchconsole' },
+    { name: 'Schema.org', mono: '{ }', color: '#F97316' },
+    { name: 'GEOMASTER', mono: 'GM', color: '#22D3EE' },
+    { name: 'Resend', icon: 'resend' },
+    { name: 'Stripe + TWINT', icon: 'stripe' },
+  ],
+  ai: [
+    { name: 'OpenAI', mono: 'AI', color: '#10A37F' },
+    { name: 'Gemini', icon: 'googlegemini' },
+    { name: 'Claude', icon: 'claude' },
+    { name: 'Langfuse', mono: 'LF', color: '#F472B6' },
+    { name: 'pgvector', mono: 'pg', color: '#6C8EEF' },
+  ],
+} as const satisfies Record<string, readonly Tool[]>;
 
 export type StackGroup = keyof typeof stackGroups;
 
@@ -37,6 +73,7 @@ type AboutCopy = {
     timelineTitle: string;
     timeline: { year: string; role: string; place: string }[];
     credentials: string[];
+    education: { title: string; items: { kind: string; name: string }[] };
     profiles: Record<ProfileKey, string>;
   };
   principles: { title: string; items: { title: string; text: string }[] };
@@ -67,7 +104,7 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Founder and full-stack engineer',
       bio: [
         'Javi wrote his first production code in 2017 at the University of Granada. He then spent seven years at Telefónica: four as a full-stack developer, then as lead engineer for a team of 30 building React and Next.js apps, and finally as product owner and project manager for a 40-person team.',
-        'In 2026 he moved to independent work in Switzerland and founded GF Snowball Effect, alongside Ride Flumserberg, his own snowboard school. Its booking platform is one of our case studies. He holds a Master in Digital Marketing and works with clients in English, German and Spanish.',
+        'In 2026 he moved to independent work in Switzerland and founded GF Snowball Effect, alongside Ride Flumserberg, his own snowboard school. Its booking platform is one of our case studies. He studied computer engineering, holds an MBA specialized in digital marketing and works with clients in English, German and Spanish.',
       ],
       timelineTitle: 'Career',
       timeline: [
@@ -77,7 +114,14 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Full-stack developer', place: 'Telefónica' },
         { year: '2017', role: 'Junior web developer', place: 'University of Granada' },
       ],
-      credentials: ['Master in Digital Marketing', 'Full-stack engineer since 2017', 'English, German, Spanish'],
+      credentials: ['Full-stack engineer since 2017', 'English, German, Spanish'],
+      education: {
+        title: 'Education',
+        items: [
+          { kind: 'Degree', name: 'Computer Engineering' },
+          { kind: 'MBA', name: 'Business Administration, specialized in Digital Marketing' },
+        ],
+      },
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
@@ -141,7 +185,7 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Gründer und Full-Stack-Entwickler',
       bio: [
         'Javi schrieb 2017 an der Universität Granada seinen ersten produktiven Code. Danach war er sieben Jahre bei Telefónica: vier Jahre als Full-Stack-Entwickler, dann als Lead Engineer für ein 30-köpfiges Team, das React- und Next.js-Apps baute, und zuletzt als Product Owner und Projektleiter für ein Team von 40 Personen.',
-        '2026 machte er sich in der Schweiz selbstständig und gründete GF Snowball Effect, dazu seine eigene Snowboardschule Ride Flumserberg. Deren Buchungsplattform ist eine unserer Fallstudien. Er hat einen Master in Digital Marketing und arbeitet mit Kunden auf Englisch, Deutsch und Spanisch.',
+        '2026 machte er sich in der Schweiz selbstständig und gründete GF Snowball Effect, dazu seine eigene Snowboardschule Ride Flumserberg. Deren Buchungsplattform ist eine unserer Fallstudien. Er hat Informatik studiert, einen MBA mit Schwerpunkt Digital Marketing und arbeitet mit Kunden auf Englisch, Deutsch und Spanisch.',
       ],
       timelineTitle: 'Werdegang',
       timeline: [
@@ -151,7 +195,14 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Full-Stack-Entwickler', place: 'Telefónica' },
         { year: '2017', role: 'Junior-Webentwickler', place: 'Universität Granada' },
       ],
-      credentials: ['Master in Digital Marketing', 'Full-Stack-Entwickler seit 2017', 'Englisch, Deutsch, Spanisch'],
+      credentials: ['Full-Stack-Entwickler seit 2017', 'Englisch, Deutsch, Spanisch'],
+      education: {
+        title: 'Ausbildung',
+        items: [
+          { kind: 'Studium', name: 'Informatik (Ingenieurstudium)' },
+          { kind: 'MBA', name: 'Betriebswirtschaft mit Schwerpunkt Digital Marketing' },
+        ],
+      },
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
@@ -215,7 +266,7 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Fundador e ingeniero full-stack',
       bio: [
         'Javi escribió su primer código en producción en 2017, en la Universidad de Granada. Después pasó siete años en Telefónica: cuatro como desarrollador full-stack, luego como lead engineer de un equipo de 30 personas que creaba aplicaciones en React y Next.js, y por último como product owner y project manager de un equipo de 40.',
-        'En 2026 empezó a trabajar por su cuenta en Suiza y fundó GF Snowball Effect, junto con Ride Flumserberg, su propia escuela de snowboard. Su plataforma de reservas es uno de nuestros casos de éxito. Tiene un Máster en Marketing Digital y trabaja con clientes en inglés, alemán y español.',
+        'En 2026 empezó a trabajar por su cuenta en Suiza y fundó GF Snowball Effect, junto con Ride Flumserberg, su propia escuela de snowboard. Su plataforma de reservas es uno de nuestros casos de éxito. Es ingeniero informático, tiene un MBA especializado en marketing digital y trabaja con clientes en inglés, alemán y español.',
       ],
       timelineTitle: 'Trayectoria',
       timeline: [
@@ -225,7 +276,14 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Desarrollador full-stack', place: 'Telefónica' },
         { year: '2017', role: 'Desarrollador web junior', place: 'Universidad de Granada' },
       ],
-      credentials: ['Máster en Marketing Digital', 'Ingeniero full-stack desde 2017', 'Inglés, alemán, español'],
+      credentials: ['Ingeniero full-stack desde 2017', 'Inglés, alemán, español'],
+      education: {
+        title: 'Formación',
+        items: [
+          { kind: 'Carrera', name: 'Ingeniería Informática' },
+          { kind: 'MBA', name: 'Administración de Empresas, especialidad en Marketing Digital' },
+        ],
+      },
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
