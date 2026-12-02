@@ -4,7 +4,8 @@
 |---|---|
 | **Product** | Agency portal for Gonzalez Fernandez Snowball Effect — **gf-snowball-effect.ch** |
 | **Owner** | Javi González Fernández (founder) |
-| **Status** | Draft v0.2 — 2026-11-29 |
+| **Status** | Draft v0.3 — 2026-12-02 |
+| **Company founded** | July 2026, Zurich (the founder's own projects started January 2026) |
 | **Legal seat / market** | Switzerland · primary market DACH (CH/DE/AT), secondary Spain + international |
 | **Languages** | English (x-default), German (informal *du*), Spanish |
 | **Currency** | CHF (EUR shown as secondary where useful) |
@@ -47,7 +48,7 @@ A showcase site that **is itself the proof of what the agency sells**: visually 
 
 ## 4. Positioning & voice
 
-- **Agency voice ("we")** with a **visible founder** (name, photo, credentials: full-stack engineer + Master in Digital Marketing). The founder is the E-E-A-T anchor for Google and LLMs.
+- **Agency voice ("we")** with a **visible founder** (name, photo, credentials: Bachelor's in Computer Engineering + MBA in Digital Marketing, certifications). The founder is the E-E-A-T anchor for Google and LLMs.
 - Unique angle: **engineering + marketing under one roof** — the team that builds the product also makes it rank, convert and automate.
 - Tone: confident, precise, no buzzword soup. Short sentences. Numbers over adjectives.
 - Tagline candidates (to iterate):
@@ -114,6 +115,21 @@ Categories: SEO, GEO/AI search, Development, AI & automation, Marketing. Author 
 
 ### 7.5 About
 Agency story, why "Snowball Effect", founder bio + credentials, values, tools/stack logos, location / markets served.
+
+**Status: live** at `/en/about/`, `/de/ueber-uns/`, `/es/sobre-nosotros/` (PRs #23, #24, #26, #27). Copy in `src/i18n/about.ts`; schema in `src/lib/seo/about.ts`. Sections in order:
+1. **Hero:** headline "Engineering and marketing under one roof", answer-first lead (40–70 words), founder photo with caption.
+2. **Why "Snowball Effect":** small improvements that compound; the logo sphere as the metaphor.
+3. **Founder:** portrait, profile links (LinkedIn, GitHub, portfolio, `rel="me"`), bio, **Education** cards (Bachelor's in Computer Engineering, University of Granada, 2017; MBA in Digital Marketing, IMF Business School, 2022), **Certifications** (Claude 101 and Claude Code 101, Anthropic, 2026; Professional Scrum Master I, Scrum.org, 2020), language levels (Spanish native, English C1, German B1), career timeline (2017 University of Granada · 2018 Telefónica full-stack · 2022 Telefónica tech lead, Scrum Master and architect · 2026 founder).
+4. **How we work:** four principles.
+5. **Stack:** four groups (build, data and hosting, search and growth, AI). Each tool shows its brand logo in brand colour (`simple-icons`, CC0, inlined at build time); tools without a published logo get a coloured monogram tile.
+6. **Markets:** Switzerland, Germany and Austria, Spain.
+7. **CTA** to the project wizard.
+
+**Photos:** two founder photos, cropped above the waist, straightened, evenly relit and placed on a navy studio background (local processing). Stored in `src/assets/about/`; the hero photo is also the page's `og:image`.
+
+**Structured data:** `AboutPage` whose `mainEntity` is the founder `Person` (`@id` `/#founder`, also referenced by the Organization's `founder`): job title, image, `worksFor`, `alumniOf` (both schools), `hasCredential` (2 degrees + 2 certificates with issuer and year), languages, `sameAs` profiles. The Organization carries `foundingDate: 2026-07`.
+
+**Source of truth for founder facts:** the founder's CV. Where it disagrees with the portfolio, the CV wins (decided 2026-12-02).
 
 ### 7.6 Project wizard — `/start` (core conversion)
 Multi-step, branching form that qualifies the lead before it reaches us.
@@ -269,6 +285,9 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | 2026-11-30 | First case studies: Ride Flumserberg, GEOMASTER, Sijôu (in development), JaviOS. Facts only from live sites and public READMEs; status badge shows live / beta / in development |
 | 2026-12-01 | Legal pages live: imprint (entity data from the Ride Flumserberg imprint, contact via hello@) and revDSG/GDPR privacy policy. No cookies, so no cookie banner; processors listed: Vercel, Resend, Google (Gmail). Calendly/Turnstile to be added when enabled |
 | 2026-12-02 | Contact page live: email and mobile as click-to-mail/call cards, languages, location, served markets and a CTA to the project wizard. ContactPage JSON-LD with an email + phone ContactPoint. No contact form (the wizard is the form); Calendly to be added when enabled |
+| 2026-12-02 | About page live (§7.5): founder-led page with relit founder photos, education, certifications, career timeline, stack with brand logos, markets and CTA. `AboutPage` + `Person` JSON-LD linked to the Organization |
+| 2026-12-02 | Founder facts follow the CV over the portfolio: Telefónica 2018 to 2025 (tech lead, Scrum Master and architect from 2022, mentoring six engineers); the "team of 30/40" claims were removed |
+| 2026-12-02 | Company founding date: **July 2026** (verifiable); the founder's own projects started January 2026. Shown on About and as Organization `foundingDate` |
 | 2026-11-29 | Real case studies with metrics available for launch |
 | 2026-11-29 | Calendly booking CTA after wizard submission |
 | 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email) — **superseded 2026-11-30: bought `gf-snowball-effect.ch`** (Vercel registrar); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |
@@ -281,6 +300,6 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | **T-2** | ✅ **Decided (2026-11-30): mid-market level**, excl. VAT: Web from CHF 4,900/project · SEO from CHF 900/month · GEO audit from CHF 1,500 · Digital marketing from CHF 900/month + ad spend · AI automation from CHF 2,500/workflow · IT consulting from CHF 160/hour. Benchmarks (Swiss vendor guides): KMU site CHF 2.5k–12k; SEO CHF 500–5k/month; GEO audit CHF 1.4k–2.5k; AI workflow CHF 1.5k–8k; senior consulting CHF 140–250/h. Source of truth: `src/i18n/services.ts`. | Javi + Claude | Before M2 |
 | **T-3** | **Logo vectorization.** Recreate raster logo as SVG lockup, icon-only sphere, mono variants, favicon/app icons; export node coordinates for the WebGL sphere. | Claude | M1 |
 | **T-4** | **Case studies intake.** Per case: client, permission, challenge, solution, stack, metrics (before/after + period), testimonial, images. | Javi | Before M5 |
-| **T-5** | **Founder assets.** Professional portrait photos, short + long bio (3 locales), credentials, LinkedIn/GitHub/other `sameAs` profiles. Placeholder until available. | Javi | Before M2 |
+| **T-5** | ✅ **Founder assets** (2026-12-02). Two portrait photos processed and live on the About page; bio, education, certifications and career timeline in EN/DE/ES from the CV; LinkedIn, GitHub and portfolio as `sameAs`. Original scope: professional portrait photos, short + long bio (3 locales), credentials, LinkedIn/GitHub/other `sameAs` profiles. ⏳ **Pending:** reuse the photo and credentials in the Home founder block (§7.1 item 6) and as the blog author byline (§7.4). | Javi + Claude | Before M2 |
 | **T-6** | **Email setup.** ✅ Resend domain `gf-snowball-effect.ch` (eu-west-1) verified on 2026-11-30 for sending and receiving: DKIM, SPF on `send`, `rsend` return path, DMARC `p=none`, and apex MX `receive-euw1.forge.rmta.net` in Vercel DNS. ✅ `LEAD_FROM_EMAIL` = `GF Snowball Effect <hello@gf-snowball-effect.ch>` and `LEAD_TO_EMAIL` = `hello@gf-snowball-effect.ch`, set in Vercel (Production + Preview); prospect auto-replies and lead briefs verified in production. Mail to `hello@` lands in the Resend receiving inbox and `/api/inbound/` (Resend `email.received` webhook) forwards it to `FORWARD_TO_EMAIL`, with the sender as reply-to. ✅ Domain-scoped SMTP key for sending as `hello@` from a mail client (in local `.env`). ⏳ **Pending:** (1) tighten DMARC to `quarantine` after a few weeks of clean reports. | Javi + Claude | M3 |
 | **T-7** | **Calendly.** Create event type ("Discovery call", 30 min), connect calendar, share public link. | Javi | M3 |
