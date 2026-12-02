@@ -1,0 +1,266 @@
+---
+import '../../styles/insights.css';
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import { insightCover } from '../../assets/insights';
+import founderPortrait from '../../assets/about/founder-portrait.jpg';
+import type { Locale } from '../../i18n/config';
+import { insights } from '../../i18n/insights';
+import { pathFor } from '../../i18n/routes';
+import { servicesShared } from '../../i18n/services';
+import { ui } from '../../i18n/ui';
+import { formatDate, isoDate, readingMinutes, type Post } from '../../lib/insights';
+import { site } from '../../site';
+import ServiceCta from '../services/ServiceCta.astro';
+import PostCard from './PostCard.astro';
+import Toc from './Toc.astro';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+  headings: MarkdownHeading[];
+  related: Post[];
+}
+
+const { post, locale, headings, related } = Astro.props;
+const t = insights[locale];
+const d = post.data;
+const s = servicesShared[locale];
+const toc = headings.filter((h) => h.depth === 2);
+const updated = d.updatedAt && d.updatedAt.getTime() !== d.publishedAt.getTime() ? d.updatedAt : undefined;
+const topicHref = `${pathFor('blog', locale)}?topic=${d.category}`;
+---
+
+<div
+  class="fixed inset-x-0 top-0 z-40 h-[3px] bg-transparent"
+  role="progressbar"
+  aria-label={t.progress}
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+>
+  <div
+    class="h-full origin-left scale-x-0 bg-gradient-to-r from-blue via-cyan to-cyan shadow-[0_0_12px_var(--color-cyan)]"
+    data-progress
+  >
+  </div>
+</div>
+
+<nav aria-label={s.breadcrumb} class="pt-10 text-sm text-muted">
+  <ol class="flex flex-wrap gap-2">
+    <li><a href={pathFor('home', locale)} class="hover:text-ink">{s.breadcrumbHome}</a></li>
+    <li aria-hidden="true">/</li>
+    <li><a href={pathFor('blog', locale)} class="hover:text-ink">{ui[locale].nav.blog}</a></li>
+    <li aria-hidden="true">/</li>
+    <li class="min-w-0"><span aria-current="page" class="line-clamp-1 text-ink">{d.title}</span></li>
+  </ol>
+</nav>
+
+<header class="max-w-4xl pt-10" data-article-header>
+  <a
+    href={topicHref}
+    class="inline-block rounded-full border border-cyan/30 px-3 py-1 text-xs text-cyan transition-colors hover:border-cyan"
+    data-reveal
+  >
+    {t.categories[d.category]}
+  </a>
+  <h1 class="mt-5 font-display text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl" data-reveal style="--i:1">
+    {d.title}
+  </h1>
+  <p class="mt-6 max-w-3xl text-lg text-pretty text-muted sm:text-xl" data-reveal style="--i:2">{d.description}</p>
+  <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted" data-reveal style="--i:3" data-byline>
+    <a href={pathFor('about', locale)} class="flex items-center gap-3 hover:text-ink" rel="author">
+      <Image src={founderPortrait} alt="" width={44} height={55} densities={[1, 2]} class="size-11 rounded-full object-cover object-top" />
+      <span>{t.by} <span class="text-ink">{site.founder}</span></span>
+    </a>
+    <span aria-hidden="true" class="text-dim">·</span>
+    <span>{t.published} <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt, locale)}</time></span>
+    {
+      updated && (
+        <>
+          <span aria-hidden="true" class="text-dim">·</span>
+          <span>
+            {t.updated} <time datetime={isoDate(updated)}>{formatDate(updated, locale)}</time>
+          </span>
+        </>
+      )
+    }
+    <span aria-hidden="true" class="text-dim">·</span>
+    <span>{t.minRead(readingMinutes(post))}</span>
+  </div>
+</header>
+
+<figure class="relative mt-10 sm:mt-14" data-reveal style="--i:4">
+  <div
+    class="pointer-events-none absolute -inset-x-10 -inset-y-6 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-blue)_22%,transparent),transparent)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="overflow-hidden rounded-3xl border border-muted/20 bg-navy" style={`view-transition-name: cover-${d.key}`}>
+    <Image
+      src={insightCover(d.key)}
+      alt={d.coverAlt}
+      widths={[480, 800, 1200, 1600, 2000]}
+      sizes="(min-width: 1152px) 1104px, calc(100vw - 2rem)"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[16/9] w-full object-cover"
+      data-article-cover
+    />
+  </div>
+</figure>
+
+<div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_17rem]">
+  <article class="min-w-0" data-article-body>
+    <section
+      class="relative overflow-hidden rounded-3xl border border-cyan/30 bg-navy/50 p-6 sm:p-8"
+      aria-labelledby="answer-title"
+      data-reveal
+    >
+      <div
+        class="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-cyan/10 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <h2 id="answer-title" class="text-xs tracking-[0.3em] text-cyan uppercase">{t.answerTitle}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-pretty text-ink sm:text-xl" data-answer>{d.answer}</p>
+      <h2 class="mt-8 text-xs tracking-[0.3em] text-cyan uppercase">{t.takeawaysTitle}</h2>
+      <ul class="mt-4 space-y-3" data-takeaways>
+        {
+          d.takeaways.map((k) => (
+            <li class="flex gap-3 text-pretty text-muted">
+              <svg viewBox="0 0 20 20" class="mt-1 size-4 shrink-0 text-cyan" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{k}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      toc.length > 2 && (
+        <details class="mt-8 rounded-2xl border border-muted/20 lg:hidden" data-toc-mobile>
+          <summary class="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-medium">
+            {t.tocTitle}
+            <span aria-hidden="true" class="text-cyan">+</span>
+          </summary>
+          <div class="px-5 pb-5">
+            <Toc headings={toc} />
+          </div>
+        </details>
+      )
+    }
+
+    <div class="prose-insight mt-12" data-prose>
+      <slot />
+    </div>
+
+    <section class="insight-faq mt-20" aria-labelledby="faq-title" data-faq>
+      <h2 id="faq-title" class="font-display text-3xl font-semibold" data-reveal>{t.faqTitle}</h2>
+      <div class="mt-6 divide-y divide-muted/20 border-y border-muted/20">
+        {
+          d.faq.map((f, i) => (
+            <details name="faq" open={i === 0} data-reveal style={`--i:${i}`}>
+              <summary class="flex items-start justify-between gap-6 py-5 font-display text-lg font-medium text-pretty">
+                {f.q}
+                <span
+                  data-faq-icon
+                  aria-hidden="true"
+                  class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-muted/30 text-cyan"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="pb-6 text-pretty text-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      d.sources.length > 0 && (
+        <section class="mt-16" aria-labelledby="sources-title" data-sources>
+          <h2 id="sources-title" class="font-display text-xl font-semibold">{t.sourcesTitle}</h2>
+          <ol class="mt-4 space-y-2 text-sm text-muted">
+            {d.sources.map((src, i) => (
+              <li class="flex gap-3">
+                <span class="font-mono text-cyan tabular-nums">[{i + 1}]</span>
+                <span>
+                  <a href={src.url} class="text-ink underline decoration-muted/40 underline-offset-4 hover:decoration-cyan" rel="noopener" target="_blank">
+                    {src.title}
+                  </a>
+                  , {src.publisher}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <section
+      class="mt-16 flex flex-col gap-6 rounded-3xl border border-muted/20 bg-navy/30 p-6 sm:flex-row sm:items-center sm:p-8"
+      aria-labelledby="author-title"
+      data-author
+      data-reveal
+    >
+      <Image
+        src={founderPortrait}
+        alt={site.founder}
+        width={96}
+        height={120}
+        densities={[1, 2]}
+        class="size-20 shrink-0 rounded-2xl object-cover object-top"
+      />
+      <div>
+        <h2 id="author-title" class="text-xs tracking-[0.3em] text-cyan uppercase">{t.authorTitle}</h2>
+        <p class="mt-2 font-display text-xl font-semibold">{site.founder}</p>
+        <p class="mt-2 text-pretty text-muted">{t.authorBio}</p>
+        <a href={pathFor('about', locale)} class="mt-3 inline-block text-sm text-cyan hover:text-ink">
+          {t.authorLink} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  {
+    toc.length > 2 && (
+      <aside class="hidden lg:block" aria-labelledby="toc-title">
+        <div class="sticky top-10">
+          <p id="toc-title" class="text-xs tracking-[0.3em] text-dim uppercase">
+            {t.tocTitle}
+          </p>
+          <div class="mt-4">
+            <Toc headings={toc} />
+          </div>
+        </div>
+      </aside>
+    )
+  }
+</div>
+
+{
+  related.length > 0 && (
+    <section class="mt-24" aria-labelledby="related-title" data-related>
+      <h2 id="related-title" class="font-display text-3xl font-semibold" data-reveal>
+        {t.relatedTitle}
+      </h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <PostCard post={p} locale={locale} level={3} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<ServiceCta locale={locale} service={d.services[0]} copy={t.cta} />
+
+<script>
+  import '../../scripts/insights';
+</script>

@@ -121,9 +121,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Engineering and marketing under one roof',
       },
       blog: {
-        title: 'Insights',
-        description: 'Practical articles on SEO, GEO, web development and AI automation.',
-        heading: 'Insights',
+        title: 'Insights: SEO, GEO, web development and AI automation',
+        description:
+          'Practical guides on ranking in Google, getting cited by ChatGPT and other AI answers, fast websites and AI automation for SMEs in Switzerland and Europe.',
+        heading: 'Insights that compound',
       },
       start: {
         title: 'Start your project',
@@ -234,9 +235,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Technik und Marketing aus einer Hand',
       },
       blog: {
-        title: 'Insights',
-        description: 'Praxisnahe Artikel zu SEO, GEO, Webentwicklung und KI-Automatisierung.',
-        heading: 'Insights',
+        title: 'Insights: SEO, GEO, Webentwicklung und KI-Automatisierung',
+        description:
+          'Praxisnahe Leitfäden: besser ranken auf Google, in ChatGPT und anderen KI-Antworten zitiert werden, schnelle Websites und KI-Automatisierung für KMU in der Schweiz.',
+        heading: 'Wissen mit Zinseszins',
       },
       start: {
         title: 'Starte dein Projekt',
@@ -347,9 +349,10 @@ export const ui: Record<Locale, Dictionary> = {
         heading: 'Ingeniería y marketing bajo un mismo techo',
       },
       blog: {
-        title: 'Insights',
-        description: 'Artículos prácticos sobre SEO, GEO, desarrollo web y automatización con IA.',
-        heading: 'Insights',
+        title: 'Insights: SEO, GEO, desarrollo web y automatización con IA',
+        description:
+          'Guías prácticas para posicionar en Google, aparecer citado en ChatGPT y otras respuestas de IA, crear webs rápidas y automatizar con IA en tu pyme.',
+        heading: 'Ideas que crecen como una bola de nieve',
       },
       start: {
         title: 'Empieza tu proyecto',

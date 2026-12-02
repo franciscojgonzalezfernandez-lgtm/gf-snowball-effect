@@ -1,0 +1,115 @@
+---
+key: multilingual-seo-switzerland
+title: 'Multilingual SEO in Switzerland: a practical guide'
+description: 'How Swiss companies rank in German, French, Italian and English: URL structure, hreflang, Swiss spelling, local keywords and mistakes that cost traffic.'
+category: seo
+services: [seo, web]
+publishedAt: 2026-12-02
+priority: 4
+answer: 'Multilingual SEO in Switzerland means giving each language its own crawlable URL, linking the versions with hreflang, and researching keywords natively in each language instead of translating them. Swiss German, French and Italian searchers use different words, spellings and intent than people in Germany, France or Italy, so copy and keywords must be localized for Switzerland.'
+takeaways:
+  - 'One language per URL, ideally in subfolders like /de/ and /fr/ on a single .ch domain.'
+  - 'Every language version lists every other version, and itself, with hreflang, plus an x-default.'
+  - 'Never redirect visitors automatically by IP or browser language; offer a visible switcher instead.'
+  - 'Research keywords per language and per country: Swiss searchers write ss, not ß, and use local terms.'
+coverAlt: 'Four network spheres labelled de-CH, fr-CH, it-CH and en, all connected to each other by glowing lines.'
+faq:
+  - q: 'Should I use subfolders, subdomains or separate domains for languages?'
+    a: 'For most Swiss SMEs, subfolders on one .ch domain (example.ch/de/, example.ch/fr/) are the best choice. All languages share the authority of one domain, setup and maintenance are simple, and hreflang works the same way. Separate domains only make sense for separate brands or legal entities per market.'
+  - q: 'Does Google use the HTML lang attribute to detect the language?'
+    a: 'No. Google determines the language from the visible content of the page. The lang attribute still matters for accessibility and browsers, and hreflang tells Google which versions belong together, but neither replaces properly translated content.'
+  - q: 'Do I need to translate every page into every language?'
+    a: 'No. Translate the pages that matter in each market and leave the rest out. A missing translation should simply have no hreflang entry. Machine translation without review often hurts more than it helps, because it misses local terms and tone.'
+  - q: 'How should I handle de-CH versus de-DE?'
+    a: 'If you only target Switzerland, use de-CH and write in Swiss Standard German (ss instead of ß, Swiss terms and prices in CHF). If you also target Germany with different prices or offers, create a separate de-DE version and connect both with hreflang.'
+sources:
+  - title: 'Tell Google about localized versions of your page'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/specialty/international/localized-versions'
+  - title: 'Managing multi-regional and multilingual sites'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites'
+  - title: 'Languages'
+    publisher: 'Swiss Federal Statistical Office (FSO)'
+    url: 'https://www.bfs.admin.ch/bfs/en/home/statistics/population/languages-religions/languages.html'
+---
+
+import HreflangMap from '../../../components/insights/HreflangMap.astro';
+
+Switzerland is a small market with a big SEO puzzle. Around 62 percent of the population name German as a main language, about 23 percent French and about 8 percent Italian, and English is the working language of many international teams [3]. A Swiss company that only publishes in one language leaves a large part of its own country on the table.
+
+Done right, multilingual SEO multiplies your reach without multiplying your effort. Done wrong, the language versions compete with each other, Google shows the French page to German speakers, and nobody converts.
+
+## Pick a URL structure that scales
+
+Each language needs its own URL. Google cannot rank a page that switches language with a cookie or a script, because it only sees one version [2]. You have three options:
+
+| Structure | Example | Pros | Cons |
+| --- | --- | --- | --- |
+| Subfolders | example.ch/de/, example.ch/fr/ | One domain, shared authority, simple | Less separation per market |
+| Subdomains | de.example.ch | Can be hosted separately | Authority is split more easily |
+| Separate domains | example.ch, example.fr | Strongest local signal per country | Expensive, every domain starts from zero |
+
+For most Swiss SMEs **subfolders on one .ch domain** are the right call. The .ch domain already signals Switzerland, and every link you earn helps all languages at once. It is the setup we use on this website and on the [Ride Flumserberg](/en/work/ride-flumserberg/) booking platform, which serves English, German and Spanish under translated URLs.
+
+Localize the slugs too. `/de/leistungen/` reads better and matches searches better than `/de/services/`.
+
+## Connect the versions with hreflang
+
+Hreflang tells Google "these pages are the same content in different languages, show each user the right one". The rules are strict, and one mistake can make Google ignore the whole cluster [1]:
+
+<HreflangMap
+  caption="Every language version links to every other version and to itself. x-default catches visitors whose language you do not offer."
+  xDefaultLabel="Fallback for all other languages, usually your English or main version."
+  versions={[
+    { code: 'de-CH', label: 'German for Switzerland', path: '/de/leistungen/seo/' },
+    { code: 'fr-CH', label: 'French for Switzerland', path: '/fr/prestations/seo/' },
+    { code: 'it-CH', label: 'Italian for Switzerland', path: '/it/servizi/seo/' },
+    { code: 'en', label: 'English, any country', path: '/en/services/seo/' },
+  ]}
+/>
+
+- **Return links are mandatory.** If the German page points to the French one, the French page must point back. One-way annotations are ignored.
+- **Include a self-reference.** Each page lists itself in its own hreflang set.
+- **Use valid codes.** Language first, optional region second: `de-CH`, `fr-CH`, `it-CH`, `en`. `ch` alone is not a language.
+- **Add x-default** for visitors whose language you do not support.
+- **Point to canonical URLs only.** Hreflang to a redirect or a noindexed page breaks the cluster.
+
+You can place hreflang in the HTML head, in HTTP headers or in the XML sitemap. For a typical website the head is easiest to audit.
+
+## Never redirect by IP or browser language
+
+It is tempting to send French-speaking visitors straight to /fr/. Do not do it automatically. Googlebot crawls mostly from the United States with English settings, so automatic redirects can hide entire language versions from the index [2]. Visitors also get annoyed: a German speaker in Geneva may want German.
+
+Instead, show a clear language switcher on every page that links to the equivalent page, not the home page, in each language. If you want to suggest a language, use a small banner the visitor can dismiss.
+
+## Keyword research per language, not translation
+
+The biggest gains come from content, not tags. Translating your German keywords into French gives you words people might not search for. Each language needs its own research:
+
+- **Swiss spelling.** Swiss Standard German does not use ß. Write "Strasse" and "gross", and match how Swiss users type.
+- **Local vocabulary.** Swiss searchers use terms like "Offerte" where Germans write "Angebot", and "Velo" instead of "Fahrrad". Check search volumes for both.
+- **Local intent.** People add place names: "Webagentur Zürich", "fiduciaire Lausanne". Build landing pages for the regions you really serve.
+- **Different competitors.** In Romandie you may compete with French and Belgian sites, in Ticino with Italian ones. Look at who ranks in each language.
+
+A native speaker with SEO knowledge per language is worth more than any tool here. Tools give you volumes; only a native writer knows which of two synonyms a customer in Bern or Lausanne would actually type.
+
+## Make the rest of the page local
+
+Prices in CHF with the Swiss VAT note, Swiss phone numbers, addresses and opening hours, reviews from Swiss customers and a Google Business Profile in the main language of your region all send consistent local signals. Mark them up with structured data and keep them identical across languages.
+
+Technical basics matter just as much in every language: fast pages, a sitemap per language or one sitemap with all versions, translated titles and meta descriptions, and translated image alt text.
+
+## Common mistakes we fix in audits
+
+1. Hreflang pointing to the home page of each language instead of the equivalent page.
+2. Missing return links after a page was renamed in only one language.
+3. Language detection scripts that redirect Googlebot.
+4. Half-translated pages: German navigation around French content.
+5. The same meta description copied into every language.
+
+## Start with one market, then compound
+
+You do not need four languages on day one. Start with the language of your strongest market, build a clean structure with localized URLs, then add the next language with proper research. Each new version reuses the authority of the domain, so every language you add makes the next one easier.
+
+Want a second pair of eyes? Our [SEO service](/en/services/seo/) starts with a multilingual audit of exactly these points.

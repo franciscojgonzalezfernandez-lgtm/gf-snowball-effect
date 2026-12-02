@@ -1,0 +1,113 @@
+---
+key: what-is-geo
+title: '¿Qué es el GEO? Cómo aparecer citado en ChatGPT y la IA de Google'
+description: 'El GEO explicado: cómo eligen sus fuentes las respuestas de IA, qué hace citable una página y una checklist práctica para conseguir más citas.'
+category: geo
+services: [geo, seo]
+publishedAt: 2026-12-02
+priority: 6
+answer: 'El GEO (Generative Engine Optimization) consiste en que tus páginas sean las fuentes que ChatGPT, Perplexity, Gemini o las AI Overviews de Google leen, citan y enlazan. Se apoya en el SEO: la página debe poder rastrearse e indexarse y estar escrita para que un modelo extraiga de ella una respuesta clara, factual y atribuible.'
+takeaways:
+  - 'Las respuestas de IA se construyen con páginas que antes recupera un buscador: el SEO clásico es la puerta de entrada al GEO.'
+  - 'Los modelos citan fragmentos, no páginas: abre cada sección con una respuesta directa de dos o tres frases.'
+  - 'Las estadísticas, las citas y las fuentes aumentan de forma medible la visibilidad de una página en respuestas generadas.'
+  - 'Deja entrar a los rastreadores de IA, mantén idénticos los datos de tu empresa en todas partes y mide con prompts repetidos.'
+coverAlt: 'Una esfera de nodos conectados junto a un panel de respuesta de IA; una línea luminosa une un nodo con la cita número dos de la respuesta.'
+faq:
+  - q: '¿El GEO es distinto del SEO?'
+    a: 'El GEO amplía el SEO, no lo sustituye. Los asistentes de IA recuperan páginas mediante una búsqueda, así que tu página tiene que estar indexada y posicionar para consultas relacionadas. Después, el GEO optimiza lo citable que es: respuesta primero, datos con fuentes, entidades claras y datos estructurados.'
+  - q: '¿Necesito un archivo llms.txt?'
+    a: 'No hace daño, pero ningún gran buscador con IA ha confirmado que use llms.txt para elegir fuentes. Importan mucho más el rastreo, la indexación y el contenido citable. Nosotros lo añadimos porque cuesta poco, no porque sea una palanca de posicionamiento.'
+  - q: '¿Cómo mido si ChatGPT cita mi web?'
+    a: 'Define entre 20 y 50 preguntas que tus clientes hacen de verdad, lanza cada una varias veces en cada asistente y anota si tu marca aparece mencionada o enlazada. Las respuestas cambian entre ejecuciones, así que sigue el porcentaje de ejecuciones a lo largo del tiempo en lugar de fiarte de una captura.'
+  - q: '¿Cuánto tarda el GEO en dar resultados?'
+    a: 'Los asistentes con búsqueda web en directo pueden citar una página nueva o actualizada pocos días después de rastrearla. Lo que un modelo sabe sin buscar cambia mucho más despacio, porque depende de ciclos de entrenamiento que no controlas.'
+sources:
+  - title: 'GEO: Generative Engine Optimization (KDD 2024)'
+    publisher: 'Aggarwal et al., Princeton University y colaboradores'
+    url: 'https://arxiv.org/abs/2311.09735'
+  - title: 'Funciones de IA y tu sitio web'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/ai-features?hl=es'
+  - title: 'Overview of OpenAI crawlers'
+    publisher: 'OpenAI'
+    url: 'https://platform.openai.com/docs/bots'
+  - title: 'The /llms.txt file proposal'
+    publisher: 'llmstxt.org'
+    url: 'https://llmstxt.org/'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+Cada vez más decisiones de compra empiezan con una pregunta a ChatGPT, Perplexity o Gemini, o con una AI Overview en lo alto de Google. La respuesta llega en forma de párrafo, a menudo con unos pocos enlaces. Si tu empresa es uno de ellos, te llevas el clic y, casi más importante, la credibilidad de ser la fuente. Si no, la conversación ocurre sin ti.
+
+El **Generative Engine Optimization**, o GEO, es la disciplina de ganarse esas menciones. El término viene de un estudio de 2023 de investigadores de Princeton y otras instituciones, que demostró que ciertos cambios en el contenido pueden aumentar hasta un 40 por ciento la visibilidad de una fuente en las respuestas generadas [1].
+
+## Cómo elige una respuesta de IA sus fuentes
+
+La mayoría de los asistentes que responden sobre productos, precios o empresas actuales no se fían solo de su memoria. Primero buscan, leen algunas páginas y luego escriben una respuesta basada en lo leído. Google lo llama «query fan-out»: una pregunta se convierte en varias búsquedas relacionadas sobre subtemas [2].
+
+<FlowSteps
+  name="geo-flow"
+  caption="Proceso simplificado detrás de las respuestas de IA. Tu página solo puede citarse en el paso cuatro si se encontró en el paso dos."
+  highlight={3}
+  highlightLabel="Tu página"
+  steps={[
+    { title: 'Pregunta', text: 'Alguien hace una pregunta completa, a menudo con contexto como ubicación o presupuesto.' },
+    { title: 'Recuperación', text: 'El asistente lanza una o varias búsquedas y descarga las páginas más relevantes.' },
+    { title: 'Síntesis', text: 'El modelo lee esas páginas y extrae los fragmentos que responden a la pregunta.' },
+    { title: 'Respuesta citada', text: 'La respuesta enlaza las fuentes que usó. El fragmento más claro se lleva la cita.' },
+  ]}
+/>
+
+De ahí salen dos consecuencias. Primero, **si tu página no se puede rastrear ni indexar, no se puede recuperar**, y lo que no se recupera no se cita. Google dice claramente que las AI Overviews y el modo IA no tienen requisitos técnicos adicionales: la página debe estar indexada y poder mostrarse con fragmento [2]. Segundo, entre las páginas recuperadas, el modelo prefiere los fragmentos que puede extraer limpiamente y en los que confía.
+
+## GEO frente a SEO: qué cambia y qué se mantiene
+
+| | SEO clásico | GEO |
+| --- | --- | --- |
+| Objetivo | Posicionar una página en una lista de enlaces | Ser citado y enlazado dentro de una respuesta |
+| Qué compite | La página entera | Un fragmento de dos a cinco frases |
+| Señales principales | Relevancia, enlaces, experiencia, velocidad | Recuperabilidad, claridad, datos, fuentes, entidad coherente |
+| Métrica de éxito | Posición, clics, CTR | Porcentaje de prompts en los que te mencionan o citan |
+| Base | Rastreo e indexación | El mismo rastreo y la misma indexación |
+
+La tabla esconde un matiz importante: el GEO no sustituye al SEO, se construye sobre él. Todo lo de la columna derecha da por hecho que lo de la izquierda está resuelto.
+
+## Qué hace citable una página
+
+El estudio sobre GEO probó nueve estrategias con miles de consultas. Las que más ayudaron fueron añadir **estadísticas**, **citas** de personas creíbles y **referencias a fuentes**. El relleno de palabras clave, el reflejo del SEO antiguo, no ayudó [1]. En nuestras auditorías vemos el mismo patrón: los asistentes citan páginas que dan un dato con precisión y dicen de dónde sale.
+
+En la práctica significa:
+
+- **Respuesta primero.** Abre la página y cada sección importante con una respuesta directa de 40 a 60 palabras. Es el fragmento que un modelo tiene más probabilidades de extraer.
+- **Una idea por sección.** Encabezados H2 y H3 claros, formulados como preguntas reales, para que la búsqueda pueda asociar cada subpregunta a una sección.
+- **Cifras con fuente y fecha.** Una frase como «el tiempo medio de respuesta bajó de dos días a tres horas tras automatizar la clasificación (medido en marzo de 2026)» es mucho más citable que «te hacemos más rápido».
+- **Tablas comparativas y definiciones.** A los modelos les encantan las estructuras compactas que pueden reutilizar, como la tabla de arriba.
+- **Autores con credenciales reales.** Una firma enlazada a una página de perfil hace la fuente más fiable y fácil de atribuir.
+
+## Haz de tu empresa una entidad inequívoca
+
+Cuando un asistente menciona una empresa, necesita estar seguro de cuál es. Nombres, direcciones o descripciones incoherentes entre tu web, tu Perfil de Empresa de Google, LinkedIn y los directorios se lo ponen difícil.
+
+Ten una descripción canónica de quién eres, qué haces y dónde, y repítela en todas partes. Márcala con datos estructurados de tipo **Organization** o **ProfessionalService**, enlaza tus perfiles con `sameAs` y da al fundador o a los autores una entidad **Person**. El schema no garantiza citas, pero elimina las conjeturas.
+
+## Checklist técnica para rastreadores de IA
+
+1. **Permite los rastreadores que quieras.** Revisa en tu `robots.txt` GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot y Google-Extended. OpenAI documenta que OAI-SearchBot es el rastreador de los resultados de búsqueda de ChatGPT [3]; si lo bloqueas, desapareces de esas respuestas.
+2. **Renderiza el contenido en el servidor.** Muchos rastreadores de IA no ejecutan JavaScript de forma fiable. El texto que solo aparece al renderizar en el cliente puede ser invisible para ellos.
+3. **Sé rápido y estable.** Las páginas lentas se rastrean menos. Lee nuestra guía de [Core Web Vitals](/es/blog/guia-core-web-vitals/).
+4. **Cuida el sitemap y el enlazado interno** para que las páginas nuevas o actualizadas se descubran en días.
+5. **Opcional: publica un llms.txt** que apunte a tus páginas clave [4]. Es una propuesta, no un estándar, así que tómalo como un extra.
+
+## Cómo medir el GEO sin engañarte
+
+Las respuestas de IA no son deterministas. Haz la misma pregunta dos veces y puede que salgan fuentes distintas. Por eso una captura de pantalla no demuestra nada.
+
+Un proceso fiable es este: apunta entre 20 y 50 preguntas que tus clientes hacen de verdad, en cada idioma en el que vendes. Lanza cada pregunta varias veces por asistente cada mes. Anota si aparece tu marca, si está enlazada y qué competidores salen. Informa del porcentaje de ejecuciones con su margen de error. Es justo lo que automatiza [GEOMASTER](/es/proyectos/geomaster/), la herramienta que construimos para ello.
+
+## Por dónde empezar esta semana
+
+Si solo tienes unas horas, haz tres cosas. Comprueba que tu `robots.txt` deja entrar a los rastreadores de IA. Reescribe el primer párrafo de tus cinco páginas más importantes como una respuesta directa y factual. Añade a tu página de servicio principal una estadística con fuente y una tabla comparativa. Después mide durante un mes y construye a partir de ahí, una pequeña mejora cada vez.
+
+¿Prefieres que lo hagamos por ti? Nuestra [auditoría GEO](/es/servicios/geo/) cubre todo lo anterior y te da una medición de partida que podrás seguir.

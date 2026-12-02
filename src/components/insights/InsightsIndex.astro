@@ -1,0 +1,100 @@
+---
+import '../../styles/insights.css';
+import type { Locale } from '../../i18n/config';
+import { insightCategories, insights } from '../../i18n/insights';
+import { pathFor } from '../../i18n/routes';
+import { ui } from '../../i18n/ui';
+import type { Post } from '../../lib/insights';
+import ServiceCta from '../services/ServiceCta.astro';
+import Constellation from './Constellation.astro';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+}
+
+const { locale, posts } = Astro.props;
+const t = insights[locale];
+const [featured, ...rest] = posts;
+/** Chips filter the grid below the featured card, so they count only the grid. */
+const count = (c: string) => rest.filter((p) => p.data.category === c).length;
+const used = insightCategories.filter((c) => count(c) > 0);
+---
+
+<section class="relative isolate grid items-center overflow-x-clip gap-8 pt-12 pb-10 sm:pt-20 lg:grid-cols-[1.2fr_1fr]" data-insights-hero>
+  <div>
+    <p class="text-xs tracking-[0.35em] text-cyan uppercase" data-reveal>{t.eyebrow}</p>
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-tight text-balance sm:text-6xl" data-reveal style="--i:1">
+      {ui[locale].pages.blog.heading}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-pretty text-muted" data-reveal style="--i:2">{t.lead}</p>
+    <a
+      href={`${pathFor('blog', locale)}rss.xml`}
+      class="mt-6 inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-ink"
+      data-reveal
+      style="--i:3"
+    >
+      <svg viewBox="0 0 16 16" class="size-4 text-cyan" fill="currentColor" aria-hidden="true">
+        <circle cx="3" cy="13" r="1.8"></circle>
+        <path d="M1.2 6.2a8.6 8.6 0 0 1 8.6 8.6H7.6a6.4 6.4 0 0 0-6.4-6.4z"></path>
+        <path d="M1.2 1.2a13.6 13.6 0 0 1 13.6 13.6h-2.2A11.4 11.4 0 0 0 1.2 3.4z"></path>
+      </svg>
+      {t.rss}
+    </a>
+  </div>
+  <Constellation class="pointer-events-none absolute -top-6 -right-24 -z-10 w-[34rem] max-w-none opacity-60 lg:static lg:-z-0 lg:w-full lg:max-w-md lg:justify-self-end lg:opacity-100" />
+</section>
+
+{
+  featured && (
+    <div class="mt-4" data-reveal>
+      <PostCard post={featured} locale={locale} featured eager />
+    </div>
+  )
+}
+
+<div class="mt-16 flex flex-wrap gap-2" role="group" aria-label={t.filterLabel} data-insight-filters hidden>
+  <button
+    type="button"
+    data-category="all"
+    aria-pressed="true"
+    class="rounded-full border border-muted/30 px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-deep"
+  >
+    {t.all} <span class="ml-1 tabular-nums opacity-70">{rest.length}</span>
+  </button>
+  {
+    used.map((c) => (
+      <button
+        type="button"
+        data-category={c}
+        aria-pressed="false"
+        class="rounded-full border border-muted/30 px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-deep"
+      >
+        {t.categories[c]} <span class="ml-1 tabular-nums opacity-70">{count(c)}</span>
+      </button>
+    ))
+  }
+</div>
+
+<ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-insight-grid>
+  {
+    rest.map((post, i) => (
+      <li
+        data-post={post.data.key}
+        data-category={post.data.category}
+        data-reveal
+        style={`--i:${i % 3}; view-transition-name: post-${post.data.key}`}
+      >
+        <PostCard post={post} locale={locale} />
+      </li>
+    ))
+  }
+</ul>
+<p class="mt-8 text-muted" data-insight-empty hidden>{t.empty}</p>
+
+<ServiceCta locale={locale} copy={t.cta} />
+
+<script>
+  import '../../scripts/insights';
+</script>

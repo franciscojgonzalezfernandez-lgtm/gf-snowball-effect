@@ -8,13 +8,14 @@ interface Props {
   locale: Locale;
   routeKey: RouteKey;
   navKeys: readonly ('services' | 'work' | 'about' | 'blog' | 'contact')[];
-  alternates?: Record<Locale, string>;
+  alternates?: Partial<Record<Locale, string>>;
   currentToken?: 'page' | 'true';
 }
 
 const { locale, routeKey, navKeys, currentToken = 'page' } = Astro.props;
 const t = ui[locale];
-const alternates = Astro.props.alternates ?? alternatesFor(routeKey);
+/** A page without a translation falls back to the section page in that language. */
+const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
 ---
 
 <!--

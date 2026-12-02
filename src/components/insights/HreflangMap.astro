@@ -1,0 +1,86 @@
+---
+import Figure from './Figure.astro';
+
+/**
+ * Every language version links to every other version and to itself (a full mesh),
+ * plus x-default for everyone else. Nodes are language codes; the URL list below is HTML.
+ */
+interface Props {
+  caption: string;
+  versions: { code: string; path: string; label: string }[];
+  xDefaultLabel: string;
+}
+
+const { caption, versions, xDefaultLabel } = Astro.props;
+const W = 560;
+const H = 400;
+const cx = W / 2;
+const cy = H / 2 + 6;
+const R = 150;
+const pts = versions.map((v, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / versions.length + Math.PI / versions.length;
+  return { ...v, x: cx + Math.cos(a) * R * 1.25, y: cy + Math.sin(a) * R };
+});
+const pairs = pts.flatMap((a, i) => pts.slice(i + 1).map((b) => [a, b] as const));
+---
+
+<Figure name="hreflang" caption={caption}>
+  <svg viewBox={`0 0 ${W} ${H}`} class="mx-auto block w-full max-w-xl" role="img" aria-label={caption}>
+    <defs>
+      <radialGradient id="hl-glow">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45"></stop>
+        <stop offset="1" stop-color="#22d3ee" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <g fill="none" stroke="#2f7bff" stroke-width="2" stroke-linecap="round">
+      {
+        pairs.map(([a, b], i) => (
+          <path
+            d={`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`}
+            pathLength="1"
+            data-draw
+            style={`--d:${150 + i * 110}`}
+            opacity="0.75"
+          />
+        ))
+      }
+    </g>
+    <g fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" opacity="0.9" data-fade style="--d:1500">
+      {pairs.map(([a, b]) => <path d={`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`} data-flow />)}
+    </g>
+    <g data-pop style="--d:120">
+      <circle cx={cx} cy={cy} r="64" fill="url(#hl-glow)"></circle>
+      <circle cx={cx} cy={cy} r="34" fill="#050f24" stroke="#22d3ee" stroke-width="2"></circle>
+      <text x={cx} y={cy + 6} text-anchor="middle" fill="#f4f8ff" font-size="17" font-weight="600">x-default</text>
+    </g>
+    {
+      pts.map((p, i) => (
+        <g data-pop style={`--d:${300 + i * 160}`}>
+          <circle cx={p.x} cy={p.y} r="44" fill="url(#hl-glow)" />
+          <circle cx={p.x} cy={p.y} r="31" fill="#0a1a3a" stroke="#22d3ee" stroke-width="2" />
+          <circle cx={p.x} cy={p.y} r="31" fill="none" stroke="#22d3ee" stroke-width="2" data-pulse opacity="0.5" />
+          <text x={p.x} y={p.y + 7} text-anchor="middle" fill="#f4f8ff" font-size="21" font-weight="700">
+            {p.code}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <dl class="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2" data-fade style="--d:900">
+    {
+      versions.map((v) => (
+        <div class="flex items-baseline gap-3">
+          <dt class="w-14 shrink-0 font-mono text-cyan">{v.code}</dt>
+          <dd class="min-w-0 text-muted">
+            <span class="block text-ink">{v.label}</span>
+            <code class="text-xs break-all">{v.path}</code>
+          </dd>
+        </div>
+      ))
+    }
+    <div class="flex items-baseline gap-3">
+      <dt class="w-14 shrink-0 font-mono text-cyan">x-def.</dt>
+      <dd class="text-muted">{xDefaultLabel}</dd>
+    </div>
+  </dl>
+</Figure>

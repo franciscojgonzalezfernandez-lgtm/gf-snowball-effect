@@ -22,12 +22,20 @@ import { contactSchema } from '../../lib/seo/contact';
 import { aboutSchema } from '../../lib/seo/about';
 import founderHero from '../../assets/about/founder-hero.jpg';
 import LegalPage from '../../components/legal/LegalPage.astro';
+import InsightsIndex from '../../components/insights/InsightsIndex.astro';
+import Article from '../../components/insights/Article.astro';
+import { render } from 'astro:content';
+import { getAllPosts, getPosts, isoDate, postAlternates, postLocale, postSlug, relatedPosts, type Post } from '../../lib/insights';
+import { articleSchema, insightsIndexSchema } from '../../lib/seo/insights';
+import { insightCover } from '../../assets/insights';
+import { insights } from '../../i18n/insights';
 
 /**
  * One static page per (locale × route key) with localized slugs, plus one page per service
  * under the localized services segment (/de/leistungen/seo/).
  */
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
   return locales.flatMap((locale) => [
     ...routeKeys
       .filter((key) => key !== 'home')
@@ -40,20 +48,64 @@ export function getStaticPaths() {
       params: { locale, slug: `${routes.work[locale]}/${project}` },
       props: { routeKey: 'work' as const, project },
     })),
+    ...posts
+      .filter((post) => postLocale(post) === locale)
+      .map((post) => ({
+        params: { locale, slug: `${routes.blog[locale]}/${postSlug(post)}` },
+        props: { routeKey: 'blog' as const, post },
+      })),
   ]);
 }
 
 const locale = Astro.params.locale as Locale;
-const { routeKey, service, project } = Astro.props as { routeKey: RouteKey; service?: ServiceId; project?: ProjectId };
+const { routeKey, service, project, post } = Astro.props as {
+  routeKey: RouteKey;
+  service?: ServiceId;
+  project?: ProjectId;
+  post?: Post;
+};
 const t = ui[locale];
 const cover = project && projectImages[project].cover;
 const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
+const allPosts = routeKey === 'blog' ? await getAllPosts() : [];
+const localePosts = routeKey === 'blog' ? await getPosts(locale) : [];
+const rendered = post ? await render(post) : undefined;
+/** Article cover, or the newest article's cover on the index. */
+const coverKey = post?.data.key ?? localePosts[0]?.data.key;
+const postCoverUrl = coverKey
+  ? new URL((await getImage({ src: insightCover(coverKey), width: 1200, height: 675, format: 'jpg' })).src, Astro.site).href
+  : undefined;
+const wordCount = post ? (post.body ?? '').split(/\s+/).filter(Boolean).length : 0;
 const founderUrl =
   routeKey === 'about' ? new URL((await getImage({ src: founderHero, width: 1200, format: 'jpg' })).src, Astro.site).href : undefined;
 ---
 
 {
-  service ? (
+  post && rendered ? (
+    <BaseLayout
+      locale={locale}
+      routeKey="blog"
+      title={post.data.title}
+      description={post.data.description}
+      alternates={postAlternates(post, allPosts)}
+      schema={articleSchema(post, postCoverUrl!, wordCount)}
+      ogImage={postCoverUrl}
+      article={{
+        publishedTime: isoDate(post.data.publishedAt),
+        modifiedTime: isoDate(post.data.updatedAt ?? post.data.publishedAt),
+        section: insights[locale].categories[post.data.category],
+        author: new URL(pathFor('about', locale), Astro.site).href,
+      }}
+    >
+      <Article post={post} locale={locale} headings={rendered.headings} related={relatedPosts(post, localePosts)}>
+        <rendered.Content />
+      </Article>
+    </BaseLayout>
+  ) : routeKey === 'blog' ? (
+    <BaseLayout locale={locale} routeKey="blog" schema={insightsIndexSchema(locale, localePosts)} ogImage={postCoverUrl}>
+      <InsightsIndex locale={locale} posts={localePosts} />
+    </BaseLayout>
+  ) : service ? (
     <BaseLayout
       locale={locale}
       routeKey="services"

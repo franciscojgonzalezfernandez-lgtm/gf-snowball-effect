@@ -1,0 +1,66 @@
+---
+import '../../styles/insights.css';
+import { Image } from 'astro:assets';
+import { insightCover } from '../../assets/insights';
+import type { Locale } from '../../i18n/config';
+import { insights } from '../../i18n/insights';
+import { formatDate, isoDate, postPath, readingMinutes, type Post } from '../../lib/insights';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+  /** Large horizontal card for the newest article on the index. */
+  featured?: boolean;
+  level?: 2 | 3;
+  /** Above the fold: load the cover eagerly. */
+  eager?: boolean;
+}
+
+const { post, locale, featured = false, level = 2, eager = false } = Astro.props;
+const t = insights[locale];
+const d = post.data;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<article
+  class:list={[
+    'insight-card group relative isolate flex h-full overflow-hidden rounded-3xl border border-muted/20 bg-navy/30 transition-colors hover:border-cyan/50',
+    featured ? 'flex-col lg:grid lg:grid-cols-[1.25fr_1fr]' : 'flex-col',
+  ]}
+  data-post-card={d.key}
+>
+  <div class="relative overflow-hidden bg-navy" style={`view-transition-name: cover-${d.key}`}>
+    <Image
+      src={insightCover(d.key)}
+      alt={d.coverAlt}
+      widths={featured ? [480, 800, 1200, 1600] : [400, 640, 960]}
+      sizes={featured ? '(min-width: 1024px) 640px, 100vw' : '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw'}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      class:list={['insight-cover-img w-full object-cover', featured ? 'aspect-[16/9] lg:h-full lg:aspect-auto' : 'aspect-[16/9]']}
+    />
+    <span
+      class="absolute top-4 left-4 rounded-full border border-cyan/30 bg-deep/70 px-3 py-1 text-xs text-cyan backdrop-blur"
+      data-category-chip
+    >
+      {t.categories[d.category]}
+    </span>
+  </div>
+  <div class:list={['flex flex-1 flex-col p-6', featured && 'sm:p-8 lg:justify-center lg:p-10']}>
+    {featured && <p class="mb-3 text-xs tracking-[0.35em] text-cyan uppercase">{t.featured}</p>}
+    <Heading class:list={['font-display font-semibold text-balance', featured ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-2xl']}>
+      <a href={postPath(post)} class="after:absolute after:inset-0 after:z-10 focus-visible:outline-none">{d.title}</a>
+    </Heading>
+    <p class:list={['mt-3 text-pretty text-muted', featured ? 'text-base sm:text-lg' : 'line-clamp-3 text-[0.95rem]']}>
+      {d.description}
+    </p>
+    <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-6 text-xs text-dim">
+      <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt, locale)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{t.minRead(readingMinutes(post))}</span>
+      <span class="ml-auto text-sm text-cyan" aria-hidden="true">
+        {t.readMore} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    </div>
+  </div>
+</article>
