@@ -94,6 +94,7 @@ test('about page has AboutPage + Person schema linked to the organization', asyn
   expect(person['@type']).toBe('Person');
   expect(person['@id']).toBe(org.founder['@id']);
   expect(person.worksFor['@id']).toBe(org['@id']);
+  expect(org.foundingDate).toBe('2026-07');
   expect(person.sameAs).toEqual(Object.values(founderProfiles));
   expect(person.hasCredential.map((c: { name: string }) => c.name)).toEqual([
     "Bachelor's in Computer Engineering",

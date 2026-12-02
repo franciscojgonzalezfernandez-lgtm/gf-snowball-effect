@@ -47,6 +47,7 @@ const jsonLd = {
   email: site.email,
   slogan: t.tagline,
   founder: { '@type': 'Person', '@id': `${site.url}/#founder`, name: site.founder },
+  foundingDate: site.foundingDate,
   telephone: site.legal.phone.replace(/\s/g, ''),
   address: {
     '@type': 'PostalAddress',

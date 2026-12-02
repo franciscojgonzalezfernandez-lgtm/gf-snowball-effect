@@ -117,11 +117,11 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Founder and full-stack engineer',
       bio: [
         'Javi wrote his first production code in 2017 at the University of Granada. He then spent seven years at Telefónica on movistar.es. As a full-stack developer he built a lead generation system on Google Cloud and raised the React and Next.js apps to 90% on Core Web Vitals. From 2022 he was tech lead, Scrum Master and architect of the Adobe Experience Manager migration, mentoring six engineers and acting as product owner.',
-        'In September 2025 he went independent in Zurich and founded GF Snowball Effect. Ride Flumserberg, the booking platform of his own snowboard school, is one of our case studies. He studied computer engineering, holds an MBA specialized in digital marketing and works with clients in English, German and Spanish.',
+        'He started his own projects in January 2026 and founded GF Snowball Effect in Zurich in July 2026. Ride Flumserberg, the booking platform of his own snowboard school, is one of our case studies. He studied computer engineering, holds an MBA specialized in digital marketing and works with clients in English, German and Spanish.',
       ],
       timelineTitle: 'Career',
       timeline: [
-        { year: '2025', role: 'Founder and senior full-stack engineer', place: 'GF Snowball Effect, Zurich' },
+        { year: '2026', role: 'Founder and senior full-stack engineer', place: 'GF Snowball Effect, Zurich' },
         { year: '2022', role: 'Tech lead, Scrum Master and architect', place: 'Telefónica, movistar.es' },
         { year: '2018', role: 'Full-stack developer', place: 'Telefónica, movistar.es' },
         { year: '2017', role: 'Junior developer', place: 'University of Granada' },
@@ -198,11 +198,11 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Gründer und Full-Stack-Entwickler',
       bio: [
         'Javi schrieb 2017 an der Universität Granada seinen ersten produktiven Code. Danach war er sieben Jahre bei Telefónica für movistar.es tätig. Als Full-Stack-Entwickler baute er ein Lead-Generierungssystem auf Google Cloud und brachte die React- und Next.js-Apps bei den Core Web Vitals auf 90 %. Ab 2022 war er Tech Lead, Scrum Master und Architekt der Migration auf Adobe Experience Manager, betreute sechs Entwickler und war zugleich Product Owner.',
-        'Im September 2025 machte er sich in Zürich selbstständig und gründete GF Snowball Effect. Ride Flumserberg, die Buchungsplattform seiner eigenen Snowboardschule, ist eine unserer Fallstudien. Er hat Informatik studiert, einen MBA mit Schwerpunkt Digital Marketing und arbeitet mit Kunden auf Englisch, Deutsch und Spanisch.',
+        'Im Januar 2026 startete er seine eigenen Projekte, im Juli 2026 gründete er in Zürich GF Snowball Effect. Ride Flumserberg, die Buchungsplattform seiner eigenen Snowboardschule, ist eine unserer Fallstudien. Er hat Informatik studiert, einen MBA mit Schwerpunkt Digital Marketing und arbeitet mit Kunden auf Englisch, Deutsch und Spanisch.',
       ],
       timelineTitle: 'Werdegang',
       timeline: [
-        { year: '2025', role: 'Gründer und Senior Full-Stack-Entwickler', place: 'GF Snowball Effect, Zürich' },
+        { year: '2026', role: 'Gründer und Senior Full-Stack-Entwickler', place: 'GF Snowball Effect, Zürich' },
         { year: '2022', role: 'Tech Lead, Scrum Master und Architekt', place: 'Telefónica, movistar.es' },
         { year: '2018', role: 'Full-Stack-Entwickler', place: 'Telefónica, movistar.es' },
         { year: '2017', role: 'Junior-Entwickler', place: 'Universität Granada' },
@@ -279,11 +279,11 @@ export const about: Record<Locale, AboutCopy> = {
       role: 'Fundador e ingeniero full-stack',
       bio: [
         'Javi escribió su primer código en producción en 2017, en la Universidad de Granada. Después pasó siete años en Telefónica, en movistar.es. Como desarrollador full-stack creó un sistema de captación de leads en Google Cloud y llevó las aplicaciones React y Next.js al 90 % en Core Web Vitals. Desde 2022 fue tech lead, Scrum Master y arquitecto de la migración a Adobe Experience Manager, donde formó a seis ingenieros y ejerció también de product owner.',
-        'En septiembre de 2025 se estableció por su cuenta en Zúrich y fundó GF Snowball Effect. Ride Flumserberg, la plataforma de reservas de su propia escuela de snowboard, es uno de nuestros casos de éxito. Es ingeniero informático, tiene un MBA especializado en marketing digital y trabaja con clientes en inglés, alemán y español.',
+        'En enero de 2026 empezó sus propios proyectos y en julio de 2026 fundó GF Snowball Effect en Zúrich. Ride Flumserberg, la plataforma de reservas de su propia escuela de snowboard, es uno de nuestros casos de éxito. Es ingeniero informático, tiene un MBA especializado en marketing digital y trabaja con clientes en inglés, alemán y español.',
       ],
       timelineTitle: 'Trayectoria',
       timeline: [
-        { year: '2025', role: 'Fundador e ingeniero full-stack senior', place: 'GF Snowball Effect, Zúrich' },
+        { year: '2026', role: 'Fundador e ingeniero full-stack senior', place: 'GF Snowball Effect, Zúrich' },
         { year: '2022', role: 'Tech lead, Scrum Master y arquitecto', place: 'Telefónica, movistar.es' },
         { year: '2018', role: 'Desarrollador full-stack', place: 'Telefónica, movistar.es' },
         { year: '2017', role: 'Desarrollador junior', place: 'Universidad de Granada' },

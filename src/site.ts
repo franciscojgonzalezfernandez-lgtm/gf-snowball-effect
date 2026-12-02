@@ -5,6 +5,8 @@ export const site = {
   url: 'https://gf-snowball-effect.ch',
   email: 'hello@gf-snowball-effect.ch',
   founder: 'Javi González Fernández',
+  /** Company founded July 2026 (own projects since January 2026). Organization `foundingDate`. */
+  foundingDate: '2026-07',
   country: 'CH',
   /** Legal entity behind the brand (imprint, privacy policy, Organization JSON-LD). */
   legal: {
