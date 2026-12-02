@@ -59,6 +59,18 @@ export const stackGroups = {
   ],
 } as const satisfies Record<string, readonly Tool[]>;
 
+/** Professional certifications, from the founder's CV. Titles and issuers are proper nouns. */
+export const certifications = [
+  { name: 'Claude 101 and Claude Code 101', issuer: 'Anthropic', year: '2026' },
+  { name: 'Professional Scrum Master I', issuer: 'Scrum.org', year: '2020' },
+] as const;
+
+/** Where the founder studied (CV); localized school names live in the copy. */
+export const schools = {
+  degree: { name: 'University of Granada', url: 'https://www.ugr.es', year: '2017' },
+  mba: { name: 'IMF Business School', url: 'https://www.imf-formacion.com', year: '2022' },
+} as const;
+
 export type StackGroup = keyof typeof stackGroups;
 
 type AboutCopy = {
@@ -73,7 +85,8 @@ type AboutCopy = {
     timelineTitle: string;
     timeline: { year: string; role: string; place: string }[];
     credentials: string[];
-    education: { title: string; items: { kind: string; name: string }[] };
+    education: { title: string; items: { kind: string; name: string; school: string }[] };
+    certificationsTitle: string;
     profiles: Record<ProfileKey, string>;
   };
   principles: { title: string; items: { title: string; text: string }[] };
@@ -114,14 +127,15 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Full-stack developer', place: 'Telefónica' },
         { year: '2017', role: 'Junior web developer', place: 'University of Granada' },
       ],
-      credentials: ['Full-stack engineer since 2017', 'English, German, Spanish'],
+      credentials: ['Full-stack engineer since 2017', 'Spanish native', 'English C1', 'German B1'],
       education: {
         title: 'Education',
         items: [
-          { kind: 'Degree', name: 'Computer Engineering' },
-          { kind: 'MBA', name: 'Business Administration, specialized in Digital Marketing' },
+          { kind: 'Bachelor', name: 'Computer Engineering', school: 'University of Granada' },
+          { kind: 'MBA', name: 'Business Administration, specialized in Digital Marketing', school: 'IMF Business School' },
         ],
       },
+      certificationsTitle: 'Certifications',
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
@@ -195,14 +209,15 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Full-Stack-Entwickler', place: 'Telefónica' },
         { year: '2017', role: 'Junior-Webentwickler', place: 'Universität Granada' },
       ],
-      credentials: ['Full-Stack-Entwickler seit 2017', 'Englisch, Deutsch, Spanisch'],
+      credentials: ['Full-Stack-Entwickler seit 2017', 'Spanisch Muttersprache', 'Englisch C1', 'Deutsch B1'],
       education: {
         title: 'Ausbildung',
         items: [
-          { kind: 'Studium', name: 'Informatik (Ingenieurstudium)' },
-          { kind: 'MBA', name: 'Betriebswirtschaft mit Schwerpunkt Digital Marketing' },
+          { kind: 'Bachelor', name: 'Informatik (Ingenieurstudium)', school: 'Universität Granada' },
+          { kind: 'MBA', name: 'Betriebswirtschaft mit Schwerpunkt Digital Marketing', school: 'IMF Business School' },
         ],
       },
+      certificationsTitle: 'Zertifikate',
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
@@ -276,14 +291,15 @@ export const about: Record<Locale, AboutCopy> = {
         { year: '2018', role: 'Desarrollador full-stack', place: 'Telefónica' },
         { year: '2017', role: 'Desarrollador web junior', place: 'Universidad de Granada' },
       ],
-      credentials: ['Ingeniero full-stack desde 2017', 'Inglés, alemán, español'],
+      credentials: ['Ingeniero full-stack desde 2017', 'Español nativo', 'Inglés C1', 'Alemán B1'],
       education: {
         title: 'Formación',
         items: [
-          { kind: 'Carrera', name: 'Ingeniería Informática' },
-          { kind: 'MBA', name: 'Administración de Empresas, especialidad en Marketing Digital' },
+          { kind: 'Grado', name: 'Ingeniería Informática', school: 'Universidad de Granada' },
+          { kind: 'MBA', name: 'Administración de Empresas, especialidad en Marketing Digital', school: 'IMF Business School' },
         ],
       },
+      certificationsTitle: 'Certificaciones',
       profiles: { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' },
     },
     principles: {
