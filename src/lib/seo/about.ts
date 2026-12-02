@@ -3,7 +3,7 @@ import { localeMeta, locales } from '../../i18n/config';
 import { pathFor } from '../../i18n/routes';
 import { servicesShared } from '../../i18n/services';
 import { ui } from '../../i18n/ui';
-import { about, founderProfiles } from '../../i18n/about';
+import { about, certifications, founderProfiles, schools } from '../../i18n/about';
 import { site } from '../../site';
 
 const abs = (path: string) => new URL(path, site.url).href;
@@ -31,16 +31,31 @@ export function aboutSchema(locale: Locale, image: string) {
         image,
         url,
         worksFor: { '@id': `${site.url}/#organization` },
-        alumniOf: { '@type': 'Organization', name: 'Telefónica' },
+        alumniOf: Object.values(schools).map((sc) => ({ '@type': 'CollegeOrUniversity', name: sc.name, url: sc.url })),
         knowsLanguage: [...locales],
         knowsAbout: ['Computer engineering', 'Web development', 'Search engine optimization', 'Generative engine optimization', 'Digital marketing', 'Business administration', 'AI automation'],
         hasCredential: [
-          { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Degree in Computer Engineering' },
+          {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'degree',
+            name: "Bachelor's in Computer Engineering",
+            dateCreated: schools.degree.year,
+            recognizedBy: { '@type': 'CollegeOrUniversity', name: schools.degree.name },
+          },
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'degree',
             name: 'MBA, specialized in Digital Marketing',
+            dateCreated: schools.mba.year,
+            recognizedBy: { '@type': 'CollegeOrUniversity', name: schools.mba.name },
           },
+          ...certifications.map((c) => ({
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'certificate',
+            name: c.name,
+            dateCreated: c.year,
+            recognizedBy: { '@type': 'Organization', name: c.issuer },
+          })),
         ],
         sameAs: Object.values(founderProfiles),
       },

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
 import { ui } from '../src/i18n/ui';
-import { about, founderProfiles, stackGroups } from '../src/i18n/about';
+import { about, certifications, founderProfiles, stackGroups } from '../src/i18n/about';
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -47,7 +47,11 @@ for (const locale of locales) {
 
     const education = founder.locator('[data-education] li');
     await expect(education).toHaveCount(2);
-    for (const e of a.founder.education.items) await expect(founder.locator('[data-education]')).toContainText(e.name);
+    for (const e of a.founder.education.items) {
+      await expect(founder.locator('[data-education]')).toContainText(e.name);
+      await expect(founder.locator('[data-education]')).toContainText(e.school);
+    }
+    await expect(founder.locator('[data-certifications] li')).toHaveCount(certifications.length);
 
     await expect(page.locator('[data-principles] li')).toHaveCount(a.principles.items.length);
     await expect(page.locator('[data-service-cta]')).toHaveAttribute('href', pathFor('start', locale));
@@ -92,9 +96,11 @@ test('about page has AboutPage + Person schema linked to the organization', asyn
   expect(person.worksFor['@id']).toBe(org['@id']);
   expect(person.sameAs).toEqual(Object.values(founderProfiles));
   expect(person.hasCredential.map((c: { name: string }) => c.name)).toEqual([
-    'Degree in Computer Engineering',
+    "Bachelor's in Computer Engineering",
     'MBA, specialized in Digital Marketing',
+    ...certifications.map((c) => c.name),
   ]);
+  expect(person.alumniOf.map((o: { name: string }) => o.name)).toEqual(['University of Granada', 'IMF Business School']);
   expect(person.image).toMatch(/^https:\/\/gf-snowball-effect\.ch\/.+\.jpg$/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', person.image);
   expect(graphs.some((g) => g['@type'] === 'BreadcrumbList')).toBe(true);

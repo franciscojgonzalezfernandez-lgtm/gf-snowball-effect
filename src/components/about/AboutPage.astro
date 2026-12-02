@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import { ui } from '../../i18n/ui';
-import { about, founderProfiles, stackGroups, type ProfileKey, type StackGroup, type Tool } from '../../i18n/about';
+import { about, certifications, founderProfiles, schools, stackGroups, type ProfileKey, type StackGroup, type Tool } from '../../i18n/about';
 import { brandColor, stackIcons } from '../../lib/stack-icons';
 import ServiceCta from '../services/ServiceCta.astro';
 import founderHero from '../../assets/about/founder-hero.jpg';
@@ -23,7 +23,8 @@ const groupAccent: Record<StackGroup, string> = {
   grow: '#34d399',
   ai: '#a78bfa',
 };
-const external ={ target: '_blank', rel: 'noopener me' } as const;
+const schoolYears = [schools.degree.year, schools.mba.year];
+const external = { target: '_blank', rel: 'noopener me' } as const;
 ---
 
 <section class="grid items-center gap-12 pt-12 pb-8 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16" data-about-hero>
@@ -127,6 +128,38 @@ const external ={ target: '_blank', rel: 'noopener me' } as const;
                 <span class="font-mono text-xs tracking-wide text-cyan uppercase">{e.kind}</span>
               </span>
               <p class="relative mt-3 font-display text-lg leading-snug font-semibold">{e.name}</p>
+              <p class="relative mt-2 text-sm text-muted">
+                {e.school} · <span class="tabular-nums">{schoolYears[i]}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="mt-10 font-display text-xl font-semibold">{a.founder.certificationsTitle}</h3>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2" data-certifications>
+        {
+          certifications.map((c) => (
+            <li class="flex items-start gap-3 rounded-2xl border border-muted/20 p-4">
+              <svg
+                viewBox="0 0 24 24"
+                class="mt-0.5 size-5 shrink-0 text-cyan"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="9" r="6" />
+                <path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2" />
+              </svg>
+              <span>
+                <span class="block font-medium text-balance">{c.name}</span>
+                <span class="text-sm text-muted">
+                  {c.issuer} · <span class="tabular-nums">{c.year}</span>
+                </span>
+              </span>
             </li>
           ))
         }
