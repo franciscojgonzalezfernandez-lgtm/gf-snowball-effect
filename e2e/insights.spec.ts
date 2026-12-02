@@ -49,18 +49,28 @@ for (const locale of locales) {
     const blog = (await jsonLd(page)).find((g) => g['@type'] === 'Blog') as { blogPost: unknown[] } | undefined;
     expect(blog?.blogPost).toHaveLength(own.length);
 
+    // Chips cover every article (featured included): "All" shows the total and every topic has a chip.
     const filters = page.locator('[data-insight-filters]');
     await expect(filters).toBeVisible();
-    const chip = filters.locator('button[data-category]:not([data-category="all"])').first();
-    const category = await chip.getAttribute('data-category');
-    await chip.click();
-    await expect(chip).toHaveAttribute('aria-pressed', 'true');
-    await expect(page).toHaveURL(new RegExp(`topic=${category}`));
-    const visible = page.locator('[data-insight-grid] > li:visible');
-    expect(await visible.count()).toBeGreaterThan(0);
-    for (const li of await visible.all()) await expect(li).toHaveAttribute('data-category', category!);
-    await filters.locator('button[data-category="all"]').click();
-    await expect(page.locator('[data-insight-grid] > li:visible')).toHaveCount(own.length - 1);
+    const all = filters.locator('button[data-category="all"]');
+    await expect(all).toContainText(String(own.length));
+    const posts = page.locator('[data-post][data-category]');
+    await expect(posts).toHaveCount(own.length);
+    const categories = new Set(await posts.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.category!)));
+    for (const c of categories) await expect(filters.locator(`button[data-category="${c}"]`)).toHaveCount(1);
+
+    for (const category of categories) {
+      const chip = filters.locator(`button[data-category="${category}"]`);
+      await chip.click();
+      await expect(chip).toHaveAttribute('aria-pressed', 'true');
+      await expect(page).toHaveURL(new RegExp(`topic=${category}`));
+      const visible = page.locator('[data-post][data-category]:visible');
+      await expect(visible).toHaveCount(Number((await chip.innerText()).match(/\d+/)![0]));
+      for (const el of await visible.all()) await expect(el).toHaveAttribute('data-category', category);
+      await expect(page.locator('[data-insight-empty]')).toBeHidden();
+    }
+    await all.click();
+    await expect(page.locator('[data-post][data-category]:visible')).toHaveCount(own.length);
   });
 }
 
