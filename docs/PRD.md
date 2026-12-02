@@ -268,6 +268,7 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | 2026-11-30 | T-2 pricing: mid-market "from" prices (see §16 T-2); service pages live at `/{locale}/{services}/{slug}/` |
 | 2026-11-30 | First case studies: Ride Flumserberg, GEOMASTER, Sijôu (in development), JaviOS. Facts only from live sites and public READMEs; status badge shows live / beta / in development |
 | 2026-12-01 | Legal pages live: imprint (entity data from the Ride Flumserberg imprint, contact via hello@) and revDSG/GDPR privacy policy. No cookies, so no cookie banner; processors listed: Vercel, Resend, Google (Gmail). Calendly/Turnstile to be added when enabled |
+| 2026-12-02 | Contact page live: email and mobile as click-to-mail/call cards, languages, location, served markets and a CTA to the project wizard. ContactPage JSON-LD with an email + phone ContactPoint. No contact form (the wizard is the form); Calendly to be added when enabled |
 | 2026-11-29 | Real case studies with metrics available for launch |
 | 2026-11-29 | Calendly booking CTA after wizard submission |
 | 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email) — **superseded 2026-11-30: bought `gf-snowball-effect.ch`** (Vercel registrar); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |

@@ -17,6 +17,8 @@ import { projectAlternates, projectIds, projectMeta, projects, type ProjectId } 
 import { caseStudySchema, workOverviewSchema } from '../../lib/seo/work';
 import { projectImages } from '../../assets/work';
 import AboutPage from '../../components/about/AboutPage.astro';
+import ContactPage from '../../components/contact/ContactPage.astro';
+import { contactSchema } from '../../lib/seo/contact';
 import { aboutSchema } from '../../lib/seo/about';
 import founderHero from '../../assets/about/founder-hero.jpg';
 import LegalPage from '../../components/legal/LegalPage.astro';
@@ -77,6 +79,10 @@ const founderUrl =
   ) : routeKey === 'work' ? (
     <BaseLayout locale={locale} routeKey="work" schema={workOverviewSchema(locale)}>
       <WorkOverview locale={locale} />
+    </BaseLayout>
+  ) : routeKey === 'contact' ? (
+    <BaseLayout locale={locale} routeKey="contact" schema={contactSchema(locale)}>
+      <ContactPage locale={locale} />
     </BaseLayout>
   ) : routeKey === 'about' ? (
     <BaseLayout locale={locale} routeKey="about" schema={aboutSchema(locale, founderUrl!)} ogImage={founderUrl}>
