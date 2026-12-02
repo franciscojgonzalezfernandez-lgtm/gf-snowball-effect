@@ -1,0 +1,113 @@
+---
+key: what-is-geo
+title: 'Was ist GEO? So zitieren dich ChatGPT und KI-Übersichten'
+description: 'Generative Engine Optimization (GEO) erklärt: wie KI-Antworten Quellen wählen, was eine Seite zitierfähig macht und eine Checkliste für mehr Zitate.'
+category: geo
+services: [geo, seo]
+publishedAt: 2026-12-02
+priority: 6
+answer: 'GEO (Generative Engine Optimization) sorgt dafür, dass deine Seiten zu den Quellen werden, die KI-Assistenten wie ChatGPT, Perplexity, Gemini und die KI-Übersichten von Google lesen, zitieren und verlinken. GEO baut auf SEO auf: Die Seite muss crawlbar und indexiert sein und so geschrieben, dass ein Modell eine klare, belegte Antwort daraus übernehmen kann.'
+takeaways:
+  - 'KI-Antworten entstehen aus Seiten, die zuerst per Suche abgerufen werden. Klassisches SEO ist die Eintrittskarte für GEO.'
+  - 'Modelle zitieren Abschnitte, nicht ganze Seiten: Beginne jeden Abschnitt mit einer direkten Antwort in zwei, drei Sätzen.'
+  - 'Statistiken, Zitate und Quellenangaben erhöhen messbar, wie sichtbar eine Seite in generierten Antworten ist.'
+  - 'Lass KI-Crawler zu, halte Fakten über dein Unternehmen überall identisch und miss mit wiederholten Prompts.'
+coverAlt: 'Eine Netzwerkkugel aus Knoten neben einem KI-Antwortfenster; eine leuchtende Linie verbindet einen Knoten mit Quellenangabe Nummer zwei.'
+faq:
+  - q: 'Ist GEO etwas anderes als SEO?'
+    a: 'GEO erweitert SEO, es ersetzt es nicht. KI-Assistenten holen Seiten über eine Suche, deine Seite muss also indexiert sein und für verwandte Suchanfragen ranken. GEO optimiert danach, wie zitierfähig die Seite ist: Antwort zuerst, Fakten mit Quellen, klare Entitäten und strukturierte Daten.'
+  - q: 'Brauche ich eine llms.txt-Datei?'
+    a: 'Sie schadet nicht, aber kein grosses KI-Suchprodukt hat bestätigt, dass es llms.txt zur Quellenauswahl nutzt. Crawlbarkeit, Indexierung und zitierfähige Inhalte sind viel wichtiger. Wir legen eine an, weil sie wenig kostet, nicht weil sie ein Ranking-Hebel ist.'
+  - q: 'Wie messe ich, ob ChatGPT meine Website zitiert?'
+    a: 'Definiere 20 bis 50 Fragen, die deine Kundschaft wirklich stellt, stelle jede mehrmals pro Assistent und notiere, ob deine Marke genannt oder verlinkt wird. Die Antworten schwanken, also verfolge den Anteil der Durchläufe über die Zeit statt einem einzelnen Screenshot zu vertrauen.'
+  - q: 'Wie schnell wirkt GEO?'
+    a: 'Assistenten mit Live-Websuche können eine neue oder aktualisierte Seite wenige Tage nach dem Crawl zitieren. Was ein Modell ohne Suche weiss, ändert sich viel langsamer, weil es von Trainingszyklen abhängt, die du nicht steuerst.'
+sources:
+  - title: 'GEO: Generative Engine Optimization (KDD 2024)'
+    publisher: 'Aggarwal et al., Princeton University und Partner'
+    url: 'https://arxiv.org/abs/2311.09735'
+  - title: 'KI-Funktionen und deine Website'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/ai-features?hl=de'
+  - title: 'Overview of OpenAI crawlers'
+    publisher: 'OpenAI'
+    url: 'https://platform.openai.com/docs/bots'
+  - title: 'The /llms.txt file proposal'
+    publisher: 'llmstxt.org'
+    url: 'https://llmstxt.org/'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+Immer mehr Kaufentscheidungen beginnen mit einer Frage an ChatGPT, Perplexity oder Gemini, oder mit einer KI-Übersicht ganz oben bei Google. Die Antwort kommt als Absatz, oft mit einer Handvoll Links. Ist dein Unternehmen einer dieser Links, bekommst du den Klick und, genauso wichtig, die Glaubwürdigkeit als Quelle. Wenn nicht, läuft das Gespräch ohne dich.
+
+**Generative Engine Optimization**, kurz GEO, ist die Disziplin, diese Nennungen zu verdienen. Der Begriff stammt aus einer Studie von Forschenden der Princeton University und Partnern aus dem Jahr 2023. Sie zeigt, dass gezielte Änderungen am Inhalt die Sichtbarkeit einer Quelle in generierten Antworten um bis zu 40 Prozent erhöhen können [1].
+
+## Wie eine KI-Antwort ihre Quellen wählt
+
+Die meisten Assistenten, die Fragen zu aktuellen Produkten, Preisen oder Firmen beantworten, verlassen sich nicht nur auf ihr Gedächtnis. Sie suchen zuerst, lesen einige Seiten und schreiben dann eine Antwort auf Basis des Gelesenen. Google nennt das «Query Fan-out»: Aus einer Frage werden mehrere verwandte Suchen zu Unterthemen [2].
+
+<FlowSteps
+  name="geo-flow"
+  caption="Vereinfachter Ablauf hinter KI-Antworten. Deine Seite kann in Schritt vier nur zitiert werden, wenn sie in Schritt zwei gefunden wurde."
+  highlight={3}
+  highlightLabel="Deine Seite"
+  steps={[
+    { title: 'Frage', text: 'Jemand stellt eine vollständige Frage, oft mit Kontext wie Ort oder Budget.' },
+    { title: 'Abruf', text: 'Der Assistent startet eine oder mehrere Suchen und lädt die relevantesten Seiten.' },
+    { title: 'Synthese', text: 'Das Modell liest die Seiten und zieht Abschnitte heraus, die die Frage beantworten.' },
+    { title: 'Antwort mit Quellen', text: 'Die Antwort verlinkt ihre Quellen. Der klarste Abschnitt gewinnt das Zitat.' },
+  ]}
+/>
+
+Daraus folgt zweierlei. Erstens: **Ist deine Seite nicht crawlbar und indexiert, kann sie nicht abgerufen werden**, und was nicht abgerufen wird, kann nicht zitiert werden. Google sagt klar, dass KI-Übersichten und der KI-Modus keine zusätzlichen technischen Anforderungen haben: Eine Seite muss indexiert sein und mit Snippet angezeigt werden dürfen [2]. Zweitens: Unter den abgerufenen Seiten bevorzugt das Modell Abschnitte, die es sauber übernehmen kann und denen es vertraut.
+
+## GEO vs. SEO: was sich ändert und was bleibt
+
+| | Klassisches SEO | GEO |
+| --- | --- | --- |
+| Ziel | Eine Seite in einer Linkliste ranken | In einer Antwort zitiert und verlinkt werden |
+| Was konkurriert | Die ganze Seite | Ein Abschnitt aus zwei bis fünf Sätzen |
+| Wichtigste Signale | Relevanz, Links, Erfahrung, Tempo | Abrufbarkeit, Klarheit, Fakten, Quellen, konsistente Entität |
+| Erfolgsmessung | Position, Klicks, CTR | Anteil der Prompts, in denen du genannt oder zitiert wirst |
+| Fundament | Crawling und Indexierung | Dasselbe Crawling und dieselbe Indexierung |
+
+Die Tabelle verdeckt eine wichtige Nuance: GEO ersetzt SEO nicht, es baut darauf auf. Jeder Punkt in der rechten Spalte setzt voraus, dass die linke Spalte erledigt ist.
+
+## Was eine Seite zitierfähig macht
+
+Die GEO-Studie testete neun Strategien an Tausenden Suchanfragen. Am meisten halfen **Statistiken**, **Zitate** glaubwürdiger Personen und **Quellenangaben**. Keyword-Stuffing, der Reflex aus altem SEO, half nicht [1]. In unseren Audits sehen wir dasselbe Muster: Assistenten zitieren Seiten, die einen Fakt präzise nennen und sagen, woher er stammt.
+
+Konkret heisst das:
+
+- **Antwort zuerst.** Beginne die Seite und jeden wichtigen Abschnitt mit einer direkten Antwort von 40 bis 60 Wörtern. Diesen Abschnitt übernimmt ein Modell am ehesten.
+- **Eine Idee pro Abschnitt.** Klare H2- und H3-Überschriften, formuliert wie echte Fragen, damit die Suche eine Teilfrage einem Abschnitt zuordnen kann.
+- **Zahlen mit Quelle und Datum.** Ein Satz wie «Die durchschnittliche Antwortzeit sank nach der Automatisierung von zwei Tagen auf drei Stunden (gemessen im März 2026)» ist viel zitierfähiger als «wir machen dich schneller».
+- **Vergleichstabellen und Definitionen.** Modelle lieben kompakte Strukturen, die sie wiederverwenden können, wie die Tabelle oben.
+- **Autorinnen und Autoren mit echten Qualifikationen.** Eine Autorenzeile mit Profilseite macht die Quelle vertrauenswürdiger und leichter zuzuordnen.
+
+## Mach dein Unternehmen zu einer eindeutigen Entität
+
+Wenn ein Assistent ein Unternehmen nennt, muss er sicher sein, welches gemeint ist. Uneinheitliche Namen, Adressen oder Beschreibungen auf Website, Google-Unternehmensprofil, LinkedIn und in Verzeichnissen erschweren das.
+
+Halte eine verbindliche Beschreibung fest, wer du bist, was du tust und wo, und wiederhole sie überall. Zeichne sie mit strukturierten Daten vom Typ **Organization** oder **ProfessionalService** aus, verknüpfe deine Profile mit `sameAs` und gib Gründer oder Autorinnen eine **Person**-Entität. Schema-Markup garantiert keine Zitate, aber es nimmt dem Modell das Raten ab.
+
+## Technische Checkliste für KI-Crawler
+
+1. **Lass die gewünschten Crawler zu.** Prüfe in der `robots.txt` GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot und Google-Extended. OpenAI dokumentiert, dass OAI-SearchBot für die Suchergebnisse in ChatGPT crawlt [3]; wer ihn blockiert, fehlt in diesen Antworten.
+2. **Rendere Inhalte auf dem Server.** Viele KI-Crawler führen JavaScript nicht zuverlässig aus. Text, der erst clientseitig erscheint, ist für sie womöglich unsichtbar.
+3. **Sei schnell und stabil.** Langsame Seiten werden seltener gecrawlt. Mehr dazu in unserem Leitfaden zu den [Core Web Vitals](/de/blog/core-web-vitals-leitfaden/).
+4. **Pflege Sitemap und interne Links**, damit neue oder aktualisierte Seiten innert Tagen gefunden werden.
+5. **Optional: eine llms.txt**, die auf deine wichtigsten Seiten zeigt [4]. Sie ist ein Vorschlag, kein Standard, also ein nettes Extra.
+
+## GEO messen, ohne dich selbst zu täuschen
+
+KI-Antworten sind nicht deterministisch. Stell dieselbe Frage zweimal und du bekommst vielleicht andere Quellen. Darum beweist ein einzelner Screenshot nichts.
+
+Ein verlässlicher Prozess sieht so aus: Schreib 20 bis 50 Fragen auf, die deine Kundschaft wirklich stellt, in jeder Sprache, in der du verkaufst. Stelle jede Frage jeden Monat mehrmals pro Assistent. Notiere, ob deine Marke genannt wird, ob sie verlinkt ist und welche Mitbewerber auftauchen. Berichte den Anteil der Durchläufe mit Fehlermarge. Genau das automatisiert [GEOMASTER](/de/projekte/geomaster/), das Tool, das wir dafür gebaut haben.
+
+## Womit du diese Woche anfängst
+
+Wenn du nur ein paar Stunden hast, mach drei Dinge. Prüfe, ob deine `robots.txt` KI-Crawler hereinlässt. Schreib den ersten Absatz deiner fünf wichtigsten Seiten als direkte, faktenbasierte Antwort um. Ergänze deine wichtigste Leistungsseite um eine belegte Statistik und eine Vergleichstabelle. Dann miss einen Monat lang und bau darauf auf, eine kleine Verbesserung nach der anderen.
+
+Lieber umsetzen lassen? Unser [GEO-Audit](/de/leistungen/geo/) deckt all das ab und liefert dir eine Ausgangsmessung, die du verfolgen kannst.

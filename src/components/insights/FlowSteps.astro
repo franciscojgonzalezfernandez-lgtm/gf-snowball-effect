@@ -1,0 +1,119 @@
+---
+import Figure from './Figure.astro';
+
+/**
+ * A process as connected nodes: a row on wide screens, a vertical track on phones.
+ * The connector "fills" when the figure enters the viewport, then a pulse keeps flowing along it.
+ */
+interface Props {
+  name: string;
+  caption: string;
+  steps: { title: string; text: string }[];
+  /** 0-based step to emphasise (e.g. "your page" or "human approval"). */
+  highlight?: number;
+  highlightLabel?: string;
+}
+
+const { name, caption, steps, highlight, highlightLabel } = Astro.props;
+const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[steps.length] ?? 'md:grid-cols-4';
+---
+
+<Figure name={name} caption={caption}>
+  <ol class:list={['flow-steps relative grid gap-6 md:gap-4', cols]}>
+    {
+      steps.map((s, i) => (
+        <li class="flow-step relative flex gap-4 md:flex-col md:gap-0" style={`--d:${200 + i * 260}`} data-pop>
+          <div class="relative flex flex-col items-center md:flex-row">
+            <span
+              class:list={[
+                'relative z-10 grid size-11 shrink-0 place-items-center rounded-full border font-display text-sm font-semibold tabular-nums',
+                i === highlight ? 'border-cyan bg-cyan text-deep shadow-[0_0_28px_var(--color-cyan)]' : 'border-cyan/40 bg-deep text-cyan',
+              ]}
+            >
+              {i === highlight && <span class="absolute inset-0 rounded-full bg-cyan" data-pulse aria-hidden="true" />}
+              <span class="relative">{i + 1}</span>
+            </span>
+            {i < steps.length - 1 && <span class="flow-line" aria-hidden="true" />}
+          </div>
+          <div class="pb-2 md:pt-5 md:pr-3">
+            {i === highlight && highlightLabel && (
+              <p class="mb-1 text-[0.7rem] tracking-[0.2em] text-cyan uppercase">{highlightLabel}</p>
+            )}
+            <p class="font-display text-base font-semibold text-ink">{s.title}</p>
+            <p class="mt-1 text-sm leading-relaxed text-pretty text-muted">{s.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Figure>
+
+<style>
+  /* Vertical connector on phones, horizontal from md up. */
+  .flow-line {
+    position: absolute;
+    left: 50%;
+    top: 2.75rem;
+    width: 2px;
+    height: calc(100% + 1.5rem - 2.75rem);
+    translate: -50% 0;
+    background: linear-gradient(180deg, var(--color-cyan), color-mix(in oklab, var(--color-blue) 60%, transparent));
+    transform-origin: top;
+  }
+  .flow-step > div:first-child {
+    align-self: stretch;
+  }
+  @media (min-width: 768px) {
+    .flow-line {
+      left: 2.75rem;
+      top: 50%;
+      width: calc(100% - 2.75rem + 1rem);
+      height: 2px;
+      translate: 0 -50%;
+      background: linear-gradient(90deg, var(--color-cyan), color-mix(in oklab, var(--color-blue) 60%, transparent));
+      transform-origin: left;
+    }
+    .flow-step > div:first-child {
+      align-self: auto;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.reveal-ready) .flow-line {
+      transform: scale(1, 0);
+      transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+      transition-delay: inherit;
+    }
+    @media (min-width: 768px) {
+      :global(.reveal-ready) .flow-line {
+        transform: scale(0, 1);
+      }
+    }
+    :global(.reveal-ready .insight-diagram.is-visible) .flow-line {
+      transform: none;
+    }
+    .flow-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, #fff, transparent) 0 -40px / 100% 40px no-repeat;
+      animation: flow-pulse-v 2.2s linear infinite;
+      opacity: 0.8;
+    }
+    @media (min-width: 768px) {
+      .flow-line::after {
+        background: linear-gradient(90deg, transparent, #fff, transparent) -40px 0 / 40px 100% no-repeat;
+        animation-name: flow-pulse-h;
+      }
+    }
+  }
+  @keyframes flow-pulse-v {
+    to {
+      background-position: 0 calc(100% + 40px);
+    }
+  }
+  @keyframes flow-pulse-h {
+    to {
+      background-position: calc(100% + 40px) 0;
+    }
+  }
+</style>

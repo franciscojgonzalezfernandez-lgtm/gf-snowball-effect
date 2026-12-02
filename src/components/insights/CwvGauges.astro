@@ -1,0 +1,77 @@
+---
+import Figure from './Figure.astro';
+
+/**
+ * One gauge per Core Web Vital with Google's thresholds. The needle sweeps from "poor"
+ * to the target value when the figure scrolls into view.
+ */
+interface Props {
+  caption: string;
+  zones: { good: string; improve: string; poor: string };
+  metrics: { name: string; label: string; good: string; poor: string; text: string }[];
+}
+
+const { caption, zones, metrics } = Astro.props;
+// Semicircle from 180° to 0°: good 0..40 %, needs improvement 40..70 %, poor 70..100 %.
+const arc = (from: number, to: number, r = 80) => {
+  const p = (t: number) => {
+    const a = Math.PI * (1 - t);
+    return `${100 + Math.cos(a) * r},${100 - Math.sin(a) * r}`;
+  };
+  return `M${p(from)} A${r},${r} 0 0 1 ${p(to)}`;
+};
+---
+
+<Figure name="cwv" caption={caption}>
+  <ul class="grid gap-8 sm:grid-cols-3 sm:gap-6">
+    {
+      metrics.map((m, i) => (
+        <li class="flex flex-col items-center text-center" data-pop style={`--d:${150 + i * 220}`}>
+          <svg viewBox="0 0 200 118" class="w-full max-w-[15rem]" aria-hidden="true">
+            <g fill="none" stroke-width="14" stroke-linecap="butt">
+              <path d={arc(0, 0.4)} stroke="#22d3ee" />
+              <path d={arc(0.405, 0.7)} stroke="#2f7bff" opacity="0.7" />
+              <path d={arc(0.705, 1)} stroke="#8fa3c4" opacity="0.35" />
+            </g>
+            <g class="cwv-needle" style={`--d:${450 + i * 220}`}>
+              <line x1="100" y1="100" x2="100" y2="34" stroke="#f4f8ff" stroke-width="3" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="7" fill="#f4f8ff" />
+              <circle cx="100" cy="100" r="3" fill="#050f24" />
+            </g>
+          </svg>
+          <p class="mt-2 font-display text-2xl font-semibold text-ink">{m.name}</p>
+          <p class="text-xs tracking-[0.15em] text-dim uppercase">{m.label}</p>
+          <p class="mt-3 text-sm">
+            <span class="text-cyan">{zones.good}: {m.good}</span>
+            <span class="text-dim"> · </span>
+            <span class="text-muted">{zones.poor}: {m.poor}</span>
+          </p>
+          <p class="mt-2 max-w-[16rem] text-sm leading-relaxed text-pretty text-muted">{m.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-muted" aria-hidden="true">
+    <span class="flex items-center gap-2"><span class="h-2 w-5 rounded-full bg-cyan"></span>{zones.good}</span>
+    <span class="flex items-center gap-2"><span class="h-2 w-5 rounded-full bg-blue/70"></span>{zones.improve}</span>
+    <span class="flex items-center gap-2"><span class="h-2 w-5 rounded-full bg-muted/35"></span>{zones.poor}</span>
+  </p>
+</Figure>
+
+<style>
+  /* Needle rests in the green zone; with motion it sweeps there from "poor". */
+  .cwv-needle {
+    transform-origin: 100px 100px;
+    transform: rotate(-52deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.reveal-ready) .cwv-needle {
+      transform: rotate(62deg);
+      transition: transform 1.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+      transition-delay: calc(var(--d) * 1ms);
+    }
+    :global(.reveal-ready .insight-diagram.is-visible) .cwv-needle {
+      transform: rotate(-52deg);
+    }
+  }
+</style>

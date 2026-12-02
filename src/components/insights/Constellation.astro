@@ -1,0 +1,79 @@
+---
+/**
+ * Decorative node network for the Insights hero: the logo's sphere idea flattened into a
+ * constellation that slowly drifts and twinkles. Seeded, so every build renders the same art.
+ */
+interface Props {
+  class?: string;
+}
+
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+const W = 640;
+const H = 520;
+const cx = W * 0.55;
+const cy = H * 0.5;
+// Points on a jittered spiral: dense core, sparse edge, like a snowball picking up nodes.
+const nodes = Array.from({ length: 46 }, (_, i) => {
+  const t = i / 46;
+  const angle = i * 2.399963 + rand() * 0.4;
+  const radius = Math.sqrt(t) * 230 + rand() * 18;
+  return {
+    x: cx + Math.cos(angle) * radius * 1.08,
+    y: cy + Math.sin(angle) * radius * 0.86,
+    r: 1.6 + (1 - t) * 3.4 + rand() * 1.2,
+    hot: rand() > 0.8,
+    dur: 6 + rand() * 6,
+    delay: -rand() * 8,
+    dx: (rand() - 0.5) * 14,
+    dy: (rand() - 0.5) * 14,
+  };
+});
+const links: [number, number][] = [];
+nodes.forEach((a, i) => {
+  nodes
+    .map((b, j) => ({ j, d: Math.hypot(a.x - b.x, a.y - b.y) }))
+    .filter(({ j }) => j > i)
+    .sort((p, q) => p.d - q.d)
+    .slice(0, 2)
+    .forEach(({ j, d }) => d < 120 && links.push([i, j]));
+});
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  class:list={['insight-constellation', Astro.props.class]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="cst-core" cx="55%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2f7bff" stop-opacity="0.35"></stop>
+      <stop offset="1" stop-color="#2f7bff" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="cst-line" x1="0" x2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#2f7bff" stop-opacity="0.15"></stop>
+    </linearGradient>
+  </defs>
+  <ellipse cx={cx} cy={cy} rx="260" ry="220" fill="url(#cst-core)"></ellipse>
+  <g stroke="url(#cst-line)" stroke-width="0.8">
+    {links.map(([a, b]) => <line x1={nodes[a]!.x} y1={nodes[a]!.y} x2={nodes[b]!.x} y2={nodes[b]!.y} />)}
+  </g>
+  {
+    nodes.map((n) => (
+      <g data-drift style={`--dur:${n.dur.toFixed(1)}s;--delay:${n.delay.toFixed(1)}s;--dx:${n.dx.toFixed(1)}px;--dy:${n.dy.toFixed(1)}px`}>
+        {n.hot && <circle cx={n.x} cy={n.y} r={n.r * 3.2} fill="#22d3ee" opacity="0.12" />}
+        <circle
+          cx={n.x}
+          cy={n.y}
+          r={n.r}
+          fill={n.hot ? '#22d3ee' : '#8fb4ff'}
+          data-twinkle={n.hot ? undefined : ''}
+          style={`--dur:${(n.dur / 2).toFixed(1)}s;--delay:${n.delay.toFixed(1)}s`}
+        />
+      </g>
+    ))
+  }
+</svg>

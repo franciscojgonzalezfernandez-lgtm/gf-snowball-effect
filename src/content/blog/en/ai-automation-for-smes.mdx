@@ -1,0 +1,101 @@
+---
+key: ai-automation-smes
+title: 'AI automation for SMEs: 6 workflows that pay off'
+description: 'Six AI workflows that save small and mid-sized companies hours every week, how to pick the first one, and how to stay compliant with the Swiss FADP and GDPR.'
+category: ai
+services: [ai, consulting]
+publishedAt: 2026-12-02
+priority: 2
+answer: 'The AI automations that pay off fastest for SMEs handle high-volume, text-heavy routine work: sorting incoming email and requests, drafting replies, extracting data from documents, qualifying leads and preparing reports. Start with one workflow where a person reviews every output, measure the hours saved, then automate more once quality is proven.'
+takeaways:
+  - 'Pick work that is frequent, repetitive and text-based, with clear rules for what good looks like.'
+  - 'Keep a human approval step until the error rate is measured and acceptable.'
+  - 'Connect AI to the tools you already use instead of adding another app nobody opens.'
+  - 'Under the Swiss FADP and the GDPR you need to know where data goes: choose providers and regions deliberately.'
+coverAlt: 'Email cards on the left flow into a glowing AI sphere, a person icon above approves, and checked task cards come out on the right.'
+faq:
+  - q: 'Is AI automation worth it for a company with ten employees?'
+    a: 'Often yes, because small teams feel every lost hour. If one person spends five hours a week sorting requests or copying data between tools, automating that work usually pays back a typical project within months. Calculate it with your own numbers before you start.'
+  - q: 'Is it legal to send customer data to AI providers in Switzerland?'
+    a: 'It can be, if you follow the Swiss FADP and, for EU customers, the GDPR: inform people in your privacy policy, sign a data processing agreement, check where data is processed and send only what the task needs. Many providers offer EU hosting and no training on your data.'
+  - q: 'Will AI replace my employees?'
+    a: 'In SMEs it usually removes the boring part of a job, not the job. The time saved goes into customer conversations, sales and quality. Well-designed workflows keep people in charge of decisions and let AI prepare them.'
+  - q: 'What does an AI workflow cost to build?'
+    a: 'Our AI automation projects start at CHF 2,500 per workflow, excluding VAT. Running costs for AI usage are often a few francs to a few hundred francs a month, depending on volume and model.'
+sources:
+  - title: 'New data protection legislation'
+    publisher: 'Federal Office of Justice (FOJ)'
+    url: 'https://www.bj.admin.ch/en/new-data-protection-legislation'
+  - title: 'Regulation (EU) 2024/1689 (Artificial Intelligence Act)'
+    publisher: 'EUR-Lex, Official Journal of the European Union'
+    url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+Most SMEs do not need an AI strategy deck. They need the Monday inbox sorted before nine, offers that do not take an afternoon to write, and data that stops being copied by hand from PDFs into spreadsheets. That is where AI automation pays off first: in boring, frequent, text-heavy work.
+
+## What makes a good first workflow
+
+Before choosing a tool, choose the task. A good candidate ticks four boxes:
+
+1. **Frequent.** It happens daily or weekly, so savings add up.
+2. **Text or document based.** Language models are strongest at reading, sorting, summarizing and drafting.
+3. **Clear quality criteria.** You can say what a correct result looks like, so you can check it.
+4. **Low cost of a mistake** at first, or easy to review before anything leaves the company.
+
+Write down how long the task takes today and how often it happens. That number is your baseline and, later, your proof.
+
+## The anatomy of a safe AI workflow
+
+<FlowSteps
+  name="ai-workflow"
+  caption="A typical SME workflow. AI prepares, a person approves, systems are updated automatically."
+  highlight={3}
+  highlightLabel="Human in the loop"
+  steps={[
+    { title: 'Trigger', text: 'A new email, form entry, document or a fixed schedule starts the run.' },
+    { title: 'AI reads', text: 'The model extracts data, classifies the request and drafts an answer.' },
+    { title: 'Rules check', text: 'Plain code validates fields, amounts and edge cases before anyone sees it.' },
+    { title: 'Approval', text: 'A person approves or edits with one click. Their edits improve the prompts.' },
+    { title: 'Systems update', text: 'CRM, accounting or calendar are updated and the reply is sent.' },
+  ]}
+/>
+
+The approval step is not a weakness, it is how you earn trust. Once you have measured, over hundreds of runs, that the approved drafts barely change, you can let low-risk cases go through automatically and keep review for the rest.
+
+## Six workflows that pay off
+
+**1. Inbox triage.** Incoming emails are classified (quote request, support, invoice, spam), tagged with urgency, summarized and routed to the right person with a suggested reply. Typical for service companies with a shared info@ address.
+
+**2. Quotes and offers.** From a request and your price list, AI drafts a structured offer in your template and language. The salesperson checks the numbers and sends it.
+
+**3. Document extraction.** Invoices, delivery notes, contracts or application forms are read and the relevant fields land in your accounting tool or database, with anything uncertain flagged.
+
+**4. Lead qualification.** Website enquiries are enriched and scored against your ideal customer, and good leads trigger an immediate, personal reply. Our own project wizard scores every enquiry and sends a reply in the visitor's language right away.
+
+**5. Reporting.** Weekly figures from analytics, ads and CRM are pulled together and turned into a short written summary with the three things worth acting on.
+
+**6. Content operations.** Product descriptions, translations and meta descriptions are drafted in your tone of voice, then reviewed. Useful for shops with many products in several languages.
+
+## Data protection: Swiss FADP, GDPR and the AI Act
+
+Since 1 September 2023 the revised Swiss Federal Act on Data Protection applies [1]. If you serve EU customers, the GDPR applies too. For AI workflows that means in practice:
+
+- **Know the data flow.** Which personal data goes to which provider, in which country, and is it used for training?
+- **Choose providers deliberately.** Prefer offers with EU or Swiss hosting, a data processing agreement and no training on your data.
+- **Send the minimum.** Remove or mask what the task does not need.
+- **Be transparent.** Mention AI processing in your privacy policy and tell people when they talk to an automated system.
+- **Keep logs.** Record inputs, outputs and approvals so you can explain decisions.
+
+The EU AI Act entered into force in 2024 with obligations phasing in over several years [2]. Typical SME automations like email sorting fall into the lowest risk categories, but transparency duties apply, for example when customers chat with a bot.
+
+## Build it into the tools you already use
+
+The most common reason automations fail is not the AI. It is a new dashboard nobody opens. Put results where people already work: the email client, the CRM, Microsoft Teams or Slack, the accounting software. Use the APIs of those tools, and plain code for every step that does not need intelligence.
+
+## Measure, then expand
+
+After a month, compare against your baseline: hours saved, error rate, response time. If the numbers hold up, automate the next task. Each workflow you add reuses the same building blocks, so the second one is faster and cheaper than the first. That is the snowball effect in practice.
+
+Want to find your best first workflow? Our [AI automation service](/en/services/ai-automation/) starts with a short analysis of your processes, and our [IT consulting](/en/services/it-consulting/) helps you choose providers that fit your data protection needs.

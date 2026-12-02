@@ -1,0 +1,101 @@
+---
+key: core-web-vitals
+title: 'Core Web Vitals explained: LCP, INP and CLS in practice'
+description: 'What Google measures with LCP, INP and CLS, the thresholds that count, why speed is revenue and the fixes that move the numbers on real websites.'
+category: development
+services: [web, seo]
+publishedAt: 2026-12-02
+priority: 3
+answer: 'Core Web Vitals are three metrics Google uses to measure real user experience: Largest Contentful Paint (loading, good under 2.5 seconds), Interaction to Next Paint (responsiveness, good under 200 milliseconds) and Cumulative Layout Shift (visual stability, good under 0.1). A page passes when 75 percent of real visits meet all three thresholds.'
+takeaways:
+  - 'Google judges the 75th percentile of real visits from Chrome users, not a single lab test.'
+  - 'INP replaced First Input Delay in March 2024 and is now the metric most sites fail.'
+  - 'Most LCP problems come from oversized hero images, slow servers and render-blocking code.'
+  - 'Speed pays outside of SEO too: a Deloitte study linked 0.1 s faster mobile pages to 8.4 percent more retail conversions.'
+coverAlt: 'A speedometer gauge with its needle in the cyan good zone, a network sphere at its centre and labels for LCP, INP and CLS.'
+faq:
+  - q: 'Are Core Web Vitals a ranking factor?'
+    a: 'Yes, as part of Google page experience signals, but relevance still comes first. Great vitals will not rank thin content, while poor vitals can cost you when competitors offer similar content. The bigger effect is usually on conversions and on how often crawlers visit.'
+  - q: 'Why is PageSpeed Insights showing different numbers from Lighthouse?'
+    a: 'The top of PageSpeed Insights shows field data: real Chrome users over the last 28 days. Lighthouse runs one simulated lab test on a throttled device. Google uses the field data. Use the lab test to debug and the field data to judge.'
+  - q: 'Which metric should I fix first?'
+    a: 'Start with the metric that fails for the most important page type, usually LCP on landing pages and INP on pages with filters, forms or shops. CLS fixes are often quick wins: reserve space for images, ads and embeds.'
+  - q: 'Do website builders like Wix or Squarespace pass Core Web Vitals?'
+    a: 'Many simple pages pass, but you have little control when they do not. Heavy themes, apps and tracking scripts are the usual culprits. A custom static or server-rendered site gives you full control over every byte.'
+sources:
+  - title: 'Web Vitals'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/articles/vitals'
+  - title: 'Understanding Core Web Vitals and Google search results'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/core-web-vitals'
+  - title: 'Interaction to Next Paint becomes a Core Web Vital on March 12'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/blog/inp-cwv-march-12'
+  - title: 'Milliseconds make millions'
+    publisher: 'Deloitte for Google, 2020'
+    url: 'https://web.dev/case-studies/milliseconds-make-millions'
+---
+
+import CwvGauges from '../../../components/insights/CwvGauges.astro';
+
+Nobody waits for a slow website. Visitors leave, and Google notices. Core Web Vitals are Google's way to put numbers on that experience, and since they became part of its page experience signals, they matter for rankings as well as for revenue [2].
+
+The good news: the metrics are concrete, the thresholds are public and most problems have well-known fixes.
+
+## The three metrics and their thresholds
+
+<CwvGauges
+  caption="Google's thresholds, assessed at the 75th percentile of real page loads on mobile and desktop separately."
+  zones={{ good: 'Good', improve: 'Needs improvement', poor: 'Poor' }}
+  metrics={[
+    { name: 'LCP', label: 'Loading', good: '≤ 2.5 s', poor: '> 4 s', text: 'When the largest image or text block in view has rendered.' },
+    { name: 'INP', label: 'Responsiveness', good: '≤ 200 ms', poor: '> 500 ms', text: 'How quickly the page reacts visually to clicks, taps and typing.' },
+    { name: 'CLS', label: 'Visual stability', good: '≤ 0.1', poor: '> 0.25', text: 'How much content jumps around while the page loads.' },
+  ]}
+/>
+
+**Largest Contentful Paint (LCP)** measures loading. It marks the moment the biggest element in the viewport, usually a hero image or headline, has rendered. **Interaction to Next Paint (INP)** measures responsiveness across the whole visit: the slowest typical delay between an interaction and the next frame. It replaced First Input Delay on 12 March 2024 [3]. **Cumulative Layout Shift (CLS)** measures how much visible content moves unexpectedly.
+
+A page passes when **at least 75 percent of real visits** are in the good range for all three metrics [1]. That 75th percentile is important: a fast experience on your office fibre means nothing if a quarter of your visitors are on older phones in a train.
+
+## Why speed is a business metric
+
+In a study commissioned by Google, Deloitte analysed 37 brands and more than 30 million sessions. A 0.1 second improvement in mobile site speed went along with 8.4 percent more conversions for retail sites and 10.1 percent for travel sites [4]. It is a correlation across many sites, not a promise for yours, but the direction is consistent with what we see in every project.
+
+Speed compounds with everything else. A faster site converts more of the visitors your SEO brings, gets crawled more efficiently and gives AI crawlers less reason to give up.
+
+## How to measure correctly
+
+- **Field data first.** PageSpeed Insights and the Core Web Vitals report in Google Search Console show real Chrome user data from the last 28 days. This is what Google uses.
+- **Lab data to debug.** Lighthouse and the Performance panel in Chrome DevTools show what happens on a single load, so you can find the cause.
+- **Measure by template.** Group pages by type: home, service page, article, product, checkout. Fixing the template fixes hundreds of URLs at once.
+- **Real user monitoring.** For important sites, collect the metrics from your own visitors with the open source web-vitals library or your analytics tool, so you do not have to wait 28 days to see the effect of a change.
+
+## Fixing LCP: make the main content arrive first
+
+1. **Serve modern, right-sized images.** AVIF or WebP, several widths with `srcset`, and never a 3000 pixel photo for a 400 pixel slot.
+2. **Do not lazy-load the hero.** Load the LCP image eagerly and give it `fetchpriority="high"`.
+3. **Cut server time.** Static generation or caching at the edge makes the first byte arrive in tens of milliseconds instead of seconds.
+4. **Remove render-blocking resources.** Inline critical CSS, defer scripts and self-host fonts with `font-display: swap`.
+
+On the [Ride Flumserberg](/en/work/ride-flumserberg/) booking platform these steps brought the real-user LCP to 1.65 seconds, well inside the good range.
+
+## Fixing INP: keep the main thread free
+
+INP fails when JavaScript blocks the browser at the moment someone taps. Typical causes are large frameworks hydrating the whole page, heavy tag managers, chat widgets and long event handlers.
+
+- Ship less JavaScript. Render content on the server and add interactivity only where it is needed (the "islands" approach).
+- Break long tasks into smaller pieces and yield to the browser between them.
+- Audit third-party scripts. Every tracking pixel and widget runs on your visitors' phones.
+- Give immediate visual feedback on click, then do the heavy work.
+
+## Fixing CLS: reserve space
+
+Layout shifts almost always come from content without reserved space. Set `width` and `height` or an `aspect-ratio` on images and videos, reserve room for banners and embeds, and avoid injecting content above what the visitor is reading. Web fonts can also cause shifts; matched fallback fonts and `font-display: swap` keep them small.
+
+## A realistic plan
+
+Start with the template that brings the most revenue, fix the metric that fails there, ship, and check field data after a few weeks. Then move to the next template. Performance is not a one-off project but a habit, and each small win makes the next one cheaper.
+
+We build websites that pass Core Web Vitals from day one and audit existing ones. See our [web development service](/en/services/web-development/) or start with an [SEO audit](/en/services/seo/).

@@ -1,0 +1,19 @@
+---
+/** Frame for an article diagram: animated by insights.css once it scrolls into view. */
+interface Props {
+  caption: string;
+  /** Used by tests and anchors. */
+  name: string;
+}
+
+const { caption, name } = Astro.props;
+---
+
+<figure class="insight-diagram not-prose my-14" data-diagram={name}>
+  <div
+    class="relative overflow-hidden rounded-3xl border border-muted/20 bg-[radial-gradient(60rem_24rem_at_50%_-10%,color-mix(in_oklab,var(--color-blue)_16%,transparent),transparent_70%)] bg-navy/40 p-5 sm:p-8"
+  >
+    <slot />
+  </div>
+  <figcaption class="mt-4 px-1 text-sm leading-relaxed text-pretty text-dim">{caption}</figcaption>
+</figure>

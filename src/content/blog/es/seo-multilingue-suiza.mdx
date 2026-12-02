@@ -1,0 +1,115 @@
+---
+key: multilingual-seo-switzerland
+title: 'SEO multilingüe en Suiza: guía práctica para posicionar'
+description: 'Cómo posicionar en alemán, francés, italiano e inglés: estructura de URL, hreflang, ortografía suiza, palabras clave locales y errores que cuestan tráfico.'
+category: seo
+services: [seo, web]
+publishedAt: 2026-12-02
+priority: 4
+answer: 'El SEO multilingüe en Suiza consiste en dar a cada idioma su propia URL rastreable, conectar las versiones con hreflang e investigar las palabras clave de forma nativa en cada idioma en lugar de traducirlas. Quien busca desde Suiza usa palabras, ortografía e intención distintas a las de Alemania, Francia o Italia.'
+takeaways:
+  - 'Un idioma por URL, idealmente en subcarpetas como /de/ y /fr/ dentro de un único dominio .ch.'
+  - 'Cada versión enumera con hreflang todas las demás y a sí misma, más un x-default.'
+  - 'Nunca redirijas automáticamente por IP o idioma del navegador; ofrece un selector de idioma visible.'
+  - 'Investiga palabras clave por idioma y por país: en Suiza se escribe ss en vez de ß y se usan términos locales.'
+coverAlt: 'Cuatro esferas de nodos etiquetadas de-CH, fr-CH, it-CH y en, todas conectadas entre sí con líneas luminosas.'
+faq:
+  - q: '¿Subcarpetas, subdominios o dominios separados para los idiomas?'
+    a: 'Para la mayoría de las pymes, las subcarpetas en un dominio .ch (ejemplo.ch/de/, ejemplo.ch/fr/) son la mejor opción. Todos los idiomas comparten la autoridad de un dominio, la configuración y el mantenimiento son sencillos y hreflang funciona igual. Los dominios separados solo compensan con marcas o empresas distintas por mercado.'
+  - q: '¿Usa Google el atributo lang del HTML para detectar el idioma?'
+    a: 'No. Google determina el idioma a partir del contenido visible. El atributo lang sigue siendo importante para la accesibilidad y los navegadores, y hreflang indica qué versiones van juntas, pero nada sustituye a un contenido bien traducido.'
+  - q: '¿Tengo que traducir todas las páginas a todos los idiomas?'
+    a: 'No. Traduce las páginas que importan en cada mercado y deja fuera el resto. Una traducción que falta simplemente no lleva entrada hreflang. La traducción automática sin revisión suele perjudicar más de lo que ayuda, porque pierde términos locales y el tono.'
+  - q: '¿Cómo gestiono de-CH frente a de-DE?'
+    a: 'Si solo te diriges a Suiza, usa de-CH y escribe en alemán estándar suizo: ss en lugar de ß, términos suizos y precios en CHF. Si también apuntas a Alemania con otros precios u ofertas, crea una versión de-DE independiente y conecta ambas con hreflang.'
+sources:
+  - title: 'Informar a Google sobre las versiones localizadas de tu página'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/specialty/international/localized-versions?hl=es'
+  - title: 'Gestionar sitios multirregionales y multilingües'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites?hl=es'
+  - title: 'Languages'
+    publisher: 'Oficina Federal de Estadística de Suiza (FSO)'
+    url: 'https://www.bfs.admin.ch/bfs/en/home/statistics/population/languages-religions/languages.html'
+---
+
+import HreflangMap from '../../../components/insights/HreflangMap.astro';
+
+Suiza es un mercado pequeño con un gran rompecabezas de SEO. Alrededor del 62 por ciento de la población declara el alemán como lengua principal, cerca del 23 por ciento el francés y alrededor del 8 por ciento el italiano, y el inglés es el idioma de trabajo de muchos equipos internacionales [3]. Una empresa suiza que publica en un solo idioma renuncia a una gran parte de su propio país.
+
+Bien hecho, el SEO multilingüe multiplica tu alcance sin multiplicar el esfuerzo. Mal hecho, las versiones compiten entre sí, Google enseña la página francesa a quien habla alemán y nadie convierte. Lo que sigue vale igual para cualquier web en varios idiomas, también en España con castellano, catalán, euskera o gallego.
+
+## Elige una estructura de URL que escale
+
+Cada idioma necesita su propia URL. Google no puede posicionar una página que cambia de idioma con una cookie o un script, porque solo ve una versión [2]. Tienes tres opciones:
+
+| Estructura | Ejemplo | Ventajas | Inconvenientes |
+| --- | --- | --- | --- |
+| Subcarpetas | ejemplo.ch/de/, ejemplo.ch/fr/ | Un dominio, autoridad compartida, sencillo | Menos separación por mercado |
+| Subdominios | de.ejemplo.ch | Se pueden alojar por separado | La autoridad se reparte con más facilidad |
+| Dominios separados | ejemplo.ch, ejemplo.fr | La señal local más fuerte por país | Caro, cada dominio empieza de cero |
+
+Para la mayoría de las pymes suizas, **subcarpetas en un único dominio .ch** es la decisión correcta. El .ch ya indica Suiza, y cada enlace que consigues ayuda a todos los idiomas a la vez. Es la estructura de esta web y de la plataforma de reservas de [Ride Flumserberg](/es/proyectos/ride-flumserberg/), que sirve inglés, alemán y español con URL traducidas.
+
+Traduce también los slugs. `/es/servicios/` se lee mejor y encaja mejor con las búsquedas que `/es/services/`.
+
+## Conecta las versiones con hreflang
+
+Hreflang le dice a Google: «estas páginas son el mismo contenido en distintos idiomas, enseña a cada persona la suya». Las reglas son estrictas y un solo error puede hacer que Google ignore todo el grupo [1]:
+
+<HreflangMap
+  caption="Cada versión enlaza a todas las demás y a sí misma. x-default recoge a quien habla un idioma que no ofreces."
+  xDefaultLabel="Alternativa para el resto de idiomas, normalmente la versión inglesa o principal."
+  versions={[
+    { code: 'de-CH', label: 'Alemán para Suiza', path: '/de/leistungen/seo/' },
+    { code: 'fr-CH', label: 'Francés para Suiza', path: '/fr/prestations/seo/' },
+    { code: 'it-CH', label: 'Italiano para Suiza', path: '/it/servizi/seo/' },
+    { code: 'en', label: 'Inglés, cualquier país', path: '/en/services/seo/' },
+  ]}
+/>
+
+- **Los enlaces de vuelta son obligatorios.** Si la página alemana apunta a la francesa, la francesa debe apuntar de vuelta. Las anotaciones en un solo sentido se ignoran.
+- **Incluye la autorreferencia.** Cada página se nombra a sí misma en su conjunto hreflang.
+- **Usa códigos válidos.** Primero el idioma y, opcionalmente, la región: `de-CH`, `fr-CH`, `it-CH`, `en`. `ch` solo no es un idioma.
+- **Añade x-default** para quien habla un idioma que no ofreces.
+- **Apunta solo a URL canónicas.** Un hreflang hacia una redirección o una página noindex rompe el grupo.
+
+Puedes poner hreflang en el head del HTML, en las cabeceras HTTP o en el sitemap XML. En una web típica, el head es lo más fácil de auditar.
+
+## Nunca redirijas por IP o idioma del navegador
+
+Es tentador enviar a los visitantes francófonos directamente a /fr/. No lo hagas de forma automática. Googlebot rastrea sobre todo desde Estados Unidos con configuración en inglés, así que las redirecciones automáticas pueden esconder versiones enteras del índice [2]. Y a los visitantes les molesta: alguien germanohablante en Ginebra puede querer alemán.
+
+En su lugar, muestra en cada página un selector de idioma claro que lleve a la página equivalente, no a la portada, en cada idioma. Si quieres sugerir un idioma, usa un pequeño aviso que se pueda cerrar.
+
+## Investigación de palabras clave por idioma, no traducción
+
+Las mayores mejoras vienen del contenido, no de las etiquetas. Traducir tus palabras clave alemanas al francés te da palabras que quizá nadie busca. Cada idioma necesita su propia investigación:
+
+- **Ortografía suiza.** El alemán estándar suizo no usa la ß. Se escribe «Strasse» y «gross», como teclean los usuarios suizos.
+- **Vocabulario local.** En Suiza se busca «Offerte» donde en Alemania se escribe «Angebot», y «Velo» en lugar de «Fahrrad». Compara el volumen de ambas variantes.
+- **Intención local.** Mucha gente añade el lugar: «Webagentur Zürich», «fiduciaire Lausanne». Crea páginas para las regiones que de verdad atiendes.
+- **Otros competidores.** En la Suiza francófona quizá compitas con webs francesas y belgas; en el Tesino, con italianas. Mira quién posiciona en cada idioma.
+
+Una persona nativa con conocimientos de SEO vale aquí más que cualquier herramienta. Las herramientas dan volúmenes; solo quien vive el idioma sabe cuál de dos sinónimos teclearía de verdad un cliente en Berna o en Lausana.
+
+## Localiza también el resto de la página
+
+Precios en CHF con la nota del IVA, teléfonos, direcciones y horarios suizos, reseñas de clientes suizos y un Perfil de Empresa de Google en el idioma principal de tu región envían señales locales coherentes. Márcalos con datos estructurados y mantenlos idénticos en todos los idiomas.
+
+Lo técnico cuenta igual en cada idioma: páginas rápidas, un sitemap por idioma o uno común con todas las versiones, títulos y metadescripciones traducidos y textos alternativos de imágenes traducidos.
+
+## Errores habituales que corregimos en auditorías
+
+1. Hreflang apuntando a la portada de cada idioma en vez de a la página equivalente.
+2. Enlaces de vuelta que faltan después de renombrar una página en un solo idioma.
+3. Scripts de detección de idioma que redirigen a Googlebot.
+4. Páginas medio traducidas: navegación en alemán alrededor de contenido en francés.
+5. La misma metadescripción copiada en todos los idiomas.
+
+## Empieza por un mercado y deja que crezca
+
+No necesitas cuatro idiomas el primer día. Empieza por el idioma de tu mercado más fuerte, construye una estructura limpia con URL localizadas y añade después el siguiente idioma con su propia investigación. Cada versión nueva aprovecha la autoridad del dominio, así que cada idioma que añades facilita el siguiente.
+
+¿Quieres una segunda opinión? Nuestro [servicio de SEO](/es/servicios/seo/) empieza con una auditoría multilingüe de estos mismos puntos.

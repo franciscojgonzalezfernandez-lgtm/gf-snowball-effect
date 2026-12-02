@@ -1,0 +1,113 @@
+---
+key: what-is-geo
+title: 'What is GEO? How to get cited by ChatGPT and AI Overviews'
+description: 'Generative engine optimization (GEO) explained: how AI answers pick their sources, what makes a page quotable and a practical checklist to get cited more often.'
+category: geo
+services: [geo, seo]
+publishedAt: 2026-12-02
+priority: 6
+answer: 'GEO (generative engine optimization) is the work of making your pages the sources that AI assistants such as ChatGPT, Perplexity, Gemini and Google AI Overviews read, quote and link to. It builds on SEO: the page must be crawlable and indexed, then written so a model can lift a clear, factual, attributable answer from it.'
+takeaways:
+  - 'AI answers are built from pages a search step retrieves first, so classic SEO is the entry ticket to GEO.'
+  - 'Models quote passages, not pages: open each section with a direct answer of two or three sentences.'
+  - 'Statistics, quotations and cited sources measurably raise how visible a page is inside generated answers.'
+  - 'Let AI crawlers in, keep facts about your company identical everywhere and measure with repeated prompts.'
+coverAlt: 'A network sphere of nodes beside an AI answer panel; a glowing line connects one node to citation number two in the answer.'
+faq:
+  - q: 'Is GEO different from SEO?'
+    a: 'GEO is an extension of SEO, not a replacement. AI assistants retrieve pages through a search step, so your page must be indexed and rank for related queries first. GEO then optimizes how quotable the page is: answer-first passages, facts with sources, clear entities and structured data.'
+  - q: 'Do I need an llms.txt file?'
+    a: 'It does not hurt, but no major AI search product has confirmed that it uses llms.txt to choose sources. Crawlability, indexing and quotable content matter far more. We add one because it is cheap, not because it is a ranking lever.'
+  - q: 'How do I measure whether ChatGPT cites my website?'
+    a: 'Define 20 to 50 prompts your customers really ask, run each several times per assistant, and record whether your brand is mentioned or linked. Answers vary between runs, so track the share of runs over time instead of trusting a single screenshot.'
+  - q: 'How long does GEO take to show results?'
+    a: 'Assistants with live web search can cite a new or updated page within days of it being crawled. Changes to what a model knows without searching take much longer, because they depend on training cycles you cannot control.'
+sources:
+  - title: 'GEO: Generative Engine Optimization (KDD 2024)'
+    publisher: 'Aggarwal et al., Princeton University and partners'
+    url: 'https://arxiv.org/abs/2311.09735'
+  - title: 'AI features and your website'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/ai-features'
+  - title: 'Overview of OpenAI crawlers'
+    publisher: 'OpenAI'
+    url: 'https://platform.openai.com/docs/bots'
+  - title: 'The /llms.txt file proposal'
+    publisher: 'llmstxt.org'
+    url: 'https://llmstxt.org/'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+More and more buying journeys start with a question typed into ChatGPT, Perplexity or Gemini, or with an AI Overview at the top of Google. The answer arrives as a paragraph, often with a handful of links. If your company is one of those links, you get the click and, just as important, the credibility of being the source. If not, the conversation happens without you.
+
+**Generative engine optimization**, or GEO, is the discipline of earning those mentions. The term comes from a 2023 research paper by Princeton researchers and partners, which showed that specific content changes can raise a source's visibility in generated answers by up to 40 percent [1].
+
+## How an AI answer picks its sources
+
+Most assistants that answer questions about current products, prices or companies do not rely on memory alone. They run a search first, read a few pages and then write an answer grounded in what they read. Google calls this "query fan-out": one question becomes several related searches across subtopics [2].
+
+<FlowSteps
+  name="geo-flow"
+  caption="Simplified retrieval pipeline behind AI answers. Your page can only be quoted at step four if it was found at step two."
+  highlight={3}
+  highlightLabel="Your page"
+  steps={[
+    { title: 'Question', text: 'A user asks a complete question, often with context like location or budget.' },
+    { title: 'Retrieval', text: 'The assistant runs one or several searches and fetches the most relevant pages.' },
+    { title: 'Synthesis', text: 'The model reads those pages and extracts passages that answer the question.' },
+    { title: 'Cited answer', text: 'The answer links the sources it relied on. The clearest passage wins the citation.' },
+  ]}
+/>
+
+Two consequences follow. First, **if your page is not crawlable and indexed, it cannot be retrieved**, and if it cannot be retrieved it cannot be cited. Google states plainly that AI Overviews and AI Mode have no extra technical requirements: a page needs to be indexed and eligible to show with a snippet [2]. Second, among the pages that are retrieved, the model favours passages it can lift cleanly and trust.
+
+## GEO vs SEO: what changes and what stays
+
+| | Classic SEO | GEO |
+| --- | --- | --- |
+| Goal | Rank a page in a list of links | Be quoted and linked inside an answer |
+| Unit that competes | The whole page | A passage of two to five sentences |
+| Main signals | Relevance, links, experience, speed | Retrievability, clarity, facts, sources, entity consistency |
+| Success metric | Position, clicks, CTR | Share of prompts where you are mentioned or cited |
+| Foundation | Crawling and indexing | The same crawling and indexing |
+
+The table hides one important nuance: GEO does not replace SEO, it sits on top of it. Every point in the right column assumes the work in the left column is done.
+
+## What makes a page quotable
+
+The GEO paper tested nine content strategies on thousands of queries. The ones that helped most were adding **statistics**, adding **quotations** from credible people and **citing sources**. Keyword stuffing, the reflex of old SEO, did not help [1]. In our own audits the same pattern shows up: assistants quote pages that state a fact precisely and say where it comes from.
+
+In practice that means:
+
+- **Answer first.** Open the page and every major section with a direct answer of 40 to 60 words. That is the passage a model is most likely to lift.
+- **One idea per section.** Clear H2 and H3 headings phrased the way people ask, so the retrieval step can match a sub-question to a section.
+- **Numbers with a source and a date.** A sentence like "average reply time fell from two days to three hours after we automated triage (measured March 2026)" is far more quotable than "we make you faster".
+- **Comparison tables and definitions.** Models love compact structures they can reuse, like the table above.
+- **Named authors with real credentials.** A byline linked to a profile page makes the source easier to trust and to attribute.
+
+## Make your company an unambiguous entity
+
+When an assistant mentions a company, it has to be sure which company it is. Inconsistent names, addresses or descriptions across your website, Google Business Profile, LinkedIn and directories make that harder.
+
+Keep one canonical description of who you are, what you do and where, and repeat it everywhere. Mark it up with **Organization** or **ProfessionalService** structured data, link your profiles with `sameAs`, and give the founder or authors a **Person** entity. Schema markup does not guarantee citations, but it removes guesswork.
+
+## Technical checklist for AI crawlers
+
+1. **Allow the crawlers you want.** Check `robots.txt` for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended. OpenAI documents that OAI-SearchBot is the crawler used for ChatGPT search results [3]; blocking it removes you from those answers.
+2. **Render content on the server.** Many AI crawlers do not run JavaScript reliably. Text that only appears after client-side rendering may be invisible to them.
+3. **Be fast and stable.** Slow pages get fewer crawls. See our guide to [Core Web Vitals](/en/blog/core-web-vitals-guide/).
+4. **Keep a clean sitemap and internal links** so new or updated pages are discovered within days.
+5. **Optional: publish an llms.txt** that points to your key pages [4]. It is a proposal, not a standard, so treat it as a nice extra.
+
+## How to measure GEO without fooling yourself
+
+AI answers are not deterministic. Ask the same question twice and you may get different sources. That is why one screenshot proves nothing.
+
+A reliable process looks like this: write down 20 to 50 prompts your customers really ask, in each language you sell in. Run each prompt several times per assistant every month. Record whether your brand is mentioned, whether it is linked, and which competitors appear. Report the share of runs with a margin of error. This is exactly what we built [GEOMASTER](/en/work/geomaster/) to automate.
+
+## Where to start this week
+
+If you only have a few hours, do these three things. Check that your `robots.txt` lets AI crawlers in. Rewrite the first paragraph of your five most important pages as a direct, factual answer. Add one sourced statistic and one comparison table to your main service page. Then measure for a month and build from there, one small improvement at a time.
+
+If you would rather have it done for you, our [GEO audit](/en/services/geo/) covers all of the above and gives you a baseline you can track.

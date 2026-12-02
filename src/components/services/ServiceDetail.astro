@@ -8,6 +8,9 @@ import ProcessSteps from './ProcessSteps.astro';
 import ServiceCta from './ServiceCta.astro';
 import ProjectCard from '../work/ProjectCard.astro';
 import { projectsFor, workShared } from '../../i18n/work';
+import PostCard from '../insights/PostCard.astro';
+import { insights } from '../../i18n/insights';
+import { postsForService } from '../../lib/insights';
 
 interface Props {
   locale: Locale;
@@ -19,6 +22,7 @@ const t = ui[locale];
 const s = servicesShared[locale];
 const c = services[locale][id];
 const related = projectsFor(id).slice(0, 2);
+const reading = await postsForService(id, locale, 3);
 const startHref = `${pathFor('start', locale)}?service=${serviceSlug(id, locale)}`;
 ---
 
@@ -126,6 +130,23 @@ const startHref = `${pathFor('start', locale)}?service=${serviceSlug(id, locale)
         {related.map((p) => (
           <li>
             <ProjectCard id={p} locale={locale} level={3} sizes="(min-width: 768px) 50vw, 100vw" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+{
+  reading.length > 0 && (
+    <section class="mt-24" aria-labelledby="reading-title" data-related-insights>
+      <h2 id="reading-title" class="font-display text-3xl font-semibold">
+        {insights[locale].serviceReading}
+      </h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {reading.map((p) => (
+          <li>
+            <PostCard post={p} locale={locale} level={3} />
           </li>
         ))}
       </ul>

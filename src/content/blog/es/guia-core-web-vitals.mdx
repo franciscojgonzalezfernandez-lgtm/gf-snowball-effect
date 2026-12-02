@@ -1,0 +1,101 @@
+---
+key: core-web-vitals
+title: 'Core Web Vitals: qué son LCP, INP y CLS y cómo mejorarlos'
+description: 'Qué mide Google con LCP, INP y CLS, qué umbrales cuentan, por qué la velocidad es dinero y qué cambios mejoran de verdad las métricas de una web real.'
+category: development
+services: [web, seo]
+publishedAt: 2026-12-02
+priority: 3
+answer: 'Las Core Web Vitals son tres métricas de Google sobre la experiencia real: Largest Contentful Paint (carga, buena bajo 2,5 segundos), Interaction to Next Paint (respuesta, buena bajo 200 milisegundos) y Cumulative Layout Shift (estabilidad, buena bajo 0,1). Una página aprueba si el 75 por ciento de las visitas reales cumple los tres umbrales.'
+takeaways:
+  - 'Google evalúa el percentil 75 de las visitas reales de usuarios de Chrome, no una prueba de laboratorio aislada.'
+  - 'INP sustituyó a First Input Delay en marzo de 2024 y hoy es la métrica que más webs suspenden.'
+  - 'La mayoría de los problemas de LCP vienen de imágenes principales enormes, servidores lentos y código que bloquea el renderizado.'
+  - 'La velocidad también paga fuera del SEO: un estudio de Deloitte asoció 0,1 s menos en móvil con un 8,4 por ciento más de conversiones en retail.'
+coverAlt: 'Un velocímetro con la aguja en la zona cian de valores buenos, una esfera de nodos en el centro y las etiquetas LCP, INP y CLS.'
+faq:
+  - q: '¿Las Core Web Vitals son un factor de posicionamiento?'
+    a: 'Sí, como parte de las señales de experiencia en la página de Google, pero la relevancia va primero. Unas métricas excelentes no posicionan un contenido pobre, y unas malas pueden costarte puestos cuando la competencia ofrece algo parecido. El efecto mayor suele verse en conversiones y en la frecuencia de rastreo.'
+  - q: '¿Por qué PageSpeed Insights muestra cifras distintas a Lighthouse?'
+    a: 'La parte superior de PageSpeed Insights muestra datos de campo: usuarios reales de Chrome en los últimos 28 días. Lighthouse hace una prueba de laboratorio simulada en un dispositivo limitado. Google usa los datos de campo. Usa el laboratorio para depurar y el campo para evaluar.'
+  - q: '¿Qué métrica arreglo primero?'
+    a: 'Empieza por la que falla en el tipo de página más importante: normalmente LCP en páginas de aterrizaje e INP en páginas con filtros, formularios o tienda. Los arreglos de CLS suelen ser victorias rápidas: reserva espacio para imágenes, anuncios e insertados.'
+  - q: '¿Las webs hechas con Wix o Squarespace aprueban las Core Web Vitals?'
+    a: 'Muchas páginas sencillas aprueban, pero si no lo hacen tienes poco control. Los temas pesados, las apps y los scripts de seguimiento son los culpables habituales. Una web propia estática o renderizada en servidor te da control sobre cada byte.'
+sources:
+  - title: 'Web Vitals'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/articles/vitals?hl=es'
+  - title: 'Información sobre las Métricas web principales y los resultados de búsqueda de Google'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/core-web-vitals?hl=es'
+  - title: 'Interaction to Next Paint becomes a Core Web Vital on March 12'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/blog/inp-cwv-march-12'
+  - title: 'Milliseconds make millions'
+    publisher: 'Deloitte para Google, 2020'
+    url: 'https://web.dev/case-studies/milliseconds-make-millions'
+---
+
+import CwvGauges from '../../../components/insights/CwvGauges.astro';
+
+Nadie espera a una web lenta. Los visitantes se van, y Google se da cuenta. Las Core Web Vitals son la forma en que Google pone cifras a esa experiencia y, desde que forman parte de sus señales de experiencia en la página, cuentan tanto para el posicionamiento como para la facturación [2].
+
+La buena noticia: las métricas son concretas, los umbrales son públicos y la mayoría de los problemas tiene soluciones conocidas.
+
+## Las tres métricas y sus umbrales
+
+<CwvGauges
+  caption="Umbrales de Google, evaluados en el percentil 75 de las cargas reales, por separado en móvil y escritorio."
+  zones={{ good: 'Bueno', improve: 'Mejorable', poor: 'Malo' }}
+  metrics={[
+    { name: 'LCP', label: 'Carga', good: '≤ 2,5 s', poor: '> 4 s', text: 'Cuándo se ha pintado la imagen o el bloque de texto más grande visible.' },
+    { name: 'INP', label: 'Respuesta', good: '≤ 200 ms', poor: '> 500 ms', text: 'Lo rápido que la página reacciona a clics, toques y escritura.' },
+    { name: 'CLS', label: 'Estabilidad', good: '≤ 0,1', poor: '> 0,25', text: 'Cuánto saltan los contenidos mientras la página carga.' },
+  ]}
+/>
+
+**Largest Contentful Paint (LCP)** mide la carga. Marca el momento en que el elemento más grande de la pantalla, normalmente una imagen principal o un titular, se ha pintado. **Interaction to Next Paint (INP)** mide la capacidad de respuesta durante toda la visita: el mayor retraso típico entre una interacción y el siguiente fotograma. Sustituyó a First Input Delay el 12 de marzo de 2024 [3]. **Cumulative Layout Shift (CLS)** mide cuánto se mueve de forma inesperada el contenido visible.
+
+Una página aprueba cuando **al menos el 75 por ciento de las visitas reales** está en el rango bueno para las tres métricas [1]. Ese percentil 75 es importante: una experiencia rápida con la fibra de la oficina no significa nada si una cuarta parte de tus visitas llega desde móviles antiguos en el tren.
+
+## Por qué la velocidad es una métrica de negocio
+
+En un estudio encargado por Google, Deloitte analizó 37 marcas y más de 30 millones de sesiones. Una mejora de 0,1 segundos en la velocidad móvil fue acompañada de un 8,4 por ciento más de conversiones en retail y un 10,1 por ciento en viajes [4]. Es una correlación entre muchas webs, no una promesa para la tuya, pero la dirección coincide con lo que vemos en cada proyecto.
+
+La velocidad multiplica todo lo demás. Una web más rápida convierte más de las visitas que trae tu SEO, se rastrea con más eficiencia y da a los rastreadores de IA menos motivos para rendirse.
+
+## Cómo medir bien
+
+- **Primero, datos de campo.** PageSpeed Insights y el informe de Core Web Vitals de Google Search Console muestran datos reales de Chrome de los últimos 28 días. Son los que usa Google.
+- **Laboratorio para depurar.** Lighthouse y el panel de rendimiento de Chrome DevTools enseñan qué pasa en una carga concreta, para encontrar la causa.
+- **Mide por plantilla.** Agrupa las páginas por tipo: portada, servicio, artículo, producto, checkout. Arreglar la plantilla arregla cientos de URL de golpe.
+- **Monitorización de usuarios reales.** En webs importantes, recoge las métricas de tus propios visitantes con la librería de código abierto web-vitals o tu herramienta de analítica, para no esperar 28 días a ver el efecto de un cambio.
+
+## Mejorar el LCP: que lo principal llegue primero
+
+1. **Imágenes modernas y del tamaño justo.** AVIF o WebP, varios anchos con `srcset` y nunca una foto de 3000 píxeles para un hueco de 400.
+2. **No cargues en diferido la imagen principal.** Cárgala de inmediato y dale `fetchpriority="high"`.
+3. **Reduce el tiempo de servidor.** La generación estática o la caché en el edge hacen que el primer byte llegue en milisegundos, no en segundos.
+4. **Quita lo que bloquea el renderizado.** CSS crítico en línea, scripts diferidos y fuentes alojadas en tu servidor con `font-display: swap`.
+
+En la plataforma de reservas de [Ride Flumserberg](/es/proyectos/ride-flumserberg/), estos pasos dejaron el LCP de usuarios reales en 1,65 segundos, muy dentro del rango bueno.
+
+## Mejorar el INP: libera el hilo principal
+
+El INP falla cuando JavaScript bloquea el navegador justo cuando alguien toca la pantalla. Las causas típicas son frameworks grandes que hidratan toda la página, gestores de etiquetas pesados, widgets de chat y manejadores de eventos largos.
+
+- Envía menos JavaScript. Renderiza el contenido en el servidor y añade interactividad solo donde haga falta (el enfoque de «islas»).
+- Divide las tareas largas en trozos y cede el control al navegador entre ellos.
+- Audita los scripts de terceros. Cada píxel de seguimiento y cada widget se ejecuta en el móvil de tus visitantes.
+- Da una respuesta visual inmediata al clic y haz después el trabajo pesado.
+
+## Mejorar el CLS: reserva espacio
+
+Los saltos de diseño casi siempre vienen de contenido sin espacio reservado. Define `width` y `height` o un `aspect-ratio` en imágenes y vídeos, reserva sitio para banners e insertados y no metas contenido por encima de lo que se está leyendo. Las fuentes web también pueden provocar saltos; unas fuentes de reserva ajustadas y `font-display: swap` los mantienen pequeños.
+
+## Un plan realista
+
+Empieza por la plantilla que más ingresos genera, arregla la métrica que falla ahí, publica y revisa los datos de campo al cabo de unas semanas. Después, la siguiente plantilla. El rendimiento no es un proyecto puntual sino un hábito, y cada pequeña mejora abarata la siguiente.
+
+Construimos webs que aprueban las Core Web Vitals desde el primer día y auditamos las existentes. Mira nuestro servicio de [desarrollo web](/es/servicios/desarrollo-web/) o empieza con una [auditoría SEO](/es/servicios/seo/).

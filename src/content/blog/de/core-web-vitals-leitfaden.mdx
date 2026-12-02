@@ -1,0 +1,101 @@
+---
+key: core-web-vitals
+title: 'Core Web Vitals erklärt: LCP, INP und CLS in der Praxis'
+description: 'Was Google mit LCP, INP und CLS misst, welche Grenzwerte zählen, warum Ladezeit Umsatz ist und welche Massnahmen die Werte auf echten Websites verbessern.'
+category: development
+services: [web, seo]
+publishedAt: 2026-12-02
+priority: 3
+answer: 'Core Web Vitals sind drei Messwerte, mit denen Google die echte Nutzererfahrung bewertet: Largest Contentful Paint (Laden, gut unter 2,5 Sekunden), Interaction to Next Paint (Reaktionszeit, gut unter 200 Millisekunden) und Cumulative Layout Shift (visuelle Stabilität, gut unter 0,1). Eine Seite besteht, wenn 75 Prozent der echten Besuche alle drei Grenzwerte erreichen.'
+takeaways:
+  - 'Google bewertet das 75. Perzentil echter Besuche von Chrome-Nutzern, nicht einen einzelnen Labortest.'
+  - 'INP hat im März 2024 First Input Delay abgelöst und ist heute der Wert, an dem die meisten Websites scheitern.'
+  - 'Die meisten LCP-Probleme kommen von zu grossen Hero-Bildern, langsamen Servern und blockierendem Code.'
+  - 'Tempo zahlt sich auch ausserhalb von SEO aus: Laut einer Deloitte-Studie gingen 0,1 s schnellere Mobilseiten mit 8,4 Prozent mehr Conversions im Handel einher.'
+coverAlt: 'Ein Tachometer, dessen Nadel im türkisen guten Bereich steht, in der Mitte eine Netzwerkkugel, daneben die Labels LCP, INP und CLS.'
+faq:
+  - q: 'Sind Core Web Vitals ein Rankingfaktor?'
+    a: 'Ja, als Teil der Page-Experience-Signale von Google, aber Relevanz kommt zuerst. Gute Werte bringen dünne Inhalte nicht nach oben, schlechte Werte können dich aber Plätze kosten, wenn Mitbewerber ähnliche Inhalte bieten. Der grössere Effekt zeigt sich meist bei Conversions und Crawl-Häufigkeit.'
+  - q: 'Warum zeigt PageSpeed Insights andere Werte als Lighthouse?'
+    a: 'Oben zeigt PageSpeed Insights Felddaten: echte Chrome-Nutzer der letzten 28 Tage. Lighthouse führt einen simulierten Labortest auf einem gedrosselten Gerät aus. Google nutzt die Felddaten. Den Labortest brauchst du zur Fehlersuche, die Felddaten zur Bewertung.'
+  - q: 'Welchen Wert sollte ich zuerst verbessern?'
+    a: 'Beginne mit dem Wert, der beim wichtigsten Seitentyp scheitert: meist LCP auf Landingpages und INP auf Seiten mit Filtern, Formularen oder Shop. CLS-Korrekturen sind oft schnelle Erfolge: Reserviere Platz für Bilder, Werbung und Einbettungen.'
+  - q: 'Bestehen Baukästen wie Wix oder Squarespace die Core Web Vitals?'
+    a: 'Viele einfache Seiten bestehen, aber wenn nicht, hast du wenig Kontrolle. Schwere Themes, Apps und Tracking-Skripte sind die üblichen Ursachen. Eine eigene statische oder serverseitig gerenderte Website gibt dir Kontrolle über jedes Byte.'
+sources:
+  - title: 'Web Vitals'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/articles/vitals?hl=de'
+  - title: 'Core Web Vitals und Google-Suchergebnisse'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/appearance/core-web-vitals?hl=de'
+  - title: 'Interaction to Next Paint becomes a Core Web Vital on March 12'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/blog/inp-cwv-march-12'
+  - title: 'Milliseconds make millions'
+    publisher: 'Deloitte für Google, 2020'
+    url: 'https://web.dev/case-studies/milliseconds-make-millions'
+---
+
+import CwvGauges from '../../../components/insights/CwvGauges.astro';
+
+Niemand wartet auf eine langsame Website. Besuchende springen ab, und Google merkt es. Mit den Core Web Vitals macht Google diese Erfahrung messbar, und seit sie Teil der Page-Experience-Signale sind, zählen sie für Rankings genauso wie für den Umsatz [2].
+
+Die gute Nachricht: Die Messwerte sind konkret, die Grenzwerte öffentlich und für die meisten Probleme gibt es bewährte Lösungen.
+
+## Die drei Messwerte und ihre Grenzwerte
+
+<CwvGauges
+  caption="Die Grenzwerte von Google, bewertet am 75. Perzentil echter Seitenaufrufe, getrennt für Mobile und Desktop."
+  zones={{ good: 'Gut', improve: 'Verbesserungswürdig', poor: 'Schlecht' }}
+  metrics={[
+    { name: 'LCP', label: 'Laden', good: '≤ 2,5 s', poor: '> 4 s', text: 'Wann das grösste Bild oder der grösste Textblock im sichtbaren Bereich gerendert ist.' },
+    { name: 'INP', label: 'Reaktionszeit', good: '≤ 200 ms', poor: '> 500 ms', text: 'Wie schnell die Seite sichtbar auf Klicks, Tippen und Eingaben reagiert.' },
+    { name: 'CLS', label: 'Stabilität', good: '≤ 0,1', poor: '> 0,25', text: 'Wie stark Inhalte beim Laden unerwartet verrutschen.' },
+  ]}
+/>
+
+**Largest Contentful Paint (LCP)** misst das Laden. Er markiert den Moment, in dem das grösste Element im sichtbaren Bereich, meist ein Hero-Bild oder eine Überschrift, gerendert ist. **Interaction to Next Paint (INP)** misst die Reaktionsfähigkeit über den ganzen Besuch: die typische längste Verzögerung zwischen einer Interaktion und dem nächsten Frame. INP hat am 12. März 2024 First Input Delay abgelöst [3]. **Cumulative Layout Shift (CLS)** misst, wie stark sichtbare Inhalte unerwartet springen.
+
+Eine Seite besteht, wenn **mindestens 75 Prozent der echten Besuche** bei allen drei Werten im guten Bereich liegen [1]. Dieses 75. Perzentil ist wichtig: Ein schnelles Erlebnis auf dem Glasfaseranschluss im Büro bedeutet nichts, wenn ein Viertel deiner Besuchenden mit älteren Handys im Zug surft.
+
+## Warum Tempo eine Geschäftskennzahl ist
+
+In einer von Google beauftragten Studie hat Deloitte 37 Marken und über 30 Millionen Sitzungen analysiert. Eine um 0,1 Sekunden schnellere mobile Website ging mit 8,4 Prozent mehr Conversions im Handel und 10,1 Prozent bei Reiseanbietern einher [4]. Das ist eine Korrelation über viele Websites, kein Versprechen für deine, aber die Richtung deckt sich mit dem, was wir in jedem Projekt sehen.
+
+Tempo verstärkt alles andere. Eine schnellere Website wandelt mehr der Besuchenden um, die dein SEO bringt, wird effizienter gecrawlt und gibt KI-Crawlern weniger Grund aufzugeben.
+
+## Richtig messen
+
+- **Zuerst Felddaten.** PageSpeed Insights und der Core-Web-Vitals-Bericht in der Google Search Console zeigen echte Chrome-Daten der letzten 28 Tage. Diese nutzt Google.
+- **Labordaten zur Fehlersuche.** Lighthouse und das Performance-Panel in den Chrome DevTools zeigen, was bei einem einzelnen Aufruf passiert, damit du die Ursache findest.
+- **Nach Vorlage messen.** Gruppiere Seiten nach Typ: Startseite, Leistungsseite, Artikel, Produkt, Checkout. Wer die Vorlage verbessert, verbessert Hunderte URLs auf einmal.
+- **Real User Monitoring.** Bei wichtigen Websites sammelst du die Werte deiner eigenen Besuchenden mit der Open-Source-Bibliothek web-vitals oder deinem Analytics-Tool. So musst du nicht 28 Tage auf die Wirkung einer Änderung warten.
+
+## LCP verbessern: der Hauptinhalt kommt zuerst
+
+1. **Moderne Bilder in passender Grösse.** AVIF oder WebP, mehrere Breiten per `srcset` und nie ein Foto mit 3000 Pixeln für einen Platz von 400 Pixeln.
+2. **Das Hero-Bild nicht lazy laden.** Lade das LCP-Bild sofort und gib ihm `fetchpriority="high"`.
+3. **Serverzeit senken.** Statische Generierung oder Caching am Edge lässt das erste Byte in Millisekunden statt Sekunden ankommen.
+4. **Blockierende Ressourcen entfernen.** Kritisches CSS inline, Skripte verzögert laden und Schriften selbst hosten mit `font-display: swap`.
+
+Auf der Buchungsplattform von [Ride Flumserberg](/de/projekte/ride-flumserberg/) haben diese Schritte den LCP echter Nutzer auf 1,65 Sekunden gebracht, deutlich im guten Bereich.
+
+## INP verbessern: den Main Thread freihalten
+
+INP scheitert, wenn JavaScript den Browser genau dann blockiert, wenn jemand tippt. Typische Ursachen sind grosse Frameworks, die die ganze Seite hydrieren, schwere Tag-Manager, Chat-Widgets und lange Event-Handler.
+
+- Liefere weniger JavaScript aus. Rendere Inhalte auf dem Server und ergänze Interaktivität nur, wo sie nötig ist (der «Islands»-Ansatz).
+- Teile lange Aufgaben in kleinere Stücke und gib dem Browser dazwischen Zeit.
+- Prüfe Skripte von Drittanbietern. Jedes Tracking-Pixel und jedes Widget läuft auf den Handys deiner Besuchenden.
+- Gib beim Klick sofort sichtbares Feedback und erledige die schwere Arbeit danach.
+
+## CLS verbessern: Platz reservieren
+
+Layout-Verschiebungen entstehen fast immer durch Inhalte ohne reservierten Platz. Setze `width` und `height` oder ein `aspect-ratio` bei Bildern und Videos, reserviere Platz für Banner und Einbettungen und füge keine Inhalte über dem ein, was gerade gelesen wird. Auch Webfonts können Verschiebungen verursachen; passende Ersatzschriften und `font-display: swap` halten sie klein.
+
+## Ein realistischer Plan
+
+Beginne mit der Vorlage, die am meisten Umsatz bringt, verbessere den Wert, der dort scheitert, schalte die Änderung live und prüfe nach ein paar Wochen die Felddaten. Dann folgt die nächste Vorlage. Performance ist kein einmaliges Projekt, sondern eine Gewohnheit, und jeder kleine Erfolg macht den nächsten günstiger.
+
+Wir bauen Websites, die die Core Web Vitals ab dem ersten Tag bestehen, und prüfen bestehende. Mehr dazu bei unserer [Webentwicklung](/de/leistungen/webentwicklung/) oder starte mit einem [SEO-Audit](/de/leistungen/seo/).
