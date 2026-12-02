@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
 import { ui } from '../src/i18n/ui';
-import { about, founderProfiles } from '../src/i18n/about';
+import { about, founderProfiles, stackGroups } from '../src/i18n/about';
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -45,6 +45,10 @@ for (const locale of locales) {
       await expect(link).toHaveAttribute('rel', /noopener/);
     }
 
+    const education = founder.locator('[data-education] li');
+    await expect(education).toHaveCount(2);
+    for (const e of a.founder.education.items) await expect(founder.locator('[data-education]')).toContainText(e.name);
+
     await expect(page.locator('[data-principles] li')).toHaveCount(a.principles.items.length);
     await expect(page.locator('[data-service-cta]')).toHaveAttribute('href', pathFor('start', locale));
   });
@@ -66,6 +70,17 @@ test('founder photos load with explicit dimensions and localized alt text', asyn
   await expect(photos.first()).toHaveAttribute('alt', about.de.photoAlt.hero);
 });
 
+test('every stack tool shows a logo or monogram', async ({ page }) => {
+  await page.goto(pathFor('about', 'en'));
+  const tools = Object.values(stackGroups).flat();
+  await expect(page.locator('[data-stack] [data-tool]')).toHaveCount(tools.length);
+  for (const t of tools) {
+    const chip = page.locator(`[data-tool="${t.name}"]`);
+    await expect(chip.locator('[data-tool-name]')).toHaveText(t.name);
+    await expect(chip.locator(':scope > svg')).toHaveCount(1);
+  }
+});
+
 test('about page has AboutPage + Person schema linked to the organization', async ({ page }) => {
   await page.goto(pathFor('about', 'en'));
   const graphs = await jsonLd(page);
@@ -76,6 +91,10 @@ test('about page has AboutPage + Person schema linked to the organization', asyn
   expect(person['@id']).toBe(org.founder['@id']);
   expect(person.worksFor['@id']).toBe(org['@id']);
   expect(person.sameAs).toEqual(Object.values(founderProfiles));
+  expect(person.hasCredential.map((c: { name: string }) => c.name)).toEqual([
+    'Degree in Computer Engineering',
+    'MBA, specialized in Digital Marketing',
+  ]);
   expect(person.image).toMatch(/^https:\/\/gf-snowball-effect\.ch\/.+\.jpg$/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', person.image);
   expect(graphs.some((g) => g['@type'] === 'BreadcrumbList')).toBe(true);

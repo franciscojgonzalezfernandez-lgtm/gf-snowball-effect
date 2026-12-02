@@ -33,8 +33,15 @@ export function aboutSchema(locale: Locale, image: string) {
         worksFor: { '@id': `${site.url}/#organization` },
         alumniOf: { '@type': 'Organization', name: 'Telefónica' },
         knowsLanguage: [...locales],
-        knowsAbout: ['Web development', 'Search engine optimization', 'Generative engine optimization', 'Digital marketing', 'AI automation'],
-        hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Master in Digital Marketing' },
+        knowsAbout: ['Computer engineering', 'Web development', 'Search engine optimization', 'Generative engine optimization', 'Digital marketing', 'Business administration', 'AI automation'],
+        hasCredential: [
+          { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Degree in Computer Engineering' },
+          {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'degree',
+            name: 'MBA, specialized in Digital Marketing',
+          },
+        ],
         sameAs: Object.values(founderProfiles),
       },
     },
