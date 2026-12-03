@@ -16,7 +16,8 @@
     "test": "npm run build && playwright test",
     "shots": "node scripts/shots.mjs",
     "covers": "node scripts/insight-covers.mjs",
-    "og": "node scripts/og-images.mjs"
+    "og": "node scripts/og-images.mjs",
+    "brand": "node scripts/brand.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
