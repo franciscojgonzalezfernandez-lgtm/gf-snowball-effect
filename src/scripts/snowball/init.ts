@@ -3,10 +3,17 @@ import type { Tier } from './scene';
 /** Progress of the sphere while the hero is on screen; the story section takes it to 1. */
 const HERO_PROGRESS = 0.62;
 
+/**
+ * True only with a hardware GPU. Software rendering (no GPU: old devices, VMs, Lighthouse and
+ * PageSpeed Insights) blocks the main thread for seconds compiling the shaders, so the sphere is
+ * skipped there and the static glow stays. Automated browsers (navigator.webdriver, i.e. the E2E
+ * suite) keep it so the scene stays covered by tests.
+ */
 function supportsWebGL(): boolean {
   try {
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') ?? c.getContext('webgl'));
+    const opts: WebGLContextAttributes = navigator.webdriver ? {} : { failIfMajorPerformanceCaveat: true };
+    return !!(c.getContext('webgl2', opts) ?? c.getContext('webgl', opts));
   } catch {
     return false;
   }
@@ -161,12 +168,15 @@ export function initSnowball() {
     // Keep the card stack centred on the sphere as it moves and scales.
     if (visuals) {
       let last = { x: -1, y: -1, r: -1 };
+      // The static position moves with the viewport: recompute the offsets on the next tick.
+      window.addEventListener('resize', () => (last = { x: -1, y: -1, r: -1 }), { passive: true });
       gsap.ticker.add(() => {
         const a = snowball.anchor();
         if (Math.abs(a.x - last.x) + Math.abs(a.y - last.y) + Math.abs(a.r - last.r) < 0.5) return;
         last = a;
-        visuals.style.setProperty('--orb-x', `${a.x.toFixed(1)}px`);
-        visuals.style.setProperty('--orb-y', `${a.y.toFixed(1)}px`);
+        // Offsets from the stack's static CSS position (offsetLeft/Top ignore the transform).
+        visuals.style.setProperty('--orb-dx', `${(a.x - visuals.offsetLeft).toFixed(1)}px`);
+        visuals.style.setProperty('--orb-dy', `${(a.y - visuals.offsetTop).toFixed(1)}px`);
         visuals.style.setProperty('--orb-r', `${a.r.toFixed(1)}px`);
         guard();
       });

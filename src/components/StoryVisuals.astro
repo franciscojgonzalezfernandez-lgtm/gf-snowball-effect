@@ -155,20 +155,24 @@ const ringLength = 2 * Math.PI * 15.9;
 </div>
 
 <style>
+  /*
+   * Resting position is static (left/top); init.ts follows the sphere with --orb-dx/--orb-dy
+   * offsets in the transform, so the moving stack never registers as a layout shift (CLS).
+   */
   .story-visuals {
     position: absolute;
-    left: var(--orb-x, 72%);
-    top: var(--orb-y, 50%);
+    left: 72%;
+    top: 50%;
     display: grid;
     width: clamp(16rem, calc(var(--orb-r, 16rem) * 1.55), 24rem);
-    transform: translate(-50%, -50%);
+    transform: translate(calc(-50% + var(--orb-dx, 0px)), calc(-50% + var(--orb-dy, 0px)));
   }
 
   /* Narrow: same rule as scene.ts and SnowballHero (sphere centred). */
   @media (max-width: 767px), (max-aspect-ratio: 21/20) {
     .story-visuals {
-      left: var(--orb-x, 50%);
-      top: var(--orb-y, 28%);
+      left: 50%;
+      top: 28%;
       width: min(86vw, 22rem);
     }
 
@@ -194,12 +198,15 @@ const ringLength = 2 * Math.PI * 15.9;
       0 30px 80px -20px color-mix(in oklab, var(--color-blue) 45%, transparent);
     backdrop-filter: blur(14px) saturate(1.2);
     opacity: 0;
+    /* Hidden until init.ts scrubs it in: invisible cards must not count as layout shifts. */
+    visibility: hidden;
     will-change: opacity, transform, filter;
   }
 
   /* Reduced motion / no scrub: the card for the step in view is simply shown. */
   .sv-card[data-current] {
     opacity: 1;
+    visibility: visible;
   }
 
   .sv-step {
