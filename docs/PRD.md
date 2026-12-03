@@ -288,6 +288,7 @@ WCAG 2.2 AA: contrast on dark backgrounds verified, focus states visible (cyan r
 | 2026-12-02 | About page live (§7.5): founder-led page with relit founder photos, education, certifications, career timeline, stack with brand logos, markets and CTA. `AboutPage` + `Person` JSON-LD linked to the Organization |
 | 2026-12-02 | Founder facts follow the CV over the portfolio: Telefónica 2018 to 2025 (tech lead, Scrum Master and architect from 2022, mentoring six engineers); the "team of 30/40" claims were removed |
 | 2026-12-02 | Company founding date: **July 2026** (verifiable); the founder's own projects started January 2026. Shown on About and as Organization `foundingDate` |
+| 2026-12-03 | Share images: every page without its own image gets a generated 1200×630 card (`npm run build && npm run og`, output `public/og/`, rerun when titles change; E2E fails if one is missing). Speed: sphere skipped on software-only GPUs (`failIfMajorPerformanceCaveat`), story cards follow the sphere via transform, fonts preloaded. Lighthouse mobile home 51 → 95 (TBT 10.4 s → 20 ms, CLS 0.22 → 0), blog CLS 0.13 → 0 |
 | 2026-11-29 | Real case studies with metrics available for launch |
 | 2026-11-29 | Calendly booking CTA after wizard submission |
 | 2026-11-29 | Domain `gfsnowballeffect.ch` (site + email) — **superseded 2026-11-30: bought `gf-snowball-effect.ch`** (Vercel registrar); `.com` defensive redirect; hreflang `de`/`es`/`en` + x-default; DACH-wide content and backlinks to offset the .ch Swiss-only targeting |
