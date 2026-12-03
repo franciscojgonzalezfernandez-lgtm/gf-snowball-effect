@@ -73,9 +73,7 @@ function card({ eyebrow, title, description, path, fonts }) {
   html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${C.deep}}
   .bg{position:absolute;inset:0}
   .col{position:absolute;left:72px;top:64px;bottom:60px;width:640px;display:flex;flex-direction:column}
-  .brand{font:600 22px Sora;letter-spacing:.32em;color:${C.ink}}
-  .brand b{font-weight:700;letter-spacing:0;margin-right:.35em}
-  .brand span{color:${C.cyan}}
+  .brand svg{display:block;height:92px;width:auto;margin:-10px 0 0 -6px}
   .eyebrow{margin-top:auto;font:500 18px Inter;letter-spacing:.3em;text-transform:uppercase;color:${C.cyan}}
   h1{margin:14px 0 0;font:600 ${title.length > 60 ? 46 : title.length > 34 ? 54 : 64}px/1.08 Sora;letter-spacing:-.02em;color:${C.ink};
      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
@@ -85,7 +83,7 @@ function card({ eyebrow, title, description, path, fonts }) {
 </style></head><body>
 <div class="bg">${art(seedOf(path))}</div>
 <div class="col">
-  <div class="brand"><b>GF</b>SNOWBALL <span>EFFECT</span></div>
+  <div class="brand">${fonts.logo}</div>
   ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : '<div class="eyebrow"></div>'}
   <h1>${esc(title)}</h1>
   <p>${esc(description)}</p>
@@ -101,6 +99,8 @@ if (!pages.length) throw new Error(`No pages to render. Run \`npm run build\` fi
 const fonts = {
   sora: (await readFile('node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2')).toString('base64'),
   inter: (await readFile('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')).toString('base64'),
+  /** The vector lockup from `npm run brand`. */
+  logo: (await readFile('public/brand/logo.svg', 'utf8')).replace(/<title>.*?<\/title>/, ''),
 };
 
 const server = spawn('npx', ['http-server', STATIC, '-p', String(PORT), '-a', '127.0.0.1', '-s', '-c-1'], { stdio: 'ignore' });
