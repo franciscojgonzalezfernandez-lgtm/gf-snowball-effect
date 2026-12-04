@@ -23,4 +23,6 @@ export const site = {
   sameAs: [] as string[],
   /** Calendly event link shown after the wizard (task T-7). Empty hides the booking CTA. */
   calendlyUrl: '' as string,
+  /** IndexNow key (public by design): served at `/<key>.txt`, sent with every ping. */
+  indexNowKey: 'c7ad6115a1975d2f9126392158ac6b29',
 } as const;
