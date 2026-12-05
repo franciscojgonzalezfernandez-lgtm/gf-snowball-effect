@@ -6,6 +6,7 @@ import { projectIds, projectMeta, projectPath, projects } from '../i18n/work';
 import { ui } from '../i18n/ui';
 import { getAllPosts, postLocale, postPath } from '../lib/insights';
 import { site } from '../site';
+import { faq } from '../i18n/faq';
 
 /**
  * /llms.txt (llmstxt.org proposal): a plain map of the site for AI assistants. Cheap to keep,
@@ -34,6 +35,11 @@ export const GET: APIRoute = async () => {
       ...posts.filter((p) => postLocale(p) === l).map((p) => `- [${p.data.title}](${abs(postPath(p))}): ${p.data.description}`),
       '',
     ]),
+    '## FAQ',
+    ...locales.map((l) => `- [${ui[l].pages.faq.title}](${abs(pathFor('faq', l))}): ${ui[l].pages.faq.description}`),
+    '',
+    ...faq.en.sections.flatMap((s) => s.items.map((i) => `- [${i.q}](${abs(pathFor('faq', 'en'))}#${i.id})`)),
+    '',
     '## Company',
     `- [${en.nav.about}](${abs(pathFor('about', 'en'))})`,
     `- [${en.pages.start.title}](${abs(pathFor('start', 'en'))})`,

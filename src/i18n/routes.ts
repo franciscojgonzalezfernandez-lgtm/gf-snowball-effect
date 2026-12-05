@@ -12,6 +12,7 @@ export const routes = {
   blog: { en: 'blog', de: 'blog', es: 'blog' },
   start: { en: 'start-project', de: 'projekt-starten', es: 'empezar-proyecto' },
   contact: { en: 'contact', de: 'kontakt', es: 'contacto' },
+  faq: { en: 'faq', de: 'haeufige-fragen', es: 'preguntas-frecuentes' },
   imprint: { en: 'legal/imprint', de: 'rechtliches/impressum', es: 'legal/aviso-legal' },
   privacy: { en: 'legal/privacy', de: 'rechtliches/datenschutz', es: 'legal/privacidad' },
 } as const satisfies Record<string, Record<Locale, string>>;

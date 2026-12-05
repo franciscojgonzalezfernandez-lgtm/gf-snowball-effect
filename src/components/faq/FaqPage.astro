@@ -1,0 +1,104 @@
+---
+import type { Locale } from '../../i18n/config';
+import { faq, faqSegments } from '../../i18n/faq';
+import { pathFor } from '../../i18n/routes';
+import { servicesShared } from '../../i18n/services';
+import { ui } from '../../i18n/ui';
+import { resolveFaqLink } from '../../lib/faq';
+import { getPosts } from '../../lib/insights';
+import ServiceCta from '../services/ServiceCta.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const f = faq[locale];
+const s = servicesShared[locale];
+const posts = await getPosts(locale);
+const link = 'text-cyan underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan';
+---
+
+<nav aria-label={s.breadcrumb} class="pt-10 text-sm text-muted">
+  <ol class="flex flex-wrap gap-2">
+    <li><a href={pathFor('home', locale)} class="hover:text-ink">{s.breadcrumbHome}</a></li>
+    <li aria-hidden="true">/</li>
+    <li><span aria-current="page" class="text-ink">{t.pages.faq.heading}</span></li>
+  </ol>
+</nav>
+
+<header class="max-w-3xl pt-10">
+  <p class="text-xs tracking-[0.35em] text-cyan uppercase">{f.eyebrow}</p>
+  <h1 class="mt-4 font-display text-4xl font-semibold text-balance sm:text-6xl">{t.pages.faq.heading}</h1>
+  <p class="mt-6 text-lg text-pretty text-ink/90" data-answer>{f.lead}</p>
+</header>
+
+<nav aria-label={f.tocLabel} class="mt-10" data-faq-toc>
+  <ul class="flex flex-wrap gap-3">
+    {
+      f.sections.map((sec) => (
+        <li>
+          <a
+            href={`#${sec.id}`}
+            class="inline-block rounded-full border border-muted/30 px-4 py-2 text-sm transition-colors hover:border-cyan hover:text-cyan"
+          >
+            {sec.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+{
+  f.sections.map((sec) => (
+    <section id={sec.id} class="mt-20 max-w-3xl scroll-mt-8" aria-labelledby={`${sec.id}-title`} data-faq-section>
+      <h2 id={`${sec.id}-title`} class="font-display text-3xl font-semibold text-balance">
+        {sec.title}
+      </h2>
+      <div class="mt-8 divide-y divide-muted/15 border-y border-muted/15">
+        {sec.items.map((item) => (
+          <details id={item.id} class="faq group scroll-mt-8 py-5" data-faq-item>
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-display text-lg font-semibold">
+              <h3>{item.q}</h3>
+              <span
+                class="mt-1 grid size-6 shrink-0 place-items-center rounded-full border border-muted/40 text-sm text-cyan transition group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-pretty text-muted" data-faq-answer>
+              {faqSegments(item.a).map((seg) =>
+                seg.kind ? <a href={resolveFaqLink(seg.kind, seg.ref!, locale, posts)} class={link}>{seg.text}</a> : seg.text,
+              )}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))
+}
+
+<ServiceCta locale={locale} copy={f.cta} />
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>
+
+<script>
+  /** A link to a question (/en/faq/#reviews) opens that answer. */
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (el instanceof HTMLDetailsElement) {
+      el.open = true;
+      el.scrollIntoView({ block: 'start' });
+    }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+</script>
