@@ -70,17 +70,27 @@ test.describe('mobile menu', () => {
     await expect(page).toHaveURL(new RegExp(`${pathFor('services', 'de')}$`));
   });
 
-  test('header fits on one line without overflow', async ({ page }) => {
-    for (const locale of locales) {
-      await page.goto(pathFor('home', locale));
-      const logo = page.locator('header > a').first();
-      const box = (await logo.boundingBox())!;
-      // One line of the display font is well under 40px tall.
-      expect(box.height, `${locale} logo wraps`).toBeLessThan(40);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-    }
-  });
+  // Pixel 7 (412px, the project default), a common iPhone (390px) and a small Android (360px).
+  for (const width of [undefined, 390, 360]) {
+    test(`header fits on one line without overflow${width ? ` at ${width}px` : ''}`, async ({ page }) => {
+      if (width) await page.setViewportSize({ width, height: 640 });
+      for (const locale of locales) {
+        for (const key of ['home', 'contact', 'faq'] as const) {
+          await page.goto(pathFor(key, locale));
+          const where = `${locale} ${key} @${page.viewportSize()!.width}px`;
+          const logo = page.locator('header > a').first();
+          const box = (await logo.boundingBox())!;
+          // One line of the display font is well under 40px tall.
+          expect(box.height, `${where}: logo wraps`).toBeLessThan(40);
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          expect(overflow, `${where}: page scrolls sideways`).toBeLessThanOrEqual(0);
+          // The menu button must be fully on screen, not just "not causing scroll".
+          const toggle = (await page.locator('header .menu-toggle').boundingBox())!;
+          expect(toggle.x + toggle.width, `${where}: menu button off-screen`).toBeLessThanOrEqual(page.viewportSize()!.width);
+        }
+      }
+    });
+  }
 
   test('open menu has no WCAG A/AA violations', async ({ page }) => {
     await page.goto(pathFor('home', 'de'));
