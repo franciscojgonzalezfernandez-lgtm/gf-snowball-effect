@@ -8,11 +8,11 @@ type Dictionary = {
   skipToContent: string;
   languageSwitcher: string;
   /** Accessible names for the header/footer navigation landmarks and the mobile menu. */
-  landmarks: { main: string; legal: string };
+  landmarks: { main: string; legal: string; more: string };
   menu: { open: string; close: string; title: string; contact: string };
   nav: Record<'services' | 'work' | 'about' | 'blog' | 'contact', string>;
   cta: { start: string; work: string };
-  footer: { rights: string; imprint: string; privacy: string };
+  footer: { rights: string; imprint: string; privacy: string; faq: string };
   comingSoon: string;
   hero: { kicker: string; lineA: string; lineB: string; lead: string };
   story: {
@@ -37,11 +37,11 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Small moves. Compounding growth.',
     skipToContent: 'Skip to content',
     languageSwitcher: 'Change language',
-    landmarks: { main: 'Main', legal: 'Legal' },
+    landmarks: { main: 'Main', legal: 'Legal', more: 'Resources' },
     menu: { open: 'Open menu', close: 'Close menu', title: 'Menu', contact: 'Prefer email?' },
     nav: { services: 'Services', work: 'Work', about: 'About', blog: 'Insights', contact: 'Contact' },
     cta: { start: 'Start your project', work: 'See our work' },
-    footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy' },
+    footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy', faq: 'FAQ' },
     comingSoon: 'This page is being built.',
     hero: {
       kicker: 'Digital agency in Switzerland',
@@ -136,6 +136,12 @@ export const ui: Record<Locale, Dictionary> = {
         description: 'Email or call GF Snowball Effect in Uster, Zurich. Web development, SEO, GEO and marketing in English, German and Spanish.',
         heading: 'Contact',
       },
+      faq: {
+        title: 'FAQ: choosing a web agency, AI search and who we are',
+        description:
+          'Straight answers on choosing and briefing a web agency in Switzerland, AI automation, getting cited by ChatGPT, hreflang, and verifiable facts about GF Snowball Effect.',
+        heading: 'Frequently asked questions',
+      },
       imprint: { title: 'Imprint', description: 'Legal information about GF Snowball Effect.', heading: 'Imprint' },
       privacy: {
         title: 'Privacy policy',
@@ -148,11 +154,11 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Kleine Schritte. Exponentielles Wachstum.',
     skipToContent: 'Zum Inhalt springen',
     languageSwitcher: 'Sprache wechseln',
-    landmarks: { main: 'Hauptnavigation', legal: 'Rechtliches' },
+    landmarks: { main: 'Hauptnavigation', legal: 'Rechtliches', more: 'Ressourcen' },
     menu: { open: 'Menü öffnen', close: 'Menü schliessen', title: 'Menü', contact: 'Lieber per E-Mail?' },
     nav: { services: 'Leistungen', work: 'Projekte', about: 'Über uns', blog: 'Insights', contact: 'Kontakt' },
     cta: { start: 'Starte dein Projekt', work: 'Unsere Projekte' },
-    footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz' },
+    footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz', faq: 'Häufige Fragen' },
     comingSoon: 'Diese Seite ist im Aufbau.',
     hero: {
       kicker: 'Digitalagentur in der Schweiz',
@@ -250,6 +256,12 @@ export const ui: Record<Locale, Dictionary> = {
         description: 'Schreib oder ruf GF Snowball Effect in Uster, Zürich an. Webentwicklung, SEO, GEO und Marketing auf Deutsch, Englisch und Spanisch.',
         heading: 'Kontakt',
       },
+      faq: {
+        title: 'FAQ: Webagentur wählen, KI-Suche und wer wir sind',
+        description:
+          'Klare Antworten zur Wahl und zum Briefing einer Webagentur in der Schweiz, zu KI-Automatisierung, Zitaten in ChatGPT, hreflang und überprüfbaren Fakten über GF Snowball Effect.',
+        heading: 'Häufige Fragen',
+      },
       imprint: { title: 'Impressum', description: 'Rechtliche Angaben zu GF Snowball Effect.', heading: 'Impressum' },
       privacy: {
         title: 'Datenschutzerklärung',
@@ -262,11 +274,11 @@ export const ui: Record<Locale, Dictionary> = {
     tagline: 'Pequeños pasos. Crecimiento exponencial.',
     skipToContent: 'Saltar al contenido',
     languageSwitcher: 'Cambiar idioma',
-    landmarks: { main: 'Principal', legal: 'Legal' },
+    landmarks: { main: 'Principal', legal: 'Legal', more: 'Recursos' },
     menu: { open: 'Abrir menú', close: 'Cerrar menú', title: 'Menú', contact: '¿Prefieres email?' },
     nav: { services: 'Servicios', work: 'Proyectos', about: 'Nosotros', blog: 'Insights', contact: 'Contacto' },
     cta: { start: 'Empieza tu proyecto', work: 'Ver proyectos' },
-    footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad' },
+    footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad', faq: 'Preguntas frecuentes' },
     comingSoon: 'Esta página está en construcción.',
     hero: {
       kicker: 'Agencia digital en Suiza',
@@ -363,6 +375,12 @@ export const ui: Record<Locale, Dictionary> = {
         title: 'Contacto',
         description: 'Escribe o llama a GF Snowball Effect en Uster, Zúrich. Desarrollo web, SEO, GEO y marketing en español, alemán e inglés.',
         heading: 'Contacto',
+      },
+      faq: {
+        title: 'Preguntas frecuentes: elegir agencia web, búsqueda con IA y quiénes somos',
+        description:
+          'Respuestas directas sobre cómo elegir una agencia web en Suiza y preparar el briefing, automatización con IA, aparecer citado en ChatGPT, hreflang y datos verificables sobre GF Snowball Effect.',
+        heading: 'Preguntas frecuentes',
       },
       imprint: {
         title: 'Aviso legal',

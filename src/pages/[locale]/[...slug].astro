@@ -22,6 +22,8 @@ import { contactSchema } from '../../lib/seo/contact';
 import { aboutSchema } from '../../lib/seo/about';
 import founderHero from '../../assets/about/founder-hero.jpg';
 import LegalPage from '../../components/legal/LegalPage.astro';
+import FaqPage from '../../components/faq/FaqPage.astro';
+import { faqSchema } from '../../lib/seo/faq';
 import InsightsIndex from '../../components/insights/InsightsIndex.astro';
 import Article from '../../components/insights/Article.astro';
 import { render } from 'astro:content';
@@ -139,6 +141,10 @@ const founderUrl =
   ) : routeKey === 'about' ? (
     <BaseLayout locale={locale} routeKey="about" schema={aboutSchema(locale, founderUrl!)} ogImage={founderUrl}>
       <AboutPage locale={locale} />
+    </BaseLayout>
+  ) : routeKey === 'faq' ? (
+    <BaseLayout locale={locale} routeKey="faq" schema={faqSchema(locale)}>
+      <FaqPage locale={locale} />
     </BaseLayout>
   ) : routeKey === 'imprint' || routeKey === 'privacy' ? (
     <BaseLayout locale={locale} routeKey={routeKey}>
