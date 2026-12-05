@@ -157,10 +157,10 @@ const jsonLd = {
       >{t.skipToContent}</a
     >
 
-    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 sm:gap-6 sm:px-6">
-      <a href={pathFor('home', locale)} class="flex shrink-0 items-center gap-2 font-display text-lg font-semibold tracking-tight whitespace-nowrap">
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 max-[411px]:gap-2 max-[411px]:px-3 sm:gap-6 sm:px-6">
+      <a href={pathFor('home', locale)} class="flex shrink-0 items-center gap-2 font-display max-[411px]:gap-1.5 text-lg font-semibold tracking-tight whitespace-nowrap">
         <img src="/brand/icon-small.svg" alt="" width="28" height="28" class="size-7" data-logo-icon />
-        GF <span class="text-xs font-normal tracking-[0.3em] uppercase">Snowball <span class="text-cyan">Effect</span></span>
+        GF <span class="text-xs font-normal tracking-[0.3em] uppercase max-[411px]:tracking-[0.12em]">Snowball <span class="text-cyan">Effect</span></span>
       </a>
       <nav aria-label={t.landmarks.main} class="hidden gap-6 text-sm text-muted md:flex">
         {
@@ -171,8 +171,8 @@ const jsonLd = {
           ))
         }
       </nav>
-      <div class="flex items-center gap-3 sm:gap-4">
-        <ul class="flex gap-3 text-xs tracking-widest" aria-label={t.languageSwitcher}>
+      <div class="flex items-center gap-3 max-[411px]:gap-2 sm:gap-4">
+        <ul class="flex gap-3 text-xs tracking-widest max-[411px]:gap-2" aria-label={t.languageSwitcher}>
           {
             locales.map((l) => (
               <li>
