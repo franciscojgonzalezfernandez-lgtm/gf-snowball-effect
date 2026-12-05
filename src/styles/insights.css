@@ -180,6 +180,167 @@
   font-weight: 500;
 }
 
+/* Options comparison (OptionsTable.astro): stacked cards below lg, a real table above. */
+.prose-insight .options-table {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  background: none;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.options-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.options-table tbody {
+  display: grid;
+  gap: 1rem;
+}
+.prose-insight .options-table tbody tr {
+  display: grid;
+  gap: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-muted) 22%, transparent);
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: color-mix(in oklab, var(--color-deep) 55%, transparent);
+}
+.prose-insight .options-table tbody tr[data-highlight] {
+  border-color: color-mix(in oklab, var(--color-cyan) 55%, transparent);
+  background: color-mix(in oklab, var(--color-cyan) 7%, var(--color-deep));
+}
+.prose-insight .options-table th,
+.prose-insight .options-table td {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+  color: color-mix(in oklab, var(--color-ink) 86%, var(--color-muted));
+}
+.options-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.options-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-cyan);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: 0.15em;
+  color: var(--color-deep);
+}
+.options-scope {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+.options-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .prose-insight .options-table tbody tr {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+  .prose-insight .options-table tbody th {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .prose-insight .options-table {
+    display: table;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .options-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .prose-insight .options-table thead th {
+    display: table-cell;
+    white-space: normal;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    padding: 0 0.75rem 0.8rem 0;
+    vertical-align: bottom;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-cyan) 50%, transparent);
+  }
+  .options-table thead th:first-child {
+    width: 22%;
+  }
+  .options-table tbody {
+    display: table-row-group;
+  }
+  .prose-insight .options-table tbody tr {
+    display: table-row;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-muted) 18%, transparent);
+    border-radius: 0;
+    background: none;
+  }
+  .prose-insight .options-table tbody tr[data-highlight] {
+    background: color-mix(in oklab, var(--color-cyan) 8%, transparent);
+  }
+  .prose-insight .options-table tbody th,
+  .prose-insight .options-table tbody td {
+    display: table-cell;
+    padding: 0.9rem 0.75rem 0.9rem 0;
+    vertical-align: top;
+  }
+  .prose-insight .options-table tbody tr[data-highlight] th {
+    padding-left: 0.75rem;
+    box-shadow: inset 3px 0 0 var(--color-cyan);
+  }
+  .options-name {
+    font-size: 0.98rem;
+  }
+  /* Narrow columns: hyphenate (per page language) instead of breaking German compounds mid-word. */
+  .prose-insight .options-table tbody th,
+  .prose-insight .options-table tbody td {
+    hyphens: auto;
+  }
+  .options-badge {
+    margin: 0.35rem 0 0;
+    display: table;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .options-scope {
+    font-size: 0.8rem;
+  }
+  .options-label {
+    display: none;
+  }
+}
+
 /* ---------- Scroll reveals ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-ready [data-reveal] {

@@ -1,0 +1,59 @@
+---
+import Figure from './Figure.astro';
+
+/**
+ * Comparison of options (rows) against criteria (columns). A real <table> on wide screens,
+ * so assistants and screen readers get clean row/column semantics; below `lg` every row
+ * becomes a card with each cell labelled, so phones never scroll sideways.
+ * Explicit ARIA roles keep the table semantics when CSS switches rows to blocks.
+ */
+interface Props {
+  name: string;
+  caption: string;
+  /** Header of the first column (the options), then one header per criterion. */
+  columns: string[];
+  rows: { option: string; scope: string; cells: string[]; highlight?: string }[];
+}
+
+const { name, caption, columns, rows } = Astro.props;
+const [optionHeader, ...criteria] = columns;
+---
+
+<Figure name={name} caption={caption}>
+  <table class="options-table" role="table" data-options-table>
+    <caption class="sr-only">{caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{optionHeader}</th>
+        {
+          criteria.map((c) => (
+            <th scope="col" role="columnheader">
+              {c}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        rows.map((r, i) => (
+          <tr role="row" data-fade data-option-row data-highlight={r.highlight ? '' : undefined} style={`--d:${150 + i * 90}`}>
+            <th scope="row" role="rowheader">
+              <span class="options-name">{r.option}</span>
+              {r.highlight && <span class="options-badge">{r.highlight}</span>}
+              <span class="options-scope">{r.scope}</span>
+            </th>
+            {r.cells.map((cell, j) => (
+              <td role="cell">
+                <span class="options-label" aria-hidden="true">
+                  {criteria[j]}
+                </span>
+                <span>{cell}</span>
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Figure>
