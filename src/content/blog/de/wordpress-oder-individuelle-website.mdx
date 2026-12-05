@@ -1,0 +1,139 @@
+---
+key: wordpress-vs-custom-website
+title: 'WordPress oder individuelle Website für Schweizer KMU?'
+description: 'Wann WordPress oder Wix passt, wann eine individuelle Website gewinnt, womit wir in Zürich bauen, wie du das Erstgespräch vorbereitest und was es kostet.'
+category: development
+services: [web, consulting]
+publishedAt: 2026-12-05
+priority: 1
+answer: 'Nimm WordPress oder einen Baukasten wie Wix, wenn das Budget knapp ist, die Website klein bleibt und dein Team sie oft ohne Entwickler bearbeitet. Nimm eine individuelle Website, wenn Tempo, Sicherheit, mehrere Sprachen und Sichtbarkeit in Google und KI-Antworten zählen. Bei GF Snowball Effect in Zürich starten individuelle Websites bei CHF 4’900 exkl. MWST.'
+takeaways:
+  - 'WordPress und Baukästen punkten mit tiefem Einstiegspreis und Selbstpflege; individuelle Websites mit Tempo, Sicherheit, mehrsprachigem SEO und GEO.'
+  - 'Die echten Kosten von WordPress liegen im Unterhalt: Core, Theme und Plugins wollen laufend aktualisiert werden.'
+  - 'Auch eine individuelle Website kann ein CMS haben. Bequemes Bearbeiten ist kein Grund, eine langsame Website hinzunehmen.'
+  - 'Bring Ziel, Sprachen, Seitenliste, Verantwortliche für Inhalte, Funktionen und einen Budgetrahmen ins Erstgespräch, dann stimmt die Offerte.'
+coverAlt: 'Zwei Wege an einer Gabelung: links ein Stapel aus Plugin-Bausteinen, rechts ein schlanker individueller Block mit leuchtender Netzwerkkugel.'
+faq:
+  - q: 'Ist WordPress schlecht für SEO?'
+    a: 'Nein. WordPress kann gut ranken, wenn das Theme schnell ist, wenige Plugins laufen und die Inhalte stimmen. Das Risiko ist der schleichende Zuwachs: Jedes neue Plugin und jedes Tracking-Skript macht die Seite schwerer, und viele KMU-Websites werden über die Jahre langsam. Eine individuelle Website startet schlank und bleibt es, weil nichts ohne Grund dazukommt.'
+  - q: 'Kann ich eine individuelle Website selbst bearbeiten?'
+    a: 'Ja, wenn du das brauchst. Wo Kundinnen und Kunden oft Inhalte ändern, etwa Produkttexte, News oder Teamseiten, binden wir ein Headless-CMS wie Payload an. Ändert sich die Website nur ein paar Mal im Jahr, ist die Pflege über uns meist günstiger als der Betrieb eines CMS.'
+  - q: 'Baut ihr WordPress-Websites?'
+    a: 'Unser Fokus sind individuelle Websites mit Astro und Next.js. Passt WordPress oder ein Baukasten besser zu deinem Projekt, sagen wir dir das im Erstgespräch. Als IT-Berater helfen wir dir auch, eine WordPress-Agentur zu briefen und ihre Offerte zu prüfen.'
+  - q: 'Was kostet ein erstes Website-Projekt mit GF Snowball Effect?'
+    a: 'Individuelle Websites starten bei CHF 4’900 exkl. MWST. Sprachen, individuelle Funktionen, ein CMS und Arbeit an den Inhalten erhöhen den Preis. Du bekommst einen fixen, schriftlichen Preis nach der Umfangsklärung, bevor die Arbeit beginnt.'
+  - q: 'Wie lange dauert eine individuelle Website?'
+    a: 'Eine Website mit fünf bis zehn Seiten braucht vom Kickoff bis zum Launch meist vier bis acht Wochen. Shops, Buchungsplattformen und Web-Apps dauern länger und werden in kurzen, sichtbaren Etappen geplant.'
+sources:
+  - title: 'Hardening WordPress'
+    publisher: 'WordPress.org Advanced Administration Handbook'
+    url: 'https://developer.wordpress.org/advanced-administration/security/hardening/'
+  - title: 'Web Vitals'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/articles/vitals?hl=de'
+  - title: 'Lokalisierte Versionen deiner Seiten'
+    publisher: 'Google Search Central'
+    url: 'https://developers.google.com/search/docs/specialty/international/localized-versions?hl=de'
+  - title: 'Warum Astro?'
+    publisher: 'Astro-Dokumentation'
+    url: 'https://docs.astro.build/de/concepts/why-astro/'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+Frag eine KMU-Inhaberin nach ihrer neuen Website, und die erste Frage lautet fast immer: «WordPress oder etwas Individuelles?» Agenturen antworten darauf meist mit dem, was sie selbst verkaufen. Wir bauen individuelle Websites in Uster bei Zürich und raten trotzdem manchen Kunden zu WordPress oder einem Baukasten. Dieser Leitfaden zeigt dir unsere Kriterien, damit du selbst entscheiden kannst.
+
+## Die kurze Antwort
+
+**WordPress oder ein Baukasten wie Wix oder Squarespace** ist richtig, wenn das Budget für die erste Version klein ist, die Website wenige Seiten in einer Sprache hat und dein Team oft selbst publizieren will, ohne Entwickler.
+
+**Eine individuelle Website** ist besser, wenn die Website Anfragen bringen, auf dem Handy schnell laden, in zwei oder drei Sprachen funktionieren, ohne ständige Plugin-Updates sicher bleiben und für Google und KI-Assistenten gut lesbar und zitierbar sein soll.
+
+Die meisten KMU im Kanton Zürich liegen irgendwo dazwischen. Darum zählen die Kriterien unten mehr als jede Faustregel.
+
+## Wann WordPress oder Wix richtig ist
+
+Sei bei diesen Punkten ehrlich zu dir. Treffen die meisten zu, reicht wahrscheinlich ein gut gewähltes Theme oder ein Baukasten:
+
+- **Das Budget liegt bei einigen hundert bis wenigen tausend Franken**, und du kannst stattdessen eigene Zeit investieren.
+- **Du publizierst viel selbst**: News, Blogbeiträge, Events oder Menüs mehrmals pro Woche, ohne jemanden fragen zu müssen.
+- **Eine Sprache reicht**, oder die zweite Sprache ist ein Nice-to-have.
+- **Die Website ist nicht dein wichtigster Verkaufskanal**: Kunden kommen über Empfehlungen, die Website bestätigt vor allem, dass es dich gibt.
+- **Jemand ist für den Unterhalt zuständig.** WordPress braucht regelmässige Updates von Core, Themes und Plugins. WordPress selbst empfiehlt, alles aktuell zu halten und Plugins nur aus vertrauenswürdigen Quellen zu installieren, weil alte Versionen leichter angreifbar sind [1].
+
+Baukästen wie Wix nehmen dir den Unterhalt ab, setzen aber Grenzen: Du mietest die Plattform, arbeitest innerhalb ihrer Vorlagen und Apps, und ein späterer Wechsel bedeutet meist einen Neustart.
+
+## Wann eine individuelle Website besser ist
+
+Eine individuelle Website lohnt sich, wenn sie eine klare Aufgabe hat und du den Erfolg messen willst:
+
+- **Sie soll Anfragen oder Umsatz bringen.** Jede Sekunde Ladezeit und jeder unklare Schritt kostet dann Geld.
+- **Du brauchst zwei oder mehr Sprachen**, jede mit eigenen URLs, übersetzten Metadaten und hreflang-Verweisen, denen Google folgen kann [3].
+- **Performance zählt.** Google misst die echte Nutzererfahrung mit den Core Web Vitals: Laden (LCP), Reaktionszeit (INP) und visuelle Stabilität (CLS) [2]. Eine schlanke individuelle Website besteht sie von Grund auf, ohne gegen ein schweres Theme anzukämpfen.
+- **Du willst in KI-Antworten zitiert werden.** Assistenten zitieren Seiten, die sie sauber lesen können: klare Struktur, Fakten und Preise auf der Seite, strukturierte Daten. Das baut man leichter von Anfang an ein, als es später an ein Theme anzuschrauben. Warum, erklärt unser Leitfaden zu [GEO](/de/blog/was-ist-geo/).
+- **Du willst wenig Wartung.** Eine statische oder serverseitig gerenderte Website hat viel weniger bewegliche Teile als ein CMS mit Dutzenden Plugins.
+- **Du brauchst Funktionen, die kein Plugin gut abdeckt**: Buchung, Konfigurator, Rechner oder eine Anbindung an dein CRM.
+
+## Sechs Kriterien im Vergleich
+
+| Kriterium | WordPress oder Baukasten | Individuelle Website |
+| --- | --- | --- |
+| Einstiegsbudget | Am tiefsten, vor allem mit Standard-Theme | Höher, bei uns ab CHF 4’900 |
+| Inhalte bearbeiten | Eingebaut, alles selbst bearbeitbar | Über ein Headless-CMS, wo nötig, sonst über die Agentur |
+| Performance und Core Web Vitals | Hängt von Theme, Plugins und Skripten ab; wird oft schleichend schlechter | Von Haus aus schlank, bei jedem Release gemessen |
+| Sicherheit und Wartung | Regelmässige Updates von Core, Theme und Plugins | Wenige Abhängigkeiten, kleine Angriffsfläche |
+| Mehrsprachigkeit und hreflang | Plugins, oft kostenpflichtig, in unterschiedlicher Qualität | Übersetzte URLs und hreflang direkt im Routing |
+| SEO und GEO | Möglich, braucht Plugins und Disziplin | Strukturierte Daten, sauberes HTML und Antwort-zuerst-Inhalte ab Tag eins |
+
+Keine Spalte ist grundsätzlich «besser». Die Frage ist, welche Zeile dich am meisten kostet, wenn sie schiefgeht. Für ein Restaurant, das täglich sein Menü ändert, gewinnt das Bearbeiten. Für eine B2B-Firma in Zürich, die ihre Kunden über Google auf Deutsch und Englisch gewinnt, gewinnen Performance und mehrsprachiges SEO.
+
+## Womit wir bauen, und warum
+
+Wir bauen jede Website selbst und können dir darum genau sagen, was drinsteckt:
+
+- **Astro für Content-Websites.** Astro rendert Seiten zu schlichtem HTML und schickt JavaScript nur dorthin, wo eine Seite es braucht [4]. Diese Website läuft auf Astro: drei Sprachen, statische Seiten, strukturierte Daten in jedem Artikel.
+- **Next.js für Plattformen und Apps.** Buchung, Shops, Kundenkonten und Dashboards brauchen einen Server und eine Datenbank. Bei [Ride Flumserberg](/de/projekte/ride-flumserberg/), einer Buchungsplattform mit TWINT-Zahlung, liegt der Largest Contentful Paint für echte Nutzer beim 75. Perzentil bei 1,65 Sekunden.
+- **Ein Headless-CMS nur, wenn du oft bearbeitest.** Bei [Sijôu](/de/projekte/sijou/), einem dreisprachigen Shop, verwaltet die Inhaberin Produkte und Inhalte in Payload CMS vom Handy aus. Inhalte gehen erst live, wenn alle drei Sprachen vollständig sind.
+- **TypeScript, Tailwind CSS und automatisierte Tests.** End-to-End-Tests mit Playwright prüfen Seiten, Sprachen und Barrierefreiheit vor jedem Release, und Lighthouse-Budgets fangen langsame Seiten in der CI ab.
+- **Hosting auf Vercel**, mit globalem CDN und ohne Server, den jemand patchen muss.
+
+Code, Domain und alle Konten gehören dir. Wechselst du je zu einer anderen Agentur, bekommt sie ein sauberes, dokumentiertes Repository.
+
+## So bereitest du das Erstgespräch mit einer Agentur vor
+
+Je mehr du ins Erstgespräch mitbringst, desto näher liegt die Offerte an der Schlussrechnung. Diese vier Schritte kosten dich einen Nachmittag und sparen Wochen an Hin und Her.
+
+<FlowSteps
+  name="meeting-prep"
+  caption="Was du vor dem ersten Agenturgespräch vorbereitest. Schritt drei lassen die meisten KMU aus, und gerade er bewegt den Preis am stärksten."
+  highlight={2}
+  highlightLabel="Oft vergessen"
+  steps={[
+    { title: 'Ziel und Zielgruppe', text: 'Ein Satz dazu, was die Website in einem Jahr erreichen soll, für welche Kunden und in welchen Sprachen.' },
+    { title: 'Seiten und Funktionen', text: 'Eine grobe Seitenliste und Funktionen wie Buchung, Shop, Formulare oder CRM-Anbindung.' },
+    { title: 'Inhalte', text: 'Wer schreibt, übersetzt und fotografiert, und wer pflegt die Website danach wie oft?' },
+    { title: 'Budget und Termin', text: 'Ein Budgetrahmen und ein Launch-Datum, damit die Agentur einen passenden Umfang vorschlagen kann.' },
+  ]}
+/>
+
+Bring ausserdem Zugänge zur bestehenden Website und zur Webanalyse mit, die Angaben zum Domain-Registrar und zwei oder drei Websites, die dir gefallen, mit einer Notiz, warum. Stell dann jeder Agentur dieselben Fragen: Was ist enthalten, wem gehört der Code, was kostet der Unterhalt pro Jahr und ist der Preis fix? Die vollständige Liste für den Offertvergleich findest du in unserem Leitfaden [Was kostet eine Website in der Schweiz?](/de/blog/was-kostet-eine-website-schweiz/).
+
+## Welches Budget welcher Projekttyp braucht
+
+Wir veröffentlichen Einstiegspreise, damit du die Grössenordnung vor dem ersten Gespräch kennst. Alle Preise in CHF, exkl. MWST; den finalen Preis legen wir nach der Umfangsklärung fest.
+
+| Projekttyp | Womit du rechnen solltest |
+| --- | --- |
+| Kleine Website mit WordPress oder Baukasten | Nicht unser Fokus. Rechne mit Abo oder Hosting, Theme und Plugins sowie eigener Zeit für Einrichtung und Updates |
+| Hilfe bei Wahl oder Briefing einer Agentur | IT-Beratung ab CHF 160 pro Stunde, mit Fixpreisen für Audits und Workshops |
+| Individuelle Website | Ab CHF 4’900 pro Projekt |
+| Mehrsprachige Website, CMS, Shop oder Buchung | Über dem Einstiegspreis: Sprachen, Funktionen und Inhalte sind die grössten Kostentreiber |
+| Sichtbarkeit nach dem Launch | SEO ab CHF 900 pro Monat, GEO-Audit ab CHF 1’500 |
+
+Bei jeder Variante kommen laufende Kosten dazu: Hosting, Domain, Wartung und Inhalte. Vergleiche Offerten über die Gesamtkosten in drei Jahren, wie in [Was kostet eine Website in der Schweiz?](/de/blog/was-kostet-eine-website-schweiz/) beschrieben. Geht es dir vor allem um Tempo, lies zuerst unseren [Leitfaden zu den Core Web Vitals](/de/blog/core-web-vitals-leitfaden/).
+
+## Unsere Empfehlung
+
+Geh von der Aufgabe der Website aus, nicht von der Technik. Ist sie eine digitale Visitenkarte, die du selbst pflegst, nimm WordPress oder einen Baukasten und halte sie schlank. Soll sie in mehreren Sprachen Kunden gewinnen, schnell laden und in Google und KI-Antworten auftauchen, rechnet sich eine individuelle Website meist von selbst.
+
+Unsicher, auf welcher Seite du stehst? [Starte dein Projekt](/de/projekt-starten/) mit unserem kurzen Assistenten. Er stellt dieselben Fragen wie oben, und du bekommst innerhalb eines Werktags eine erste Einschätzung. Oder lies mehr über unsere [Webentwicklung](/de/leistungen/webentwicklung/).

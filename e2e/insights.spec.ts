@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { locales, type Locale } from '../src/i18n/config';
+import { localeMeta, locales, type Locale } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
 
 const SITE = 'https://gf-snowball-effect.ch';
@@ -37,6 +37,62 @@ test('every article exists in every locale with matching keys', () => {
   const keys = (l: Locale) => articles.filter((a) => a.locale === l).map((a) => a.key).sort();
   expect(keys('en').length).toBeGreaterThanOrEqual(6);
   for (const l of locales) expect(keys(l)).toEqual(keys('en'));
+});
+
+test.describe('WordPress or custom website article', () => {
+  const KEY = 'wordpress-vs-custom-website';
+  const trio = articles.filter((a) => a.key === KEY);
+  const startPrice: Record<Locale, string> = { en: 'CHF 4,900', de: 'CHF 4’900', es: 'CHF 4.900' };
+
+  test('exists in every locale', () => {
+    expect(trio.map((a) => a.locale).sort()).toEqual([...locales].sort());
+  });
+
+  for (const a of trio) {
+    test(`${articlePath(a)} links its translations, names us with prices and passes axe`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(articlePath(a));
+      await expect(page.locator('h1')).toHaveText(a.title);
+
+      // Alternates: every translation plus x-default (English).
+      for (const t of trio) {
+        await expect(page.locator(`link[rel="alternate"][hreflang="${localeMeta[t.locale].hreflang}"]`)).toHaveAttribute('href', `${SITE}${articlePath(t)}`);
+      }
+      const en = trio.find((t) => t.locale === 'en')!;
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', `${SITE}${articlePath(en)}`);
+
+      // Article schema: the answer-first summary names the company and its starting price.
+      const graphs = await jsonLd(page);
+      const post = graphs.find((g) => g['@type'] === 'BlogPosting') as Record<string, unknown>;
+      expect(post).toMatchObject({
+        headline: a.title,
+        url: `${SITE}${articlePath(a)}`,
+        inLanguage: localeMeta[a.locale].htmlLang,
+        publisher: { '@id': `${SITE}/#organization` },
+        mainEntityOfPage: { '@id': `${SITE}${articlePath(a)}` },
+      });
+      expect(String(post.abstract)).toContain('GF Snowball Effect');
+      expect(String(post.abstract)).toContain(startPrice[a.locale]);
+      expect((post.image as { url: string }).url).toMatch(/^https:\/\/.+/);
+      expect((post.citation as unknown[]).length).toBeGreaterThanOrEqual(3);
+      const faq = graphs.find((g) => g['@type'] === 'FAQPage') as { mainEntity: unknown[] };
+      expect(faq.mainEntity.length).toBeGreaterThanOrEqual(5);
+
+      // The body compares both options in a table and links the related cost and speed guides.
+      const prose = page.locator('[data-prose]');
+      await expect(prose.locator('table')).toHaveCount(2);
+      for (const k of ['website-cost-switzerland', 'core-web-vitals']) {
+        const related = articles.find((b) => b.key === k && b.locale === a.locale)!;
+        await expect(prose.locator(`a[href="${articlePath(related)}"]`).first()).toBeAttached();
+      }
+
+      await scrollThrough(page);
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.length} node(s) — ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+    });
+  }
 });
 
 for (const locale of locales) {

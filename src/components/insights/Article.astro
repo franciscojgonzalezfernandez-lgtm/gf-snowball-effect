@@ -29,6 +29,12 @@ const s = servicesShared[locale];
 const toc = headings.filter((h) => h.depth === 2);
 const updated = d.updatedAt && d.updatedAt.getTime() !== d.publishedAt.getTime() ? d.updatedAt : undefined;
 const topicHref = `${pathFor('blog', locale)}?topic=${d.category}`;
+
+/**
+ * Tables scroll sideways inside themselves on phones (insights.css), so keyboard users must be
+ * able to focus them to scroll (WCAG 2.1.1, axe `scrollable-region-focusable`).
+ */
+const prose = (await Astro.slots.render('default')).replaceAll('<table>', '<table tabindex="0">');
 ---
 
 <div
@@ -153,9 +159,7 @@ const topicHref = `${pathFor('blog', locale)}?topic=${d.category}`;
       )
     }
 
-    <div class="prose-insight mt-12" data-prose>
-      <slot />
-    </div>
+    <div class="prose-insight mt-12" data-prose set:html={prose} />
 
     <section class="insight-faq mt-20" aria-labelledby="faq-title" data-faq>
       <h2 id="faq-title" class="font-display text-3xl font-semibold" data-reveal>{t.faqTitle}</h2>

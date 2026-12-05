@@ -1,0 +1,139 @@
+---
+key: wordpress-vs-custom-website
+title: '¿WordPress o web a medida para una pyme en Suiza?'
+description: 'Cuándo conviene WordPress o Wix, cuándo gana una web a medida, qué tecnología usamos en Zúrich, cómo preparar la reunión con una agencia y qué presupuestar.'
+category: development
+services: [web, consulting]
+publishedAt: 2026-12-05
+priority: 1
+answer: 'Elige WordPress o un creador como Wix si el presupuesto es ajustado, la web es pequeña y tu equipo la edita a menudo sin programador. Elige una web a medida si importan la velocidad, la seguridad, varios idiomas y aparecer en Google y en la IA. En GF Snowball Effect (Zúrich), las webs a medida empiezan en CHF 4.900 sin IVA.'
+takeaways:
+  - 'WordPress y los creadores de webs ganan en precio de entrada y autonomía; la web a medida gana en velocidad, seguridad, SEO multilingüe y GEO.'
+  - 'El coste real de WordPress está en el mantenimiento: núcleo, tema y plugins piden actualizaciones constantes.'
+  - 'Una web a medida también puede tener CMS. La comodidad para editar no justifica una web lenta.'
+  - 'Lleva a la primera reunión objetivo, idiomas, lista de páginas, responsable de contenidos, funciones y un rango de presupuesto, y el presupuesto será preciso.'
+coverAlt: 'Dos caminos en una bifurcación: a la izquierda una pila de bloques de plugins, a la derecha un bloque a medida ligero con una esfera de nodos luminosa.'
+faq:
+  - q: '¿WordPress es malo para el SEO?'
+    a: 'No. WordPress puede posicionar bien si el tema es rápido, hay pocos plugins y el contenido es bueno. El riesgo es el desgaste: cada plugin y cada script de seguimiento añaden peso, y muchas webs de pymes acaban lentas con los años. Una web a medida empieza ligera y sigue ligera, porque nada se añade sin motivo.'
+  - q: '¿Puedo editar yo mismo una web a medida?'
+    a: 'Sí, si lo necesitas. Cuando el cliente edita a menudo, por ejemplo fichas de producto, noticias o el equipo, conectamos un CMS headless como Payload. Si la web cambia pocas veces al año, editar a través de nosotros suele salir más barato que mantener un CMS.'
+  - q: '¿Hacéis webs con WordPress?'
+    a: 'Nuestro foco son las webs a medida con Astro y Next.js. Si WordPress o un creador de webs encaja mejor con tu proyecto, te lo decimos en la primera reunión. Como consultores IT también te ayudamos a preparar el briefing para una agencia de WordPress y a revisar su presupuesto.'
+  - q: '¿Cuánto cuesta un primer proyecto web con GF Snowball Effect?'
+    a: 'Las webs a medida empiezan en CHF 4.900 sin IVA. Los idiomas, las funciones a medida, un CMS y el trabajo de contenidos suben el precio. Recibes un precio fijo por escrito tras revisar el alcance, antes de empezar a trabajar.'
+  - q: '¿Cuánto se tarda en hacer una web a medida?'
+    a: 'Una web de cinco a diez páginas suele llevar de cuatro a ocho semanas desde el arranque hasta el lanzamiento. Las tiendas, las plataformas de reservas y las aplicaciones web llevan más tiempo y se planifican en iteraciones cortas y visibles.'
+sources:
+  - title: 'Hardening WordPress'
+    publisher: 'WordPress.org Advanced Administration Handbook'
+    url: 'https://developer.wordpress.org/advanced-administration/security/hardening/'
+  - title: 'Web Vitals'
+    publisher: 'web.dev (Google)'
+    url: 'https://web.dev/articles/vitals?hl=es'
+  - title: 'Versiones localizadas de tus páginas'
+    publisher: 'Centro de la Búsqueda de Google'
+    url: 'https://developers.google.com/search/docs/specialty/international/localized-versions?hl=es'
+  - title: '¿Por qué Astro?'
+    publisher: 'Documentación de Astro'
+    url: 'https://docs.astro.build/es/concepts/why-astro/'
+---
+
+import FlowSteps from '../../../components/insights/FlowSteps.astro';
+
+Cuando una pyme se plantea una web nueva, la primera pregunta casi siempre es: «¿WordPress o algo a medida?». Las agencias suelen responder con lo que venden. Nosotros hacemos webs a medida desde Uster, junto a Zúrich, y aun así a algunos clientes les recomendamos WordPress o un creador de webs. Esta guía te da los criterios que usamos para que puedas decidir tú.
+
+## La respuesta corta
+
+**WordPress o un creador de webs como Wix o Squarespace** es la opción correcta si el presupuesto para la primera versión es pequeño, la web tiene pocas páginas en un solo idioma y tu equipo quiere publicar a menudo sin depender de un desarrollador.
+
+**Una web a medida** es mejor si la web tiene que traer contactos, cargar rápido en el móvil, funcionar en dos o tres idiomas, seguir siendo segura sin actualizar plugins cada semana y ser fácil de leer y citar para Google y los asistentes de IA.
+
+La mayoría de las pymes, en Zúrich, en el resto de Suiza o en España, están en algún punto intermedio. Por eso importan más los criterios que cualquier regla general.
+
+## Cuándo conviene WordPress o Wix
+
+Sé honesto contigo en estos puntos. Si se cumplen casi todos, probablemente te baste con un buen tema o un creador de webs:
+
+- **El presupuesto es de unos cientos a unos pocos miles de francos**, y puedes invertir tu propio tiempo a cambio.
+- **Publicas mucho tú mismo**: noticias, artículos, eventos o menús varias veces por semana, sin tener que pedírselo a nadie.
+- **Con un idioma es suficiente**, o el segundo idioma es un extra.
+- **La web no es tu principal canal de ventas**: los clientes llegan por recomendación y la web sobre todo confirma que existes.
+- **Alguien se encarga del mantenimiento.** WordPress necesita actualizar con regularidad el núcleo, los temas y los plugins. El propio WordPress recomienda mantenerlo todo al día e instalar plugins solo de fuentes de confianza, porque las versiones antiguas son más fáciles de atacar [1].
+
+Los creadores de webs como Wix te quitan el mantenimiento pero ponen límites: alquilas la plataforma, trabajas dentro de sus plantillas y apps, y cambiar más adelante suele significar empezar de cero.
+
+## Cuándo es mejor una web a medida
+
+Una web a medida compensa cuando la web tiene un trabajo que hacer y quieres medirlo:
+
+- **Debe generar contactos o ventas**, así que cada segundo de carga y cada paso confuso cuesta dinero.
+- **Necesitas dos o más idiomas**, cada uno con sus propias URL, metadatos traducidos y enlaces hreflang que Google pueda seguir [3].
+- **El rendimiento importa.** Google mide la experiencia real de los usuarios con las Core Web Vitals: carga (LCP), capacidad de respuesta (INP) y estabilidad visual (CLS) [2]. Una web a medida ligera las supera desde el diseño, sin pelearse con un tema pesado.
+- **Quieres que la IA te cite.** Los asistentes citan páginas que pueden leer con claridad: estructura limpia, datos y precios en la página, datos estructurados. Es más fácil hacerlo desde el principio que añadirlo después a un tema. Nuestra guía sobre [GEO](/es/blog/que-es-geo/) explica por qué.
+- **Quieres poco mantenimiento.** Una web estática o renderizada en servidor tiene muchas menos piezas móviles que un CMS con decenas de plugins.
+- **Necesitas funciones que ningún plugin resuelve bien**: reservas, un configurador, una calculadora o la conexión con tu CRM.
+
+## Seis criterios comparados
+
+| Criterio | WordPress o creador de webs | Web a medida |
+| --- | --- | --- |
+| Presupuesto inicial | El más bajo, sobre todo con un tema estándar | Más alto, con nosotros desde CHF 4.900 |
+| Edición de contenidos | Incluida, lo editas todo tú | Con un CMS headless si hace falta; si no, a través de la agencia |
+| Rendimiento y Core Web Vitals | Depende del tema, los plugins y los scripts; tiende a empeorar | Ligera por defecto, medida en cada versión |
+| Seguridad y mantenimiento | Actualizaciones periódicas de núcleo, tema y plugins | Pocas dependencias, poca superficie de ataque |
+| Multilingüe y hreflang | Plugins, a menudo de pago y de calidad desigual | URL traducidas y hreflang integrados en el enrutado |
+| SEO y GEO | Posible, con plugins y disciplina | Datos estructurados, HTML limpio y contenido con la respuesta primero desde el primer día |
+
+Ninguna columna es «mejor» en general. La pregunta es qué fila te cuesta más si sale mal. Para un restaurante que cambia el menú cada día, gana la edición. Para una empresa B2B de Zúrich que consigue clientes en Google en alemán e inglés, ganan el rendimiento y el SEO multilingüe.
+
+## Con qué trabajamos y por qué
+
+Construimos cada web nosotros mismos, así que podemos decirte exactamente qué lleva dentro:
+
+- **Astro para webs de contenido.** Astro genera las páginas como HTML plano y solo envía JavaScript donde una página lo necesita [4]. Esta web funciona con Astro: tres idiomas, páginas estáticas y datos estructurados en cada artículo.
+- **Next.js para plataformas y aplicaciones.** Las reservas, las tiendas, las cuentas de cliente y los paneles necesitan servidor y base de datos. En [Ride Flumserberg](/es/proyectos/ride-flumserberg/), una plataforma de reservas con pago por TWINT, el Largest Contentful Paint de usuarios reales es de 1,65 segundos en el percentil 75.
+- **Un CMS headless solo si editas a menudo.** En [Sijôu](/es/proyectos/sijou/), una tienda en tres idiomas, la propietaria gestiona productos y contenidos en Payload CMS desde el móvil. Ningún contenido se publica hasta que los tres idiomas están completos.
+- **TypeScript, Tailwind CSS y pruebas automáticas.** Las pruebas end-to-end con Playwright revisan páginas, idiomas y accesibilidad antes de cada versión, y los presupuestos de Lighthouse detectan páginas lentas en la integración continua.
+- **Alojamiento en Vercel**, con CDN global y sin servidores que parchear.
+
+El código, el dominio y todas las cuentas son tuyos. Si algún día cambias de agencia, recibirá un repositorio limpio y documentado.
+
+## Cómo preparar la primera reunión con una agencia
+
+Cuanto más lleves a la primera reunión, más se parecerá el presupuesto a la factura final. Estos cuatro pasos te llevan una tarde y te ahorran semanas de idas y venidas.
+
+<FlowSteps
+  name="meeting-prep"
+  caption="Qué preparar antes de la primera reunión con una agencia. El paso tres es el que más pymes se saltan, y el que más mueve el precio."
+  highlight={2}
+  highlightLabel="Se suele olvidar"
+  steps={[
+    { title: 'Objetivo y público', text: 'Una frase sobre qué debe conseguir la web en un año, para qué clientes y en qué idiomas.' },
+    { title: 'Páginas y funciones', text: 'Una lista aproximada de páginas y funciones como reservas, tienda, formularios o conexión con el CRM.' },
+    { title: 'Contenidos', text: '¿Quién escribe, traduce y hace las fotos, y quién actualiza la web después y cada cuánto?' },
+    { title: 'Presupuesto y fecha', text: 'Un rango de presupuesto y una fecha de lanzamiento, para que la agencia proponga un alcance que encaje con ambos.' },
+  ]}
+/>
+
+Lleva también los accesos a tu web actual y a la analítica, los datos del registrador del dominio y dos o tres webs que te gusten, con una nota de por qué. Después haz a todas las agencias las mismas preguntas: qué incluye, de quién es el código, cuánto cuesta el mantenimiento al año y si el precio es cerrado. En nuestra guía [¿Cuánto cuesta una página web profesional?](/es/blog/cuanto-cuesta-una-pagina-web/) tienes la lista completa para comparar ofertas.
+
+## Qué presupuesto necesita cada tipo de proyecto
+
+Publicamos precios de partida para que conozcas el orden de magnitud antes de la primera llamada. Todos los precios están en CHF y sin IVA, y el precio final llega tras revisar el alcance. Trabajamos desde Suiza, por eso cotizamos en francos suizos, también para clientes en España.
+
+| Tipo de proyecto | Qué presupuestar |
+| --- | --- |
+| Web pequeña con WordPress o un creador de webs | No es nuestro foco. Cuenta con la suscripción o el alojamiento, el tema y los plugins, más tu tiempo para montarla y actualizarla |
+| Ayuda para elegir agencia o preparar el briefing | Consultoría IT desde CHF 160 por hora, con paquetes cerrados para auditorías y talleres |
+| Web a medida | Desde CHF 4.900 por proyecto |
+| Web multilingüe, CMS, tienda o reservas | Por encima del precio de partida: idiomas, funciones y contenidos son lo que más mueve el precio |
+| Visibilidad tras el lanzamiento | SEO desde CHF 900 al mes, auditoría GEO desde CHF 1.500 |
+
+En todas las opciones hay que sumar costes recurrentes: alojamiento, dominio, mantenimiento y contenidos. Compara las ofertas por su coste total a tres años, como explicamos en [¿Cuánto cuesta una página web profesional?](/es/blog/cuanto-cuesta-una-pagina-web/). Si lo que más te preocupa es la velocidad, empieza por nuestra [guía de Core Web Vitals](/es/blog/guia-core-web-vitals/).
+
+## Nuestra recomendación
+
+Parte del trabajo que debe hacer la web, no de la tecnología. Si es una tarjeta de visita digital que actualizas tú, elige WordPress o un creador de webs y mantenla ligera. Si tiene que conseguir clientes en varios idiomas, cargar rápido y aparecer en Google y en las respuestas de la IA, una web a medida suele pagarse sola.
+
+¿No tienes claro en qué lado estás? [Empieza tu proyecto](/es/empezar-proyecto/) con nuestro asistente breve. Hace las mismas preguntas que esta guía y recibes una primera valoración en un día laborable. O lee más sobre nuestro servicio de [desarrollo web](/es/servicios/desarrollo-web/).
