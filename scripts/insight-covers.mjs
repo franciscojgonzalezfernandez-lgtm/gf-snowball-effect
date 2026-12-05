@@ -250,6 +250,46 @@ const covers = {
       ${pill(1180, 170, 'CHF', { size: 38, active: true })}
       ${particles({ seed: 29, count: 40, x0: 400, x1: 1200, y0: 60, y1: 300, toward: { x: 800, y: y - 100 }, maxR: 2 })}`;
   },
+
+  /** Alternatives compared: a comparison matrix of seven options rated on four criteria, one row in focus. */
+  'alternatives-compared': () => {
+    const s = sphere({ cx: 420, cy: 480, r: 250, n: 150, seed: 71, rotY: 1.2 });
+    const px = 780;
+    const py = 170;
+    const pw = 700;
+    const rowH = 76;
+    const focus = 4;
+    const rand = rng(73);
+    const rows = Array.from({ length: 7 }, (_, i) => {
+      const y = py + 120 + i * rowH;
+      const on = i === focus;
+      const dots = Array.from({ length: 4 }, (_, j) => {
+        const level = on ? [3, 3, 2, 3][j] : 1 + Math.floor(rand() * 3);
+        const cx = px + 360 + j * 86;
+        const fill = level === 3 ? C.cyan : level === 2 ? C.blue : 'none';
+        return `<circle cx="${cx}" cy="${y + 26}" r="15" fill="${fill}" fill-opacity="${on ? 1 : 0.75}" stroke="${level === 1 ? C.muted : fill}" stroke-opacity="${level === 1 ? 0.6 : 1}" stroke-width="3"/>`;
+      }).join('');
+      return `${on ? `<rect x="${px + 22}" y="${y - 8}" width="${pw - 44}" height="${rowH - 8}" rx="20" fill="${C.cyan}" fill-opacity="0.1" stroke="${C.cyan}" stroke-width="2.5"/>` : ''}
+        ${bars(px + 50, y + 14, [120 + Math.round(rand() * 120)], { h: 12, color: C.ink, opacity: on ? 0.85 : 0.4 })}
+        ${bars(px + 50, y + 34, [90 + Math.round(rand() * 80)], { h: 8, color: C.muted, opacity: on ? 0.6 : 0.3 })}
+        ${dots}`;
+    }).join('');
+    const fy = py + 120 + focus * rowH + 26;
+    const target = s.pts.filter((p) => p.z > 0.5 && p.x > 520).sort((a, b) => b.x - a.x)[0];
+    return `${background(37)}
+      ${s.svg}
+      <path d="M${target.x},${target.y} C ${target.x + 160},${target.y} ${px - 100},${fy} ${px + 22},${fy}" fill="none" stroke="${C.cyan}" stroke-width="12" stroke-opacity="0.18" filter="url(#blur6)"/>
+      <path d="M${target.x},${target.y} C ${target.x + 160},${target.y} ${px - 100},${fy} ${px + 22},${fy}" fill="none" stroke="url(#beam)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${target.x}" cy="${target.y}" r="30" fill="url(#cyanGlow)"/>
+      <circle cx="${target.x}" cy="${target.y}" r="9" fill="${C.cyan}"/>
+      <rect x="${px}" y="${py}" width="${pw}" height="${120 + 7 * rowH + 24}" rx="36" fill="url(#glass)" stroke="url(#glassStroke)" stroke-width="2"/>
+      ${Array.from({ length: 4 }, (_, j) => `<rect x="${px + 336 + j * 86}" y="${py + 56}" width="48" height="12" rx="6" fill="${C.muted}" opacity="0.5"/>`).join('')}
+      ${bars(px + 50, py + 56, [150], { h: 12, color: C.muted, opacity: 0.5 })}
+      <line x1="${px + 36}" y1="${py + 96}" x2="${px + pw - 36}" y2="${py + 96}" stroke="${C.cyan}" stroke-opacity="0.45" stroke-width="2"/>
+      ${rows}
+      ${pill(px + pw - 150, py - 40, 'VS', { size: 36, active: true })}
+      ${particles({ seed: 39, count: 50, x0: 80, x1: 760, y0: 120, y1: 840, toward: { x: 420, y: 480 }, maxR: 2.2 })}`;
+  },
 };
 
 const only = process.argv.slice(2);

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { locales, type Locale } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
+import { formatChf, servicePrices } from '../src/i18n/services';
 
 const SITE = 'https://gf-snowball-effect.ch';
 
@@ -173,8 +174,78 @@ for (const locale of locales) {
   });
 }
 
+/** The alternatives comparison: one table that must stay readable from small phones to desktop. */
+const comparisons = articles.filter((a) => a.key === 'alternatives-compared');
+
+test('the alternatives comparison exists in every locale', () => {
+  expect(comparisons.map((a) => a.locale).sort()).toEqual([...locales].sort());
+});
+
+for (const a of comparisons) {
+  test(`${articlePath(a)} compares seven options on the same criteria, readable at every width`, async ({ page, isMobile }) => {
+    await page.goto(articlePath(a));
+    const table = page.locator('[data-diagram="options-compared"] [data-options-table]');
+    await expect(table).toHaveCount(1);
+    await expect(table.locator('caption')).not.toBeEmpty();
+    await expect(table.locator('thead th[scope="col"]')).toHaveCount(6);
+    const rows = table.locator('[data-option-row]');
+    await expect(rows).toHaveCount(7);
+    for (const row of await rows.all()) {
+      await expect(row.locator('th[scope="row"]')).toHaveCount(1);
+      await expect(row.locator('td')).toHaveCount(5);
+    }
+
+    // Our row is the only highlighted one and quotes the real starting prices from services.ts.
+    const ours = table.locator('[data-option-row][data-highlight]');
+    await expect(ours).toHaveCount(1);
+    await expect(ours).toContainText('GF Snowball Effect');
+    const oursText = (await ours.innerText()).replaceAll('\u00a0', ' ');
+    for (const id of ['web', 'seo', 'geo', 'ai'] as const) {
+      expect(oursText).toContain(formatChf(servicePrices[id].amount, a.locale).replace('\u00a0', ' '));
+    }
+
+    // Every comparison table in the article (options, retainer vs project): cards below lg, a table above,
+    // never wider than the screen. Phones run with mobile emulation, tablet and desktop without.
+    const sizes = isMobile ? ([[360, 640], [412, 915]] as const) : ([[820, 1180], [1440, 900]] as const);
+    const tables = page.locator('[data-options-table]');
+    await expect(tables).toHaveCount(2);
+    for (const [width, height] of sizes) for (const t of await tables.all()) {
+      await page.setViewportSize({ width, height });
+      await t.scrollIntoViewIfNeeded();
+      const layout = await t.evaluate((el) => {
+        const cells = [...el.querySelectorAll('tbody th, tbody td')].map((c) => c.getBoundingClientRect());
+        return {
+          pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+          tableOverflow: el.scrollWidth - el.clientWidth,
+          right: Math.max(...cells.map((r) => r.right)),
+          left: Math.min(...cells.map((r) => r.left)),
+          narrowest: Math.min(...cells.map((r) => r.width)),
+          rowDisplay: getComputedStyle(el.querySelector('tbody tr')!).display,
+          headDisplay: getComputedStyle(el.querySelector('thead th')!).display,
+          fontSize: parseFloat(getComputedStyle(el.querySelector('tbody td')!).fontSize),
+          labelShown: getComputedStyle(el.querySelector('.options-label')!).display !== 'none',
+        };
+      });
+      // Whole-page overflow is only asserted on phones: at tablet width without touch emulation the article
+      // header glows already overflow by a few pixels on every article (pre-existing, tracked separately).
+      if (isMobile) expect(layout.pageOverflow, `page scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
+      expect(layout.tableOverflow, `table scrolls sideways at ${width}px`).toBeLessThanOrEqual(1);
+      expect(layout.left).toBeGreaterThanOrEqual(0);
+      expect(layout.right).toBeLessThanOrEqual(width);
+      expect(layout.narrowest, `cramped cell at ${width}px`).toBeGreaterThanOrEqual(90);
+      expect(layout.fontSize).toBeGreaterThanOrEqual(13);
+      expect(layout.rowDisplay).toBe(width < 1024 ? 'grid' : 'table-row');
+      expect(layout.labelShown).toBe(width < 1024);
+      if (width >= 1024) expect(layout.headDisplay).toBe('table-cell');
+    }
+  });
+}
+
 for (const locale of locales) {
-  for (const path of [pathFor('blog', locale), articlePath(articles.find((a) => a.locale === locale)!)]) {
+  const paths = [pathFor('blog', locale), articlePath(articles.find((a) => a.locale === locale)!)];
+  const comparison = comparisons.find((a) => a.locale === locale);
+  if (comparison && !paths.includes(articlePath(comparison))) paths.push(articlePath(comparison));
+  for (const path of paths) {
     test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
