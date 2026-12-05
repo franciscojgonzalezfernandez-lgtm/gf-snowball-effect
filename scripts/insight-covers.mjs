@@ -149,6 +149,47 @@ const covers = {
       ${pill(1150, 370, 'CLS', { size: 34 })}`;
   },
 
+  /** WordPress vs custom: a fork; left a leaning tower of plugin blocks, right a lean block crowned by the sphere. */
+  'wordpress-vs-custom-website': () => {
+    const fork = { x: 800, y: 800 };
+    const left = { x: 430, y: 560 };
+    const right = { x: 1170, y: 560 };
+    const road = (to) =>
+      `<path d="M${fork.x},${fork.y + 60} C ${fork.x},${fork.y - 40} ${to.x},${fork.y - 20} ${to.x},${to.y + 150}" fill="none" stroke="${C.muted}" stroke-opacity="0.18" stroke-width="56" stroke-linecap="round"/>`;
+    const rand = rng(71);
+    /** A plugin tile: glass block with a puzzle tab on top. */
+    const tile = (x, y, w, rot, hot) => `<g transform="rotate(${rot.toFixed(1)} ${x + w / 2} ${y + 34})">
+      <rect x="${x}" y="${y}" width="${w}" height="68" rx="12" fill="url(#glass)" stroke="${hot ? C.blue : 'url(#glassStroke)'}" stroke-width="2"/>
+      <circle cx="${x + w / 2}" cy="${y - 2}" r="13" fill="#0e2556" stroke="url(#glassStroke)" stroke-width="2"/>
+      ${bars(x + 20, y + 22, [w * 0.5, w * 0.32], { gap: 18, h: 8, color: C.ink, opacity: 0.35 })}
+    </g>`;
+    let tower = '';
+    let ty = left.y + 90;
+    for (let i = 0; i < 7; i++) {
+      const w = 230 - i * 8 + rand() * 30;
+      const drift = i * i * 2.2;
+      tower += tile(left.x - w / 2 + drift + (rand() - 0.5) * 24, ty, w, i * 1.6 + (rand() - 0.5) * 3, i === 6);
+      ty -= 84;
+    }
+    const block = `<g>
+      <rect x="${right.x - 150}" y="${right.y - 20}" width="300" height="190" rx="28" fill="url(#glass)" stroke="${C.cyan}" stroke-opacity="0.8" stroke-width="2.5"/>
+      <rect x="${right.x - 112}" y="${right.y + 22}" width="224" height="56" rx="12" fill="${C.blue}" opacity="0.4"/>
+      ${bars(right.x - 112, right.y + 104, [200, 150], { gap: 24, h: 10, color: C.ink, opacity: 0.45 })}
+    </g>`;
+    return `${background(37)}
+      <circle cx="${right.x}" cy="${right.y - 120}" r="380" fill="url(#sphereGlow)"/>
+      ${road(left)}${road(right)}
+      <path d="M${fork.x},${fork.y + 60} C ${fork.x},${fork.y - 40} ${right.x},${fork.y - 20} ${right.x},${right.y + 150}" fill="none" stroke="url(#beam)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+      <circle cx="${fork.x}" cy="${fork.y}" r="40" fill="url(#cyanGlow)"/><circle cx="${fork.x}" cy="${fork.y}" r="12" fill="${C.cyan}"/>
+      ${tower}
+      ${block}
+      <ellipse cx="${right.x}" cy="${right.y - 30}" rx="120" ry="34" fill="${C.cyan}" opacity="0.22" filter="url(#blur20)"/>
+      ${sphere({ cx: right.x, cy: right.y - 170, r: 130, n: 110, seed: 73, hot: 0.22 }).svg}
+      ${particles({ seed: 39, count: 50, x0: 900, x1: 1500, y0: 80, y1: 700, toward: { x: right.x, y: right.y - 170 }, maxR: 2.2 })}
+      ${pill(left.x - 330, 170, 'CMS', { size: 34 })}
+      ${pill(right.x + 150, 170, '___', { size: 34, active: true }).replace('___', '&lt;/&gt;')}`;
+  },
+
   /** AI automation: messy inputs flow through an AI core and come out as approved, sorted work. */
   'ai-automation-smes': () => {
     const core = { x: 800, y: 470 };
