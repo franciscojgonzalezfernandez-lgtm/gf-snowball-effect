@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { contact } from '../src/i18n/contact';
@@ -99,6 +100,7 @@ test.describe('contact metadata', () => {
 for (const locale of locales) {
   test(`${pathFor('contact', locale)} has no WCAG A/AA violations`, async ({ page }) => {
     await page.goto(pathFor('contact', locale));
+    await settleReveals(page);
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.length} node(s) — ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
   });

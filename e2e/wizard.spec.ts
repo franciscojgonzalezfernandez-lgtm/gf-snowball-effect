@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
@@ -178,6 +179,7 @@ test.describe('project wizard', () => {
 
   test('has no WCAG A/AA violations across steps', async ({ page }) => {
     const scan = async () => {
+      await settleReveals(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

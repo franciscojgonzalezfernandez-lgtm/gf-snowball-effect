@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
@@ -115,6 +116,7 @@ test.describe('mobile menu', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     // Let the entrance transition finish so contrast is measured at rest.
     await page.waitForTimeout(800);
+    await settleReveals(page);
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
