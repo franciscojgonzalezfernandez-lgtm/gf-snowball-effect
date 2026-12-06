@@ -86,6 +86,19 @@ test('every stack tool shows a logo or monogram', async ({ page }) => {
   }
 });
 
+test('stack logos keep 3:1 contrast against the light card surface', async ({ page }) => {
+  await page.goto(pathFor('about', 'en'));
+  const fills = await page.locator('[data-tool] > svg').evaluateAll((svgs) =>
+    svgs.map((s) => (s.getAttribute('fill') ?? s.querySelector('rect')!.getAttribute('fill'))!),
+  );
+  const lum = (hex: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const surface = lum('#f4f6f9');
+  for (const f of fills) expect((surface + 0.05) / (lum(f) + 0.05), f).toBeGreaterThanOrEqual(3);
+});
+
 test('about page has AboutPage + Person schema linked to the organization', async ({ page }) => {
   await page.goto(pathFor('about', 'en'));
   const graphs = await jsonLd(page);

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import { ui } from '../../i18n/ui';
 import { about, certifications, founderProfiles, schools, stackGroups, type ProfileKey, type StackGroup, type Tool } from '../../i18n/about';
-import { brandColor, stackIcons } from '../../lib/stack-icons';
+import { brandColor, monoText, stackIcons } from '../../lib/stack-icons';
 import ServiceCta from '../services/ServiceCta.astro';
 import founderHero from '../../assets/about/founder-hero.jpg';
 import founderPortrait from '../../assets/about/founder-portrait.jpg';
@@ -235,7 +235,7 @@ const external = { target: '_blank', rel: 'noopener me' } as const;
                           font-family="ui-monospace, monospace"
                           font-weight="700"
                           font-size={tool.mono!.length > 2 ? 8 : 11}
-                          fill="#050f24"
+                          fill={monoText(color)}
                         >
                           {tool.mono}
                         </text>
