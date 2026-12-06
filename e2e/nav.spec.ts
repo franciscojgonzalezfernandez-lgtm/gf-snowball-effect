@@ -16,6 +16,23 @@ test.describe('desktop navigation', () => {
     for (const k of navKeys) await expect(nav.getByRole('link', { name: t.nav[k] })).toBeVisible();
     await expect(page.getByRole('button', { name: t.menu.open })).toBeHidden();
   });
+
+  // Tablet widths where the inline nav first appears: the longest labels (es/de) must still fit.
+  test('header nav fits at tablet widths in every language', async ({ page }) => {
+    for (const width of [768, 820, 1023]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const locale of locales) {
+        for (const key of ['home', 'blog'] as const) {
+          await page.goto(pathFor(key, locale));
+          const where = `${locale} ${key} @${width}px`;
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          expect(overflow, `${where}: page scrolls sideways`).toBeLessThanOrEqual(0);
+          const switcher = (await page.getByRole('list', { name: ui[locale].languageSwitcher }).boundingBox())!;
+          expect(switcher.x + switcher.width, `${where}: language switcher off-screen`).toBeLessThanOrEqual(width);
+        }
+      }
+    }
+  });
 });
 
 test.describe('mobile menu', () => {
