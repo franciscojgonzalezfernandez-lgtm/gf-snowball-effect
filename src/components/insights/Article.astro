@@ -11,6 +11,7 @@ import { servicesShared } from '../../i18n/services';
 import { ui } from '../../i18n/ui';
 import { formatDate, isoDate, readingMinutes, type Post } from '../../lib/insights';
 import { site } from '../../site';
+import Comments from '../../islands/Comments';
 import ServiceCta from '../services/ServiceCta.astro';
 import PostCard from './PostCard.astro';
 import Toc from './Toc.astro';
@@ -218,6 +219,15 @@ const prose = (await Astro.slots.render('default')).replaceAll('<table>', '<tabl
         </a>
       </div>
     </section>
+
+    <Comments
+      client:visible
+      postKey={d.key}
+      locale={locale}
+      privacyHref={pathFor('privacy', locale)}
+      supabaseUrl={import.meta.env.PUBLIC_SUPABASE_URL}
+      supabaseKey={import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY}
+    />
   </article>
 
   {

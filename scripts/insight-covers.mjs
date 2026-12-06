@@ -331,6 +331,52 @@ const covers = {
       ${pill(px + pw - 150, py - 40, 'VS', { size: 36, active: true })}
       ${particles({ seed: 39, count: 50, x0: 80, x1: 760, y0: 120, y1: 840, toward: { x: 420, y: 480 }, maxR: 2.2 })}`;
   },
+  /** AI governance hot take: the brand sphere takes the central seat of an empty parliament, a balance hangs above. */
+  'should-ai-govern': () => {
+    const c = { x: 800, y: 560 };
+    const rand = rng(53);
+    const rows = [190, 270, 350, 430];
+    const seats = rows
+      .map((r, ri) => {
+        const n = 9 + ri * 4;
+        return Array.from({ length: n }, (_, i) => {
+          const a = Math.PI + (Math.PI * (i + 0.5)) / n;
+          const x = c.x + Math.cos(a) * r * 1.55;
+          const y = c.y + Math.sin(a) * r;
+          const lit = rand() < 0.18;
+          return `<rect x="${(x - 16).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="32" height="22" rx="7" fill="${lit ? C.cyan : '#0e2350'}" fill-opacity="${lit ? 0.8 : 1}" stroke="url(#glassStroke)" stroke-width="1.5"/>`;
+        }).join('');
+      })
+      .join('');
+    const arcs = rows
+      .map((r) => `<path d="M${c.x - r * 1.55},${c.y} A ${r * 1.55} ${r} 0 0 1 ${c.x + r * 1.55},${c.y}" fill="none" stroke="#8fa3c4" stroke-opacity="0.12" stroke-width="2"/>`)
+      .join('');
+    const by = 120;
+    const scale = `<g>
+      <line x1="${c.x}" y1="${by - 30}" x2="${c.x}" y2="${by + 10}" stroke="${C.cyan}" stroke-width="3"/>
+      <line x1="${c.x - 190}" y1="${by + 10}" x2="${c.x + 190}" y2="${by + 10}" stroke="${C.cyan}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${c.x}" cy="${by + 10}" r="9" fill="${C.cyan}"/>
+      ${[-1, 1]
+        .map(
+          (s) => `<line x1="${c.x + s * 190}" y1="${by + 10}" x2="${c.x + s * 150}" y2="${by + 80}" stroke="${C.muted}" stroke-width="2"/>
+      <line x1="${c.x + s * 190}" y1="${by + 10}" x2="${c.x + s * 230}" y2="${by + 80}" stroke="${C.muted}" stroke-width="2"/>
+      <path d="M${c.x + s * 190 - 52},${by + 80} a52,22 0 0 0 104,0 z" fill="url(#glass)" stroke="url(#glassStroke)" stroke-width="2"/>`,
+        )
+        .join('')}
+      <circle cx="${c.x - 190}" cy="${by + 70}" r="12" fill="${C.ink}" opacity="0.8"/>
+      <path d="M${c.x + 178},${by + 76} l12 -22 l12 22 z" fill="${C.cyan}" opacity="0.9"/>
+    </g>`;
+    return `${background(51)}
+      ${arcs}${seats}
+      <ellipse cx="${c.x}" cy="${c.y + 150}" rx="380" ry="46" fill="${C.blue}" opacity="0.12" filter="url(#blur20)"/>
+      <rect x="${c.x - 170}" y="${c.y + 70}" width="340" height="70" rx="20" fill="url(#glass)" stroke="url(#glassStroke)" stroke-width="2"/>
+      ${bars(c.x - 120, c.y + 98, [240], { h: 12, color: C.ink, opacity: 0.45 })}
+      <circle cx="${c.x}" cy="${c.y - 60}" r="200" fill="url(#sphereGlow)"/>
+      ${sphere({ cx: c.x, cy: c.y - 60, r: 120, n: 120, seed: 57, hot: 0.3 }).svg}
+      <circle cx="${c.x}" cy="${c.y - 60}" r="46" fill="url(#cyanGlow)" opacity="0.55"/>
+      ${scale}
+      ${particles({ seed: 59, count: 60, x0: 200, x1: 1400, y0: 60, y1: 800, toward: { x: c.x, y: c.y - 60 }, maxR: 2.2 })}`;
+  },
 };
 
 const only = process.argv.slice(2);

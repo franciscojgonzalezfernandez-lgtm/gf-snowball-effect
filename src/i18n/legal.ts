@@ -74,7 +74,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'When you open a page, our hosting provider Vercel processes technical data that every browser sends: IP address, date and time, the page requested, referrer and browser type. We need it to deliver the site and to protect it against abuse (legitimate interest). Our project-request endpoint keeps your IP address in memory for at most 10 minutes to limit spam; it is never stored.',
             'We measure visits with Vercel Web Analytics. It sets no cookies, does not follow you across websites and only shows us aggregated numbers such as page views and countries. Visitors are counted with a hash that is reset every day.',
-            'This website sets no cookies. Fonts are served from our own domain, and no third-party scripts, ads or social media plugins are loaded.',
+            'This website sets no cookies. Fonts are served from our own domain, and no ads or social media plugins are loaded. The only third-party service is the comment section on blog articles, described below.',
           ],
         },
         {
@@ -94,6 +94,15 @@ export const legal: Record<Locale, LegalCopy> = {
           ],
         },
         {
+          id: 'comments',
+          title: 'Blog comments',
+          body: [
+            'Reading the discussion under a blog article needs no account. To comment, reply or like, you sign in with Google, LinkedIn, GitHub or a one-time link sent to your email address. We then receive your email address, your name and, if the provider has one, your profile picture. Your name, picture, comments, likes and their dates are shown publicly; your email address never is.',
+            'We use this data to run the discussion, prevent abuse (for example by limiting how often you can post) and moderate it, based on your consent when you sign in. While you are signed in, your session is kept in your browser (local storage), not in a cookie. Your profile picture is loaded from the sign-in provider.',
+            'You can edit and delete your comments at any time. We delete your account and everything you posted on request, and accounts with no activity for 24 months. We may hide comments that break the law or attack people.',
+          ],
+        },
+        {
           id: 'processors',
           title: 'Service providers',
           body: [
@@ -102,6 +111,7 @@ export const legal: Record<Locale, LegalCopy> = {
           list: [
             'Vercel Inc., USA: hosting and cookieless analytics, EU and USA.',
             'Resend (Plus Five Five, Inc.), USA: sending and receiving email, processed in the EU (Ireland).',
+            'Supabase, Inc., USA: sign-in and storage of blog comments, processed in the EU (Frankfurt, Germany).',
             'Google LLC / Google Ireland Ltd.: our mailbox (Gmail), EU and USA.',
           ],
         },
@@ -195,7 +205,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'Beim Aufruf einer Seite verarbeitet unser Hosting-Anbieter Vercel technische Daten, die jeder Browser sendet: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer und Browsertyp. Wir brauchen sie, um die Website auszuliefern und vor Missbrauch zu schützen (berechtigtes Interesse). Unser Endpunkt für Projektanfragen hält deine IP-Adresse höchstens 10 Minuten im Arbeitsspeicher, um Spam zu begrenzen; gespeichert wird sie nicht.',
             'Besuche messen wir mit Vercel Web Analytics. Es setzt keine Cookies, verfolgt dich nicht über andere Websites und zeigt uns nur zusammengefasste Zahlen wie Seitenaufrufe und Länder. Besucher werden über einen Hash gezählt, der täglich zurückgesetzt wird.',
-            'Diese Website setzt keine Cookies. Schriften werden von unserer eigenen Domain geladen; es gibt keine Skripte von Drittanbietern, keine Werbung und keine Social-Media-Plugins.',
+            'Diese Website setzt keine Cookies. Schriften werden von unserer eigenen Domain geladen; es gibt keine Werbung und keine Social-Media-Plugins. Einziger Drittdienst ist der Kommentarbereich der Blogartikel, siehe unten.',
           ],
         },
         {
@@ -215,12 +225,22 @@ export const legal: Record<Locale, LegalCopy> = {
           ],
         },
         {
+          id: 'comments',
+          title: 'Kommentare im Blog',
+          body: [
+            'Die Diskussion unter einem Blogartikel kannst du ohne Konto lesen. Zum Kommentieren, Antworten oder Liken meldest du dich mit Google, LinkedIn, GitHub oder einem Einmal-Link an deine E-Mail-Adresse an. Wir erhalten dann deine E-Mail-Adresse, deinen Namen und, falls vorhanden, dein Profilbild. Name, Bild, Kommentare, Likes und deren Datum sind öffentlich sichtbar, deine E-Mail-Adresse nie.',
+            'Wir nutzen diese Daten, um die Diskussion zu betreiben, Missbrauch zu verhindern (etwa indem wir begrenzen, wie oft du posten kannst) und sie zu moderieren, gestützt auf deine Einwilligung bei der Anmeldung. Solange du angemeldet bist, wird deine Sitzung in deinem Browser (Local Storage) gespeichert, nicht in einem Cookie. Dein Profilbild wird vom Anmeldedienst geladen.',
+            'Du kannst deine Kommentare jederzeit bearbeiten und löschen. Auf Wunsch löschen wir dein Konto und alles, was du gepostet hast, ebenso Konten ohne Aktivität während 24 Monaten. Kommentare, die gegen das Gesetz verstossen oder Personen angreifen, können wir ausblenden.',
+          ],
+        },
+        {
           id: 'processors',
           title: 'Dienstleister',
           body: ['Diese Anbieter bearbeiten Daten in unserem Auftrag auf Basis eines Auftragsverarbeitungsvertrags:'],
           list: [
             'Vercel Inc., USA: Hosting und cookieloses Analytics, EU und USA.',
             'Resend (Plus Five Five, Inc.), USA: Versand und Empfang von E-Mails, verarbeitet in der EU (Irland).',
+            'Supabase, Inc., USA: Anmeldung und Speicherung der Blogkommentare, verarbeitet in der EU (Frankfurt, Deutschland).',
             'Google LLC / Google Ireland Ltd.: unser Postfach (Gmail), EU und USA.',
           ],
         },
@@ -314,7 +334,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'Al abrir una página, nuestro proveedor de alojamiento Vercel trata los datos técnicos que envía cualquier navegador: dirección IP, fecha y hora, página solicitada, página de origen y tipo de navegador. Los necesitamos para servir el sitio y protegerlo frente a abusos (interés legítimo). Nuestro punto de entrada de solicitudes guarda tu dirección IP en memoria como máximo 10 minutos para limitar el spam; nunca se almacena.',
             'Medimos las visitas con Vercel Web Analytics. No usa cookies, no te sigue por otras webs y solo nos muestra cifras agregadas, como páginas vistas y países. Los visitantes se cuentan con un hash que se reinicia cada día.',
-            'Este sitio no usa cookies. Las fuentes se sirven desde nuestro propio dominio y no se cargan scripts de terceros, anuncios ni plugins de redes sociales.',
+            'Este sitio no usa cookies. Las fuentes se sirven desde nuestro propio dominio y no se cargan anuncios ni plugins de redes sociales. El único servicio de terceros es la sección de comentarios de los artículos del blog, descrita más abajo.',
           ],
         },
         {
@@ -334,12 +354,22 @@ export const legal: Record<Locale, LegalCopy> = {
           ],
         },
         {
+          id: 'comments',
+          title: 'Comentarios del blog',
+          body: [
+            'Leer el debate bajo un artículo del blog no requiere cuenta. Para comentar, responder o dar me gusta, inicias sesión con Google, LinkedIn, GitHub o un enlace de un solo uso enviado a tu correo. Entonces recibimos tu correo electrónico, tu nombre y, si el proveedor la tiene, tu foto de perfil. Tu nombre, tu foto, tus comentarios, tus me gusta y sus fechas se muestran públicamente; tu correo, nunca.',
+            'Usamos estos datos para gestionar el debate, evitar abusos (por ejemplo, limitando cuántas veces puedes publicar) y moderarlo, con base en tu consentimiento al iniciar sesión. Mientras tienes la sesión iniciada, se guarda en tu navegador (almacenamiento local), no en una cookie. Tu foto de perfil se carga desde el proveedor de inicio de sesión.',
+            'Puedes editar y eliminar tus comentarios cuando quieras. Eliminamos tu cuenta y todo lo que hayas publicado si lo pides, y también las cuentas sin actividad durante 24 meses. Podemos ocultar comentarios que incumplan la ley o ataquen a personas.',
+          ],
+        },
+        {
           id: 'processors',
           title: 'Proveedores de servicios',
           body: ['Estos proveedores tratan datos en nuestro nombre con un contrato de encargo de tratamiento:'],
           list: [
             'Vercel Inc., EE. UU.: alojamiento y analítica sin cookies, UE y EE. UU.',
             'Resend (Plus Five Five, Inc.), EE. UU.: envío y recepción de correo, tratado en la UE (Irlanda).',
+            'Supabase, Inc., EE. UU.: inicio de sesión y almacenamiento de los comentarios del blog, tratado en la UE (Fráncfort, Alemania).',
             'Google LLC / Google Ireland Ltd.: nuestro buzón (Gmail), UE y EE. UU.',
           ],
         },
