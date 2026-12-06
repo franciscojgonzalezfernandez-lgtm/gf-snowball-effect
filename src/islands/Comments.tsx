@@ -6,7 +6,7 @@ import { localeMeta, type Locale } from '../i18n/config';
 /**
  * Blog discussion: comments, one level of replies and likes, stored in Supabase.
  * The page stays static; this island talks to Supabase with the publishable key and the
- * signed-in user's JWT. Who may post, edit, delete or like is enforced by RLS in the
+ * signed-in user's JWT. Who may post, delete or like is enforced by RLS in the
  * database (supabase/migrations), never here.
  */
 
@@ -100,7 +100,6 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
 function Composer({
   t,
   placeholder,
-  initial = '',
   submitLabel,
   busy,
   onSubmit,
@@ -110,7 +109,6 @@ function Composer({
 }: {
   t: CommentsCopy;
   placeholder: string;
-  initial?: string;
   submitLabel: string;
   busy: boolean;
   onSubmit: (body: string) => Promise<boolean>;
@@ -118,7 +116,7 @@ function Composer({
   autoFocus?: boolean;
   id: string;
 }) {
-  const [body, setBody] = useState(initial);
+  const [body, setBody] = useState('');
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (autoFocus) ref.current?.focus();
@@ -173,7 +171,6 @@ export default function Comments({ postKey, locale, privacyHref, supabaseUrl, su
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [replyTo, setReplyTo] = useState<string | null>(null);
-  const [editing, setEditing] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [emailSent, setEmailSent] = useState('');
@@ -312,7 +309,6 @@ export default function Comments({ postKey, locale, privacyHref, supabaseUrl, su
             <time class="text-dim" dateTime={row.created_at} title={new Date(row.created_at).toLocaleString(localeMeta[locale].htmlLang)}>
               {relativeTime(t, row.created_at)}
             </time>
-            {row.updated_at && <span class="text-dim">· {t.edited}</span>}
             {row.locale && row.locale !== locale && (
               <span class="rounded-full border border-line px-2 text-xs text-dim" title={`${t.writtenIn} ${localeMeta[row.locale].label}`}>
                 {localeMeta[row.locale].short}
@@ -320,29 +316,9 @@ export default function Comments({ postKey, locale, privacyHref, supabaseUrl, su
             )}
           </p>
           {row.hidden && <p class="mt-1 text-sm text-dim">{t.hiddenNote}</p>}
-          {editing === row.id ? (
-            <div class="mt-2">
-              <Composer
-                t={t}
-                id={`edit-${row.id}`}
-                placeholder={t.placeholder}
-                initial={row.body}
-                submitLabel={t.save}
-                busy={busy}
-                autoFocus
-                onCancel={() => setEditing(null)}
-                onSubmit={async (body) => {
-                  const ok = await run(() => sb!.from('comments').update({ body }).eq('id', row.id));
-                  if (ok) setEditing(null);
-                  return ok;
-                }}
-              />
-            </div>
-          ) : (
-            <p class="mt-1 text-pretty break-words whitespace-pre-line text-ink" data-comment-body>
-              {row.body}
-            </p>
-          )}
+          <p class="mt-1 text-pretty break-words whitespace-pre-line text-ink" data-comment-body>
+            {row.body}
+          </p>
           <div class="-ml-3 mt-1 flex flex-wrap items-center">
             <button
               type="button"
@@ -369,11 +345,6 @@ export default function Comments({ postKey, locale, privacyHref, supabaseUrl, su
               <a href="#discussion-signin" class={btn}>
                 {t.signInToReply}
               </a>
-            )}
-            {mine && editing !== row.id && (
-              <button type="button" class={btn} onClick={() => setEditing(row.id)} data-edit>
-                {t.edit}
-              </button>
             )}
             {(mine || isAdmin) &&
               (confirming === row.id ? (

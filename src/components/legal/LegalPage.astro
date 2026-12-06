@@ -28,7 +28,7 @@ const parts = (text: string) => text.split('{email}');
   <p class="text-sm font-medium text-accent">
     {l.updatedLabel} <time datetime={legalUpdated} data-updated>{updated}</time>
   </p>
-  <h1 class="mt-4 font-display text-4xl font-semibold text-balance sm:text-6xl">{ui[locale].pages[page].heading}</h1>
+  <h1 class="mt-4 font-display text-4xl font-semibold text-balance break-words hyphens-auto sm:text-6xl">{ui[locale].pages[page].heading}</h1>
   <p class="mt-6 text-lg text-pretty text-muted" data-intro>{intro}</p>
 
   {

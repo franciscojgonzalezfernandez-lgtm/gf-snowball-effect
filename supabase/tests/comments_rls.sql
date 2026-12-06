@@ -38,9 +38,7 @@ insert into public.comments (post_key, body, parent_id)
   select 'rls-test', 'Reply', id from public.comments where post_key = 'rls-test' and parent_id is null;
 insert into public.comment_likes (comment_id)
   select id from public.comments where post_key = 'rls-test' and parent_id is null;
-update public.comments set body = 'hacked' where user_id = '00000000-0000-4000-8000-00000000000a';
 do $$ begin
-  assert (select body from public.comments where post_key = 'rls-test' and parent_id is null) = 'First!', 'cannot edit others';
   begin
     perform public.delete_comment((select id from public.comments where post_key = 'rls-test' and parent_id is null));
     raise exception 'delete of others should fail';
@@ -48,7 +46,7 @@ do $$ begin
   end;
   begin
     update public.comments set hidden = true where user_id = auth.uid();
-    raise exception 'hidden column should not be writable';
+    raise exception 'comments should not be updatable';
   exception when insufficient_privilege then null;
   end;
   begin
@@ -78,13 +76,18 @@ do $$ begin
   end;
 end $$;
 
--- Ana edits and deletes her comment: it has replies, so it becomes a placeholder.
+-- Nobody can edit, not even their own comment.
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-00000000000a","role":"authenticated"}', true);
-update public.comments set body = 'Edited' where user_id = auth.uid();
 do $$ begin
-  assert (select updated_at is not null from public.comments where body = 'Edited'), 'edit stamps updated_at';
+  begin
+    update public.comments set body = 'Edited' where user_id = auth.uid();
+    raise exception 'editing own comment should fail';
+  exception when insufficient_privilege then null;
+  end;
 end $$;
-select public.delete_comment((select id from public.comments where body = 'Edited'));
+
+-- Ana deletes her comment: it has replies, so it becomes a placeholder.
+select public.delete_comment((select id from public.comments where body = 'First!'));
 do $$ begin
   assert (select count(*) from public.comments where post_key = 'rls-test') = 6, 'replies kept';
   assert (select deleted from public.get_comments('rls-test') where parent_id is null and author_name is null limit 1), 'placeholder';
@@ -93,11 +96,23 @@ do $$ begin
   ), 'likes of deleted comment removed';
 end $$;
 
+-- An admin (Ana, promoted) deletes Ben's comment without replies: it is removed.
+reset role;
+update public.profiles set is_admin = true where id = '00000000-0000-4000-8000-00000000000a';
+set local role authenticated;
+select public.delete_comment((select id from public.comments where body = '5'));
+do $$ begin
+  assert not exists (select 1 from public.comments where body = '5'), 'admin deletes others';
+end $$;
+reset role;
+update public.profiles set is_admin = false where id = '00000000-0000-4000-8000-00000000000a';
+set local role authenticated;
+
 -- Thread read as anon: like counts and author names.
 set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true);
 do $$ begin
-  assert (select count(*) from public.get_comments('rls-test')) = 6, 'anon reads thread';
+  assert (select count(*) from public.get_comments('rls-test')) = 5, 'anon reads thread';
   assert not exists (select 1 from public.get_comments('rls-test') where liked), 'anon liked nothing';
 end $$;
 

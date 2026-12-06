@@ -31,11 +31,8 @@ export type CommentsCopy = {
   posting: string;
   reply: string;
   cancel: string;
-  edit: string;
-  save: string;
   delete: string;
   confirmDelete: string;
-  edited: string;
   deleted: string;
   hiddenNote: string;
   hide: string;
@@ -80,11 +77,8 @@ export const comments: Record<Locale, CommentsCopy> = {
     posting: 'Posting…',
     reply: 'Reply',
     cancel: 'Cancel',
-    edit: 'Edit',
-    save: 'Save',
     delete: 'Delete',
     confirmDelete: 'Delete this comment?',
-    edited: 'edited',
     deleted: 'This comment was deleted.',
     hiddenNote: 'Hidden by a moderator. Only you can see it.',
     hide: 'Hide',
@@ -132,11 +126,8 @@ export const comments: Record<Locale, CommentsCopy> = {
     posting: 'Wird gesendet…',
     reply: 'Antworten',
     cancel: 'Abbrechen',
-    edit: 'Bearbeiten',
-    save: 'Speichern',
     delete: 'Löschen',
     confirmDelete: 'Diesen Kommentar löschen?',
-    edited: 'bearbeitet',
     deleted: 'Dieser Kommentar wurde gelöscht.',
     hiddenNote: 'Von der Moderation ausgeblendet. Nur du siehst ihn.',
     hide: 'Ausblenden',
@@ -184,11 +175,8 @@ export const comments: Record<Locale, CommentsCopy> = {
     posting: 'Publicando…',
     reply: 'Responder',
     cancel: 'Cancelar',
-    edit: 'Editar',
-    save: 'Guardar',
     delete: 'Eliminar',
     confirmDelete: '¿Eliminar este comentario?',
-    edited: 'editado',
     deleted: 'Este comentario se ha eliminado.',
     hiddenNote: 'Ocultado por moderación. Solo tú lo ves.',
     hide: 'Ocultar',
