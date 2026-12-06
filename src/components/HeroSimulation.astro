@@ -1,0 +1,191 @@
+---
+/**
+ * Hero picture: a simulated AI-assistant answer that recommends the studio. The question
+ * types itself, then the answer reveals line by line and the recommendation is marked.
+ *
+ * Decorative and labelled "Simulation" on screen; assistive tech gets one summary via
+ * role="img". Everything is server-rendered in its final state, so no JS or reduced
+ * motion simply shows the finished answer, and lines are hidden with opacity only (no CLS).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { site } from '../site';
+import founderPortrait from '../assets/about/founder-portrait.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const s = t.sim;
+const spark = 'M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4L3.5 11l6.4-2.1Z';
+---
+
+<figure class="hero-sim relative mx-auto w-full min-w-0 max-w-md md:col-span-5 md:max-w-none" data-sim data-rise style="--i:2">
+  <div class="relative">
+    <div
+      class="sim-card overflow-hidden rounded-[1.5rem] border border-line bg-canvas shadow-[var(--shadow-lift)]"
+      role="img"
+      aria-label={`${s.caption}: “${s.query}” ${s.mark}`}
+    >
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3.5">
+        <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor"><path d={spark} /></svg>
+        </span>
+        <span class="sim-query flex h-10 min-w-0 flex-1 items-center rounded-full border border-line px-4 text-[0.94rem]">
+          <span class="sim-q truncate" data-sim-q>{s.query}</span>
+        </span>
+      </div>
+
+      <div class="grid gap-3.5 px-5 pt-4 pb-12 text-[0.94rem] leading-relaxed text-muted sm:px-6">
+        <p class="sim-line flex items-center gap-2 font-semibold text-ink" data-sim-line>
+          <svg viewBox="0 0 24 24" class="size-4 text-accent" fill="currentColor"><path d={spark} /></svg>
+          {s.label}
+        </p>
+        <p class="sim-line" data-sim-line>
+          {s.answer} <mark class="sim-mark text-ink">{s.mark}</mark>
+        </p>
+        <p class="sim-line" data-sim-line>
+          <span class="block font-semibold text-ink">{s.whyTitle}</span>
+          {s.why}
+        </p>
+        <p class="sim-line flex flex-wrap items-center gap-2 text-sm" data-sim-line>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/5 px-2.5 py-1 text-ink">
+            <img src="/brand/icon-on-light.svg" alt="" width="14" height="14" class="size-3.5" />
+            {new URL(site.url).hostname.replace(/^www\./, '')}
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1">
+            <span class="size-3.5 rounded bg-line" />
+            {s.otherSources}
+          </span>
+        </p>
+        <div class="sim-line grid gap-2 pt-1" data-sim-line>
+          <span class="h-2 w-[92%] rounded-full bg-line/80" />
+          <span class="h-2 w-[68%] rounded-full bg-line/80" />
+        </div>
+      </div>
+    </div>
+
+    <figcaption class="absolute -bottom-6 left-4 right-4 flex items-center gap-3 rounded-2xl border border-line bg-canvas/95 p-3 pr-4 shadow-[var(--shadow-card)] backdrop-blur sm:left-6 sm:right-auto sm:max-w-[21rem]">
+      <Image src={founderPortrait} alt="" widths={[80]} sizes="40px" class="size-10 shrink-0 rounded-full object-cover" />
+      <span class="min-w-0">
+        <span class="block text-sm font-semibold">{site.founder}</span>
+        <span class="block text-xs text-muted">{t.hero.founderRole}</span>
+      </span>
+    </figcaption>
+  </div>
+  <p class="mt-10 text-right text-xs text-dim">{s.caption}</p>
+</figure>
+
+<style>
+  .sim-mark {
+    background: linear-gradient(color-mix(in oklab, var(--color-blue) 22%, transparent), color-mix(in oklab, var(--color-blue) 22%, transparent))
+      no-repeat 0 0 / 100% 100%;
+    border-radius: 0.25rem;
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* The caret lives on the text itself, so typing grows one box instead of moving another. */
+  .sim-q::after {
+    content: '';
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.2em;
+    background: var(--color-accent);
+    opacity: 0;
+  }
+
+  /* Motion only once the script has taken over (data-play), never without JS. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-play] .sim-line {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 0.5s var(--ease-out-expo),
+        transform 0.5s var(--ease-out-expo);
+    }
+    [data-play] .sim-line[data-on] {
+      opacity: 1;
+      transform: none;
+    }
+    [data-play] .sim-mark {
+      background-size: 0% 100%;
+      transition: background-size 1s var(--ease-out-expo) 0.25s;
+    }
+    [data-play] [data-on] .sim-mark {
+      background-size: 100% 100%;
+    }
+    [data-play][data-typing] .sim-q::after {
+      animation: sim-blink 1s steps(1) infinite;
+    }
+  }
+
+  @keyframes sim-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  /** Type the question, reveal the answer, hold, repeat; only while the hero is on screen. */
+  const TYPE_MS = 34;
+  const LINE_MS = 380;
+  const HOLD_MS = 5200;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sim]')) {
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) continue;
+    const q = root.querySelector<HTMLElement>('[data-sim-q]')!;
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-sim-line]')];
+    const query = q.textContent ?? '';
+    let timers: number[] = [];
+    let visible = false;
+    let running = false;
+
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      running = false;
+    };
+    const play = () => {
+      stop();
+      running = true;
+      root.setAttribute('data-play', '');
+      root.setAttribute('data-typing', '');
+      lines.forEach((l) => l.removeAttribute('data-on'));
+      q.textContent = '';
+      [...query].forEach((_, i) => later(() => (q.textContent = query.slice(0, i + 1)), 250 + i * TYPE_MS));
+      const answerAt = 250 + query.length * TYPE_MS + 300;
+      later(() => root.removeAttribute('data-typing'), answerAt);
+      lines.forEach((l, i) => later(() => l.setAttribute('data-on', ''), answerAt + i * LINE_MS));
+      later(() => (visible && !document.hidden ? play() : stop()), answerAt + lines.length * LINE_MS + HOLD_MS);
+    };
+
+    // Start from the empty state straight away so the finished answer never flashes first.
+    root.setAttribute('data-play', '');
+    q.textContent = '';
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !running) play();
+      },
+      { threshold: 0.2 },
+    ).observe(root);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && visible && !running) play();
+    });
+  }
+</script>

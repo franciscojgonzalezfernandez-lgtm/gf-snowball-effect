@@ -108,7 +108,11 @@ async function expectNoCardOverText(page: Page) {
         const a = card.getBoundingClientRect();
         for (const t of texts) {
           const b = t.getBoundingClientRect();
-          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+          // Only what is on screen can be covered: a scaled card may poke past the viewport
+          // edge over text that has already scrolled out of view.
+          const top = Math.max(a.top, b.top, 0);
+          const bottom = Math.min(a.bottom, b.bottom, window.innerHeight);
+          if (a.left < b.right && b.left < a.right && top < bottom) {
             found.push(`${card.dataset.storyVisual} (opacity ${opacity.toFixed(2)}) over <${t.tagName.toLowerCase()}> "${t.textContent!.trim().slice(0, 30)}"`);
           }
         }

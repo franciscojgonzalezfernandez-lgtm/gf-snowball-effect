@@ -1,11 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/config';
 import { pathFor } from '../i18n/routes';
 import { ui } from '../i18n/ui';
-import { about } from '../i18n/about';
-import { site } from '../site';
-import founderHero from '../assets/about/founder-hero.jpg';
+import HeroSimulation from './HeroSimulation.astro';
 
 interface Props {
   locale: Locale;
@@ -13,7 +10,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale];
-const a = about[locale];
 /** One stroke icon per fact: place, languages, price. */
 const icons = [
   'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
@@ -63,27 +59,7 @@ const icons = [
       </ul>
     </div>
 
-    <figure class="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none" data-rise style="--i:2">
-      <div class="founder-card relative overflow-hidden rounded-[1.75rem] bg-[#0a1a3a] shadow-[var(--shadow-lift)]">
-        <Image
-          src={founderHero}
-          alt={a.photoAlt.hero}
-          widths={[360, 540, 720, 960]}
-          sizes="(min-width: 768px) 40vw, 90vw"
-          loading="eager"
-          fetchpriority="high"
-          class="aspect-[4/5] w-full object-cover"
-        />
-        <img src="/brand/icon-white.svg" alt="" width="40" height="40" class="absolute top-5 right-5 size-10 opacity-90" aria-hidden="true" />
-      </div>
-      <figcaption class="founder-tag absolute -bottom-6 left-4 right-4 flex items-center gap-3 rounded-2xl border border-line bg-canvas/95 p-4 shadow-[var(--shadow-card)] backdrop-blur sm:left-6 sm:right-auto sm:max-w-[19rem]">
-        <img src="/brand/icon-on-light.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
-        <span>
-          <span class="block text-sm font-semibold">{site.founder}</span>
-          <span class="block text-xs text-muted">{t.hero.founderRole}</span>
-        </span>
-      </figcaption>
-    </figure>
+    <HeroSimulation locale={locale} />
   </div>
 </section>
 
@@ -92,13 +68,5 @@ const icons = [
     transform: translateX(3px);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .founder-card :global(img) {
-      transition: transform 1.2s var(--ease-out-expo);
-    }
-    .founder-card:hover :global(img) {
-      transform: scale(1.025);
-    }
-  }
 
 </style>
