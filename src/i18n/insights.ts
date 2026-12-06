@@ -58,7 +58,7 @@ export const insights: Record<Locale, InsightsCopy> = {
     relatedTitle: 'Keep reading',
     authorTitle: 'About the author',
     authorBio:
-      'Founder of GF Snowball Effect. Full-stack engineer since 2017, seven years at Telefónica as developer, lead engineer and product owner, Master in Digital Marketing. He builds, ranks and automates the sites he writes about.',
+      'Founder of GF Snowball Effect. Full-stack engineer since 2017 with seven years at Telefónica, the last three as tech lead, Scrum Master and architect. Computer engineer with an MBA in digital marketing. He builds, ranks and automates the sites he writes about.',
     authorLink: 'More about Javi',
     rss: 'RSS feed',
     empty: 'No articles in this topic yet.',
@@ -96,7 +96,7 @@ export const insights: Record<Locale, InsightsCopy> = {
     relatedTitle: 'Weiterlesen',
     authorTitle: 'Über den Autor',
     authorBio:
-      'Gründer von GF Snowball Effect. Full-Stack-Entwickler seit 2017, sieben Jahre bei Telefónica als Entwickler, Lead Engineer und Product Owner, Master in Digital Marketing. Er baut, optimiert und automatisiert die Websites, über die er schreibt.',
+      'Gründer von GF Snowball Effect. Full-Stack-Entwickler seit 2017, sieben Jahre bei Telefónica, zuletzt drei Jahre als Tech Lead, Scrum Master und Architekt. Informatikingenieur mit MBA in Digital Marketing. Er baut, optimiert und automatisiert die Websites, über die er schreibt.',
     authorLink: 'Mehr über Javi',
     rss: 'RSS-Feed',
     empty: 'Zu diesem Thema gibt es noch keine Artikel.',
@@ -134,7 +134,7 @@ export const insights: Record<Locale, InsightsCopy> = {
     relatedTitle: 'Sigue leyendo',
     authorTitle: 'Sobre el autor',
     authorBio:
-      'Fundador de GF Snowball Effect. Ingeniero full stack desde 2017, siete años en Telefónica como desarrollador, lead engineer y product owner, y máster en Marketing Digital. Construye, posiciona y automatiza las webs sobre las que escribe.',
+      'Fundador de GF Snowball Effect. Ingeniero full stack desde 2017, con siete años en Telefónica, los tres últimos como tech lead, Scrum Master y arquitecto. Ingeniero informático con un MBA en marketing digital. Construye, posiciona y automatiza las webs sobre las que escribe.',
     authorLink: 'Más sobre Javi',
     rss: 'Feed RSS',
     empty: 'Todavía no hay artículos sobre este tema.',
