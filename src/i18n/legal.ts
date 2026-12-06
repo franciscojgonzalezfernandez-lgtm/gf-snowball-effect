@@ -99,7 +99,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'Reading the discussion under a blog article needs no account. To comment, reply or like, you sign in with Google, LinkedIn, GitHub or a one-time link sent to your email address. We then receive your email address, your name and, if the provider has one, your profile picture. Your name, picture, comments, likes and their dates are shown publicly; your email address never is.',
             'We use this data to run the discussion, prevent abuse (for example by limiting how often you can post) and moderate it, based on your consent when you sign in. While you are signed in, your session is kept in your browser (local storage), not in a cookie. Your profile picture is loaded from the sign-in provider.',
-            'You can edit and delete your comments at any time. We delete your account and everything you posted on request, and accounts with no activity for 24 months. We may hide comments that break the law or attack people.',
+            'You can delete your comments at any time; they cannot be edited once posted. We delete your account and everything you posted on request, and accounts with no activity for 24 months. We may hide or delete comments that break the law or attack people.',
           ],
         },
         {
@@ -230,7 +230,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'Die Diskussion unter einem Blogartikel kannst du ohne Konto lesen. Zum Kommentieren, Antworten oder Liken meldest du dich mit Google, LinkedIn, GitHub oder einem Einmal-Link an deine E-Mail-Adresse an. Wir erhalten dann deine E-Mail-Adresse, deinen Namen und, falls vorhanden, dein Profilbild. Name, Bild, Kommentare, Likes und deren Datum sind öffentlich sichtbar, deine E-Mail-Adresse nie.',
             'Wir nutzen diese Daten, um die Diskussion zu betreiben, Missbrauch zu verhindern (etwa indem wir begrenzen, wie oft du posten kannst) und sie zu moderieren, gestützt auf deine Einwilligung bei der Anmeldung. Solange du angemeldet bist, wird deine Sitzung in deinem Browser (Local Storage) gespeichert, nicht in einem Cookie. Dein Profilbild wird vom Anmeldedienst geladen.',
-            'Du kannst deine Kommentare jederzeit bearbeiten und löschen. Auf Wunsch löschen wir dein Konto und alles, was du gepostet hast, ebenso Konten ohne Aktivität während 24 Monaten. Kommentare, die gegen das Gesetz verstossen oder Personen angreifen, können wir ausblenden.',
+            'Du kannst deine Kommentare jederzeit löschen; bearbeiten lassen sie sich nach dem Veröffentlichen nicht. Auf Wunsch löschen wir dein Konto und alles, was du gepostet hast, ebenso Konten ohne Aktivität während 24 Monaten. Kommentare, die gegen das Gesetz verstossen oder Personen angreifen, können wir ausblenden oder löschen.',
           ],
         },
         {
@@ -359,7 +359,7 @@ export const legal: Record<Locale, LegalCopy> = {
           body: [
             'Leer el debate bajo un artículo del blog no requiere cuenta. Para comentar, responder o dar me gusta, inicias sesión con Google, LinkedIn, GitHub o un enlace de un solo uso enviado a tu correo. Entonces recibimos tu correo electrónico, tu nombre y, si el proveedor la tiene, tu foto de perfil. Tu nombre, tu foto, tus comentarios, tus me gusta y sus fechas se muestran públicamente; tu correo, nunca.',
             'Usamos estos datos para gestionar el debate, evitar abusos (por ejemplo, limitando cuántas veces puedes publicar) y moderarlo, con base en tu consentimiento al iniciar sesión. Mientras tienes la sesión iniciada, se guarda en tu navegador (almacenamiento local), no en una cookie. Tu foto de perfil se carga desde el proveedor de inicio de sesión.',
-            'Puedes editar y eliminar tus comentarios cuando quieras. Eliminamos tu cuenta y todo lo que hayas publicado si lo pides, y también las cuentas sin actividad durante 24 meses. Podemos ocultar comentarios que incumplan la ley o ataquen a personas.',
+            'Puedes eliminar tus comentarios cuando quieras; una vez publicados no se pueden editar. Eliminamos tu cuenta y todo lo que hayas publicado si lo pides, y también las cuentas sin actividad durante 24 meses. Podemos ocultar o eliminar comentarios que incumplan la ley o ataquen a personas.',
           ],
         },
         {

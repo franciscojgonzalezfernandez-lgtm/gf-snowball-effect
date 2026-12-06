@@ -67,7 +67,7 @@ function seed(): Row[] {
 }
 
 /** Mock Supabase REST + Auth with an in-memory thread. Returns the rows and request log. */
-async function mockSupabase(page: Page, opts: { rows?: Row[]; rateLimited?: boolean } = {}) {
+async function mockSupabase(page: Page, opts: { rows?: Row[]; rateLimited?: boolean; admin?: boolean } = {}) {
   const rows = opts.rows ?? seed();
   const calls: { method: string; path: string; body: unknown }[] = [];
   const json = (route: Route, body: unknown, status = 200) =>
@@ -90,7 +90,7 @@ async function mockSupabase(page: Page, opts: { rows?: Row[]; rateLimited?: bool
     }
     return r.fulfill({ status: 204 });
   });
-  await page.route(/\/rest\/v1\/profiles/, (r) => json(r, { is_admin: false }));
+  await page.route(/\/rest\/v1\/profiles/, (r) => json(r, { is_admin: opts.admin ?? false }));
   await page.route(/\/rest\/v1\/comment_likes/, (r) => {
     const method = r.request().method();
     calls.push({ method, path: 'comment_likes', body: method === 'POST' ? r.request().postDataJSON() : r.request().url() });
@@ -193,7 +193,19 @@ test('email sign-in sends a magic link back to the article', async ({ page }) =>
   expect(otp.email).toBe('lectora@example.com');
 });
 
-test('signed-in readers post, reply, like, edit and delete', async ({ page }) => {
+test('an admin can delete and hide anyone\'s comment, but not edit it', async ({ page }) => {
+  const { calls } = await mockSupabase(page, { admin: true });
+  await signIn(page, ES);
+  const d = await openDiscussion(page, ES);
+  const other = d.locator('[data-thread]').first().locator('> article');
+  await expect(d.locator('[data-edit]')).toHaveCount(0);
+  await expect(other.getByRole('button', { name: 'Ocultar' })).toBeVisible();
+  await other.locator('[data-delete]').click();
+  await other.locator('[data-confirm-delete]').click();
+  await expect.poll(() => calls.find((c) => c.path === 'delete_comment')?.body).toBeTruthy();
+});
+
+test('signed-in readers post, reply, like and delete their own', async ({ page }) => {
   const { calls } = await mockSupabase(page);
   await signIn(page, ES);
   const d = await openDiscussion(page, ES);
@@ -229,14 +241,10 @@ test('signed-in readers post, reply, like, edit and delete', async ({ page }) =>
   const reply = calls.filter((c) => c.method === 'POST' && c.path === 'comments')[1]!.body as Record<string, string>;
   expect(reply.parent_id).toBe('c1');
 
-  // Only my comments can be edited or deleted.
-  await expect(other.locator('[data-edit]')).toHaveCount(0);
+  // Nobody can edit; only my own comments can be deleted.
+  await expect(d.locator('[data-edit]')).toHaveCount(0);
   await expect(other.locator('[data-delete]')).toHaveCount(0);
-  await mine.locator('[data-edit]').click();
-  await mine.locator('textarea').fill('La IA debería vigilar el gasto, no gobernar.');
-  await mine.getByRole('button', { name: 'Guardar' }).click();
-  await expect(mine.locator('[data-comment-body]')).toHaveText('La IA debería vigilar el gasto, no gobernar.');
-  await expect(mine).toContainText('editado');
+  await expect(mine.locator('[data-delete]')).toHaveCount(1);
 
   await mine.locator('[data-delete]').click();
   await mine.locator('[data-confirm-delete]').click();
