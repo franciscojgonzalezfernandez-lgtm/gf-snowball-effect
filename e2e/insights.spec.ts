@@ -168,13 +168,16 @@ for (const a of articles) {
     expect(text).not.toMatch(/[—–]/);
     expect(await page.locator('main img:not([alt])').count()).toBe(0);
 
-    // Whole scroll: everything revealed, figures drawn, no sideways scrolling on phones.
+    // Whole scroll: everything revealed, figures drawn, no sideways scrolling at any width. Phones run with
+    // touch emulation; tablet and desktop widths without it (decorative glows once bled past the edge there).
     await scrollThrough(page);
     await expect(page.locator('[data-reveal]:not(.is-visible)')).toHaveCount(0);
     await expect(page.locator('.insight-diagram:not(.is-visible)')).toHaveCount(0);
-    if (isMobile) {
+    const widths = isMobile ? [page.viewportSize()!.width] : [768, 820, 1024, 1180, 1280, 1440];
+    for (const width of widths) {
+      if (!isMobile) await page.setViewportSize({ width, height: 900 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
+      expect(overflow, `page scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
     }
 
     if (isMobile) return; // link checks are viewport-independent
@@ -282,9 +285,7 @@ for (const a of comparisons) {
           labelShown: getComputedStyle(el.querySelector('.options-label')!).display !== 'none',
         };
       });
-      // Whole-page overflow is only asserted on phones: at tablet width without touch emulation the article
-      // header glows already overflow by a few pixels on every article (pre-existing, tracked separately).
-      if (isMobile) expect(layout.pageOverflow, `page scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
+      expect(layout.pageOverflow, `page scrolls sideways at ${width}px`).toBeLessThanOrEqual(0);
       expect(layout.tableOverflow, `table scrolls sideways at ${width}px`).toBeLessThanOrEqual(1);
       expect(layout.left).toBeGreaterThanOrEqual(0);
       expect(layout.right).toBeLessThanOrEqual(width);

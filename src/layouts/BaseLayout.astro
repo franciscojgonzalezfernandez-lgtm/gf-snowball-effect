@@ -162,7 +162,7 @@ const jsonLd = {
         <img src="/brand/icon-small.svg" alt="" width="28" height="28" class="size-7" data-logo-icon />
         GF <span class="text-xs font-normal tracking-[0.3em] uppercase max-[411px]:tracking-[0.12em]">Snowball <span class="text-cyan">Effect</span></span>
       </a>
-      <nav aria-label={t.landmarks.main} class="hidden gap-6 text-sm text-muted md:flex">
+      <nav aria-label={t.landmarks.main} class="hidden gap-4 text-sm text-muted md:flex lg:gap-6">
         {
           navKeys.map((k) => (
             <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? currentToken : undefined}>
