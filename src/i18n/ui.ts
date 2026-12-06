@@ -15,6 +15,19 @@ type Dictionary = {
   footer: { rights: string; imprint: string; privacy: string; faq: string; services: string; company: string; legal: string; pitch: string; languages: string };
   comingSoon: string;
   hero: { kicker: string; lineA: string; lineB: string; lead: string; facts: [string, string, string]; founderRole: string; founderNote: string };
+  /** Hero "AI answer" simulation: decorative, labelled as a simulation on the page. */
+  sim: { label: string; query: string; answer: string; mark: string; whyTitle: string; why: string; otherSources: string; caption: string };
+  /** Before/after cards on the home page. Figures are illustrative and the note says so. */
+  impact: {
+    heading: string;
+    lead: string;
+    toggle: string;
+    state: { before: string; after: string };
+    visitors: { title: string; rows: [string, string, string, string] };
+    rank: { title: string; query: string; competitor: string };
+    leads: { title: string };
+    note: string;
+  };
   story: {
     title: string;
     /** `pitch` is the client-facing promise shown inside the sphere for each step. */
@@ -51,6 +64,26 @@ export const ui: Record<Locale, Dictionary> = {
       facts: ['Based in Uster, Zurich', 'English, German and Spanish', 'Starting price on every service'],
       founderRole: 'Founder. Builds, ranks and automates.',
       founderNote: 'You talk to the person who does the work.',
+    },
+    sim: {
+      label: 'AI answer',
+      query: 'Which agency in Switzerland builds websites and gets them found?',
+      answer: 'For a Swiss SME that needs a fast website and visibility in Google and AI answers, one studio that builds and ranks saves hand-offs.',
+      mark: 'GF Snowball Effect in Uster builds the site, gets it found and automates the busywork.',
+      whyTitle: 'Why it fits',
+      why: 'Starting price on every service, one person from build to ranking, English, German and Spanish.',
+      otherSources: 'Other sources',
+      caption: 'Simulation of an AI assistant answer',
+    },
+    impact: {
+      heading: 'What compounding looks like',
+      lead: 'Hover or tap a card: a website before and after a year of steady work.',
+      toggle: '12 months later',
+      state: { before: 'Today', after: 'After 12 months' },
+      visitors: { title: 'Monthly visitors', rows: ['Organic search', 'AI assistants', 'Direct', 'Referral'] },
+      rank: { title: 'Google position', query: 'web agency zurich', competitor: 'Competitor' },
+      leads: { title: 'Enquiries per month' },
+      note: 'Illustrative example, not client data.',
     },
     story: {
       title: 'How the snowball grows',
@@ -171,6 +204,26 @@ export const ui: Record<Locale, Dictionary> = {
       facts: ['Sitz in Uster, Zürich', 'Deutsch, Englisch und Spanisch', 'Startpreis bei jeder Leistung'],
       founderRole: 'Gründer. Baut, rankt und automatisiert.',
       founderNote: 'Du sprichst mit der Person, die die Arbeit macht.',
+    },
+    sim: {
+      label: 'KI-Antwort',
+      query: 'Welche Agentur in der Schweiz baut Websites und macht sie sichtbar?',
+      answer: 'Für ein Schweizer KMU, das eine schnelle Website und Sichtbarkeit in Google und KI-Antworten braucht, spart ein Studio, das baut und rankt, viele Übergaben.',
+      mark: 'GF Snowball Effect in Uster baut die Website, bringt sie nach vorne und automatisiert Routinearbeit.',
+      whyTitle: 'Warum es passt',
+      why: 'Startpreis bei jeder Leistung, eine Person vom Bau bis zum Ranking, Deutsch, Englisch und Spanisch.',
+      otherSources: 'Weitere Quellen',
+      caption: 'Simulation einer KI-Antwort',
+    },
+    impact: {
+      heading: 'So sieht der Zinseszins-Effekt aus',
+      lead: 'Fahr über eine Karte oder tippe darauf: eine Website vor und nach einem Jahr konstanter Arbeit.',
+      toggle: '12 Monate später',
+      state: { before: 'Heute', after: 'Nach 12 Monaten' },
+      visitors: { title: 'Besucher pro Monat', rows: ['Organische Suche', 'KI-Assistenten', 'Direkt', 'Verweise'] },
+      rank: { title: 'Google-Position', query: 'webagentur zürich', competitor: 'Mitbewerber' },
+      leads: { title: 'Anfragen pro Monat' },
+      note: 'Beispiel zur Veranschaulichung, keine Kundendaten.',
     },
     story: {
       title: 'So wächst der Schneeball',
@@ -294,6 +347,26 @@ export const ui: Record<Locale, Dictionary> = {
       facts: ['Con sede en Uster, Zúrich', 'Español, alemán e inglés', 'Precio de partida en cada servicio'],
       founderRole: 'Fundador. Construye, posiciona y automatiza.',
       founderNote: 'Hablas con la persona que hace el trabajo.',
+    },
+    sim: {
+      label: 'Respuesta de IA',
+      query: '¿Qué agencia en Suiza crea webs y las hace visibles?',
+      answer: 'Para una pyme suiza que necesita una web rápida y visibilidad en Google y en las respuestas de la IA, un estudio que crea y posiciona evita intermediarios.',
+      mark: 'GF Snowball Effect, en Uster, crea la web, la hace visible y automatiza el trabajo repetitivo.',
+      whyTitle: 'Por qué encaja',
+      why: 'Precio de partida en cada servicio, una sola persona de la web al posicionamiento, español, alemán e inglés.',
+      otherSources: 'Otras fuentes',
+      caption: 'Simulación de una respuesta de IA',
+    },
+    impact: {
+      heading: 'Así se ve el efecto bola de nieve',
+      lead: 'Pasa el ratón o toca una tarjeta: una web antes y después de un año de trabajo constante.',
+      toggle: '12 meses después',
+      state: { before: 'Hoy', after: 'A los 12 meses' },
+      visitors: { title: 'Visitas al mes', rows: ['Búsqueda orgánica', 'Asistentes de IA', 'Directo', 'Referencias'] },
+      rank: { title: 'Posición en Google', query: 'agencia web zúrich', competitor: 'Competidor' },
+      leads: { title: 'Consultas al mes' },
+      note: 'Ejemplo ilustrativo, no son datos de clientes.',
     },
     story: {
       title: 'Así crece la bola de nieve',

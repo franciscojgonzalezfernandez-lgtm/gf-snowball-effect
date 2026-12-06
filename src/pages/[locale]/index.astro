@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHero from '../../components/HomeHero.astro';
 import SnowballHero from '../../components/SnowballHero.astro';
 import HomeServices from '../../components/services/HomeServices.astro';
+import ImpactCards from '../../components/ImpactCards.astro';
 import HomeWork from '../../components/work/HomeWork.astro';
 import HomeInsights from '../../components/insights/HomeInsights.astro';
 import ServiceCta from '../../components/services/ServiceCta.astro';
@@ -18,6 +19,7 @@ const locale = Astro.params.locale as Locale;
 <BaseLayout locale={locale} routeKey="home" fullBleed>
   <HomeHero locale={locale} />
   <HomeServices locale={locale} />
+  <ImpactCards locale={locale} />
   <SnowballHero locale={locale} />
   <HomeWork locale={locale} />
   <HomeInsights locale={locale} />

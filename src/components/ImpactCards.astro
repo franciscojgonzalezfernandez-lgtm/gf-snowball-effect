@@ -1,0 +1,335 @@
+---
+/**
+ * "What compounding looks like": three before/after cards. Hover (pointer devices), the
+ * toggle button (keyboard, touch) or scrolling into view on touch screens flips a card to
+ * its "after 12 months" state: bars grow, the counter climbs, our result rises to #1.
+ *
+ * The figures are an illustrative example and the note under the cards says so
+ * (PRODUCT.md: never present invented results as client data).
+ */
+import type { Locale } from '../i18n/config';
+import { localeMeta } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { site } from '../site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].impact;
+const fmt = new Intl.NumberFormat(localeMeta[locale].htmlLang);
+
+/** Visitors by channel, before → after; the counter is their sum. */
+const channels = [
+  [310, 6120],
+  [0, 940],
+  [640, 1700],
+  [250, 1040],
+] as const;
+const max = Math.max(...channels.map(([, b]) => b));
+const visitors = channels.reduce((acc, [a, b]) => [acc[0] + a, acc[1] + b], [0, 0]);
+
+/** Enquiries per month over a year, as a share of the column height. */
+const before = [4, 5, 4, 6, 5, 6, 5, 7, 6, 7, 6, 8];
+const after = [8, 12, 16, 22, 28, 34, 42, 50, 60, 70, 82, 96];
+
+const host = new URL(site.url).hostname.replace(/^www\./, '');
+const results = [
+  { name: `${t.rank.competitor} A`, url: 'competitor-a.ch', from: 0, to: 1 },
+  { name: `${t.rank.competitor} B`, url: 'competitor-b.ch', from: 1, to: 2 },
+  { name: site.name, url: host, from: 2, to: 0, me: true },
+];
+---
+
+<section class="impact border-y border-line bg-surface" aria-labelledby="impact-title" data-impact>
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+    <div class="max-w-2xl" data-rise>
+      <h2 id="impact-title" class="font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{t.heading}</h2>
+      <p class="mt-5 text-lg text-pretty text-muted">{t.lead}</p>
+    </div>
+
+    <ul class="mt-12 grid gap-4 lg:grid-cols-3">
+      <li class="impact-card" data-impact-card data-rise style="--i:0">
+        <div class="impact-head">
+          <h3>{t.visitors.title}</h3>
+          <button type="button" class="impact-toggle" aria-pressed="false" data-impact-toggle>{t.toggle}</button>
+        </div>
+        <p class="impact-big" data-count-from={visitors[0]} data-count-to={visitors[1]}>{fmt.format(visitors[0])}</p>
+        <p class="impact-state" data-before={t.state.before} data-after={t.state.after}>{t.state.before}</p>
+        <div class="mt-6 grid gap-3.5">
+          {
+            channels.map(([a, b], i) => (
+              <div class="text-sm">
+                <div class="flex justify-between gap-3 text-muted">
+                  <span>{t.visitors.rows[i]}</span>
+                  <span class="text-ink tabular-nums" data-count-from={a} data-count-to={b}>
+                    {fmt.format(a)}
+                  </span>
+                </div>
+                <div class="impact-track">
+                  <span class="impact-fill" style={`--a:${(a / max).toFixed(3)};--b:${(b / max).toFixed(3)}`} />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </li>
+
+      <li class="impact-card" data-impact-card data-rise style="--i:1">
+        <div class="impact-head">
+          <h3>{t.rank.title}</h3>
+          <button type="button" class="impact-toggle" aria-pressed="false" data-impact-toggle>{t.toggle}</button>
+        </div>
+        <p class="impact-big" data-swap-from="#3" data-swap-to="#1">#3</p>
+        <p class="impact-state" data-before={t.state.before} data-after={t.state.after}>{t.state.before}</p>
+        <p class="mt-6 truncate text-sm text-muted">“{t.rank.query}”</p>
+        <ol class="impact-serp mt-3">
+          {
+            results.map((r) => (
+              <li class:list={['impact-result', { 'is-me': r.me }]} style={`--a:${r.from};--b:${r.to}`}>
+                <span class="block truncate text-sm font-semibold">{r.name}</span>
+                <span class="block truncate text-xs text-muted">{r.url}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </li>
+
+      <li class="impact-card" data-impact-card data-rise style="--i:2">
+        <div class="impact-head">
+          <h3>{t.leads.title}</h3>
+          <button type="button" class="impact-toggle" aria-pressed="false" data-impact-toggle>{t.toggle}</button>
+        </div>
+        <p class="impact-big" data-count-from="2" data-count-to="14">2</p>
+        <p class="impact-state" data-before={t.state.before} data-after={t.state.after}>{t.state.before}</p>
+        <div class="impact-cols mt-6" aria-hidden="true">
+          {before.map((a, i) => <span style={`--a:${a / 100};--b:${after[i] / 100};--i:${i}`} />)}
+        </div>
+      </li>
+    </ul>
+    <p class="mt-6 text-sm text-dim">{t.note}</p>
+  </div>
+</section>
+
+<style>
+  .impact-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-canvas);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.4s var(--ease-out-expo),
+      box-shadow 0.4s var(--ease-out-expo);
+  }
+  .impact-card[data-on] {
+    border-color: color-mix(in oklab, var(--color-accent) 40%, var(--color-line));
+    box-shadow: var(--shadow-lift);
+  }
+
+  .impact-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .impact-head h3 {
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .impact-toggle {
+    flex: none;
+    min-height: 2.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .impact-toggle:hover {
+    border-color: var(--color-accent);
+  }
+  .impact-toggle[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .impact-big {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .impact-state {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-dim);
+  }
+
+  .impact-track {
+    margin-top: 0.4rem;
+    height: 0.45rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .impact-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transform-origin: left;
+    width: 100%;
+    transform: scaleX(var(--a));
+  }
+
+  /* Three results stacked in fixed slots; the order changes by translating, never by layout. */
+  .impact-serp {
+    position: relative;
+    height: calc(3 * 3.6rem + 2 * 0.5rem);
+  }
+  .impact-result {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-canvas);
+    padding: 0.55rem 0.8rem;
+    transform: translateY(calc(var(--a) * 4.1rem));
+  }
+  .impact-result.is-me {
+    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line));
+  }
+  [data-on] .impact-result.is-me {
+    background: color-mix(in oklab, var(--color-accent) 8%, var(--color-canvas));
+  }
+
+  .impact-cols {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    gap: 0.3rem;
+    min-height: 10.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .impact-cols span {
+    flex: 1;
+    height: 100%;
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: color-mix(in oklab, var(--color-accent) 75%, var(--color-canvas));
+    transform-origin: bottom;
+    transform: scaleY(var(--a));
+  }
+
+  [data-on] .impact-fill {
+    transform: scaleX(var(--b));
+  }
+  [data-on] .impact-result {
+    transform: translateY(calc(var(--b) * 4.1rem));
+  }
+  [data-on] .impact-cols span {
+    transform: scaleY(var(--b));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-fill {
+      transition: transform 0.9s var(--ease-out-expo);
+    }
+    .impact-result {
+      transition:
+        transform 0.8s var(--ease-out-expo),
+        background-color 0.4s;
+    }
+    .impact-cols span {
+      transition: transform 0.8s var(--ease-out-expo) calc(var(--i) * 40ms);
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Flip a card between "today" and "after 12 months". Pointer hover previews it; the
+   * toggle button pins it; on touch screens each card plays once as it scrolls into view.
+   */
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fmt = new Intl.NumberFormat(document.documentElement.lang || undefined);
+
+  const countTo = (el: HTMLElement, to: number) => {
+    const from = Number(el.dataset.current ?? el.dataset.countFrom);
+    el.dataset.current = String(to);
+    if (!motion || from === to) {
+      el.textContent = fmt.format(to);
+      return;
+    }
+    const start = performance.now();
+    const step = (now: number) => {
+      if (el.dataset.current !== String(to)) return; // a newer flip took over
+      const p = Math.min(1, (now - start) / 900);
+      const eased = 1 - (1 - p) ** 4;
+      el.textContent = fmt.format(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const set = (card: HTMLElement, on: boolean) => {
+    if (card.hasAttribute('data-on') === on) return;
+    card.toggleAttribute('data-on', on);
+    for (const el of card.querySelectorAll<HTMLElement>('[data-count-to]')) {
+      countTo(el, Number(on ? el.dataset.countTo : el.dataset.countFrom));
+    }
+    for (const el of card.querySelectorAll<HTMLElement>('[data-swap-to]')) {
+      el.textContent = (on ? el.dataset.swapTo : el.dataset.swapFrom) ?? '';
+    }
+    for (const el of card.querySelectorAll<HTMLElement>('[data-before]')) {
+      el.textContent = (on ? el.dataset.after : el.dataset.before) ?? '';
+    }
+  };
+
+  for (const card of document.querySelectorAll<HTMLElement>('[data-impact-card]')) {
+    const toggle = card.querySelector<HTMLButtonElement>('[data-impact-toggle]')!;
+    const pinned = () => toggle.getAttribute('aria-pressed') === 'true';
+    toggle.addEventListener('click', () => {
+      const on = !pinned();
+      toggle.setAttribute('aria-pressed', String(on));
+      set(card, on);
+    });
+    if (hover) {
+      card.addEventListener('pointerenter', () => set(card, true));
+      card.addEventListener('pointerleave', () => set(card, pinned()));
+    }
+  }
+
+  if (!hover && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const card = e.target as HTMLElement;
+          card.querySelector('[data-impact-toggle]')?.setAttribute('aria-pressed', 'true');
+          set(card, true);
+          io.unobserve(card);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll('[data-impact-card]').forEach((c) => io.observe(c));
+  }
+</script>
