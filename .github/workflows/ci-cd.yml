@@ -53,7 +53,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
+      # E2E mocks Supabase at the network layer; the comments island only needs a URL to exist.
       - run: npm run build
+        env:
+          PUBLIC_SUPABASE_URL: https://e2e-placeholder.supabase.co
+          PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_e2e_placeholder
       - run: npm run e2e
       - name: Upload Playwright report
         if: failure()
