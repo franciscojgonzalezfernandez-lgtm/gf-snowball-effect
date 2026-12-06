@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
@@ -95,7 +96,7 @@ test.describe('mobile menu', () => {
         for (const key of ['home', 'contact', 'faq'] as const) {
           await page.goto(pathFor(key, locale));
           const where = `${locale} ${key} @${page.viewportSize()!.width}px`;
-          const logo = page.locator('header > a').first();
+          const logo = page.locator('header a:has([data-logo-icon])');
           const box = (await logo.boundingBox())!;
           // One line of the display font is well under 40px tall.
           expect(box.height, `${where}: logo wraps`).toBeLessThan(40);
@@ -115,6 +116,7 @@ test.describe('mobile menu', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     // Let the entrance transition finish so contrast is measured at rest.
     await page.waitForTimeout(800);
+    await settleReveals(page);
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

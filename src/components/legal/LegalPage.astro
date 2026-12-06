@@ -18,14 +18,14 @@ const updated = new Intl.DateTimeFormat(localeMeta[locale].htmlLang, { dateStyle
 const sections: LegalSection[] = page === 'imprint' ? l.imprint.sections : l.privacy.sections;
 const intro = page === 'imprint' ? l.imprint.intro : l.privacy.intro;
 const tel = site.legal.phone.replace(/\s/g, '');
-const link = 'text-cyan underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan';
+const link = 'text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent';
 
 /** Splits a paragraph on `{email}` so the address renders as a mailto link. */
 const parts = (text: string) => text.split('{email}');
 ---
 
 <article class="max-w-3xl pt-16 pb-24 sm:pt-24" data-legal={page}>
-  <p class="text-xs tracking-[0.35em] text-cyan uppercase">
+  <p class="text-sm font-medium text-accent">
     {l.updatedLabel} <time datetime={legalUpdated} data-updated>{updated}</time>
   </p>
   <h1 class="mt-4 font-display text-4xl font-semibold text-balance sm:text-6xl">{ui[locale].pages[page].heading}</h1>
@@ -34,14 +34,14 @@ const parts = (text: string) => text.split('{email}');
   {
     page === 'imprint' && (
       <>
-        <dl class="mt-12 grid gap-x-8 gap-y-5 rounded-3xl border border-muted/20 bg-navy/30 p-6 sm:grid-cols-[12rem_1fr] sm:p-8" data-entity>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.company}</dt>
+        <dl class="mt-12 grid gap-x-8 gap-y-5 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-[12rem_1fr] sm:p-8" data-entity>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.company}</dt>
           <dd>{site.legalName}</dd>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.form}</dt>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.form}</dt>
           <dd>{l.imprint.form}</dd>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.owner}</dt>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.owner}</dt>
           <dd>{site.legal.owner}</dd>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.address}</dt>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.address}</dt>
           <dd>
             <address class="not-italic" data-address>
               {site.legal.streetAddress}
@@ -51,13 +51,13 @@ const parts = (text: string) => text.split('{email}');
               {l.imprint.country}
             </address>
           </dd>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.email}</dt>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.email}</dt>
           <dd>
             <a href={`mailto:${site.email}`} class={link} data-email>
               {site.email}
             </a>
           </dd>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{l.imprint.labels.phone}</dt>
+          <dt class="text-sm font-medium text-muted">{l.imprint.labels.phone}</dt>
           <dd>
             <a href={`tel:${tel}`} class={link} data-phone>
               {site.legal.phone}
@@ -92,7 +92,7 @@ const parts = (text: string) => text.split('{email}');
           </p>
         ))}
         {s.list && (
-          <ul class="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-cyan">
+          <ul class="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-accent">
             {s.list.map((item) => (
               <li>{item}</li>
             ))}

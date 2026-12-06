@@ -24,7 +24,7 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
 -->
 <button
   type="button"
-  class="menu-toggle relative grid size-11 place-items-center rounded-full border border-muted/30 bg-deep/40 backdrop-blur transition-colors hover:border-ink md:hidden"
+  class="menu-toggle relative grid size-11 place-items-center rounded-xl border border-line bg-canvas transition-colors hover:bg-surface md:hidden"
   aria-haspopup="dialog"
   aria-controls="mobile-menu"
   aria-expanded="false"
@@ -37,10 +37,10 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
 <dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title" data-menu>
   <div class="flex min-h-full flex-col px-4 pt-5 pb-8 sm:px-6">
     <div class="flex items-center justify-between">
-      <p id="mobile-menu-title" class="text-xs tracking-[0.35em] text-cyan uppercase">{t.menu.title}</p>
+      <p id="mobile-menu-title" class="text-sm font-medium text-muted">{t.menu.title}</p>
       <button
         type="button"
-        class="grid size-11 place-items-center rounded-full border border-muted/30 transition-colors hover:border-ink"
+        class="grid size-11 place-items-center rounded-xl border border-line transition-colors hover:bg-surface"
         data-menu-close
       >
         <span class="sr-only">{t.menu.close}</span>
@@ -58,9 +58,8 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
               <a
                 href={pathFor(k, locale)}
                 aria-current={k === routeKey ? currentToken : undefined}
-                class="group flex items-baseline gap-4 border-b border-muted/15 py-4 font-display text-3xl font-semibold transition-colors hover:text-cyan aria-[current=page]:text-cyan"
+                class="group flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-semibold transition-colors hover:text-accent aria-[current=page]:text-accent"
               >
-                <span class="font-mono text-xs font-normal text-cyan">{String(i + 1).padStart(2, '0')}</span>
                 {t.nav[k]}
               </a>
             </li>
@@ -72,7 +71,7 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
     <div class="menu-item mt-10" style={`--i: ${navKeys.length}`}>
       <a
         href={pathFor('start', locale)}
-        class="block rounded-full bg-cyan px-6 py-4 text-center font-medium text-deep transition hover:bg-ink"
+        class="block rounded-xl bg-accent px-6 py-4 text-center font-medium text-white transition hover:bg-ink"
       >
         {t.cta.start}
       </a>
@@ -81,7 +80,7 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
     <div class="menu-item mt-auto flex items-end justify-between gap-4 pt-10 text-sm" style={`--i: ${navKeys.length + 1}`}>
       <p class="text-muted">
         {t.menu.contact}<br />
-        <a href={`mailto:${site.email}`} class="text-ink underline decoration-cyan/50 underline-offset-4 hover:decoration-cyan">
+        <a href={`mailto:${site.email}`} class="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
           {site.email}
         </a>
       </p>
@@ -94,7 +93,7 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
                 hreflang={localeMeta[l].hreflang}
                 lang={localeMeta[l].htmlLang}
                 aria-current={l === locale ? 'true' : undefined}
-                class:list={['inline-block py-2 transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
+                class:list={['inline-block py-2 transition-colors hover:text-ink', l === locale ? 'text-accent' : 'text-muted']}
               >
                 <span aria-hidden="true">{localeMeta[l].short}</span>
                 <span class="sr-only">{localeMeta[l].label}</span>
@@ -158,15 +157,13 @@ const alternates = { ...alternatesFor(routeKey), ...Astro.props.alternates };
     padding: 0;
     border: 0;
     color: var(--color-ink);
-    background:
-      radial-gradient(28rem 28rem at 90% 0%, color-mix(in oklab, var(--color-blue) 28%, transparent), transparent 70%),
-      color-mix(in oklab, var(--color-deep) 94%, transparent);
+    background: var(--color-canvas);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
   .mobile-menu::backdrop {
-    background: color-mix(in oklab, var(--color-deep) 60%, transparent);
+    background: color-mix(in oklab, var(--color-canvas) 60%, transparent);
     backdrop-filter: blur(8px);
   }
 

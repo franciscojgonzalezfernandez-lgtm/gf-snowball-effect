@@ -24,12 +24,12 @@ const Heading = `h${level}` as 'h2' | 'h3';
 
 <article
   class:list={[
-    'insight-card group relative isolate flex h-full overflow-hidden rounded-3xl border border-muted/20 bg-navy/30 transition-colors hover:border-cyan/50',
+    'insight-card group relative isolate flex h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-accent/50',
     featured ? 'flex-col lg:grid lg:grid-cols-[1.25fr_1fr]' : 'flex-col',
   ]}
   data-post-card={d.key}
 >
-  <div class="relative overflow-hidden bg-navy" style={`view-transition-name: cover-${d.key}`}>
+  <div class="relative overflow-hidden bg-surface" style={`view-transition-name: cover-${d.key}`}>
     <Image
       src={insightCover(d.key)}
       alt={d.coverAlt}
@@ -40,14 +40,14 @@ const Heading = `h${level}` as 'h2' | 'h3';
       class:list={['insight-cover-img w-full object-cover', featured ? 'aspect-[16/9] lg:h-full lg:aspect-auto' : 'aspect-[16/9]']}
     />
     <span
-      class="absolute top-4 left-4 rounded-full border border-cyan/30 bg-deep/70 px-3 py-1 text-xs text-cyan backdrop-blur"
+      class="absolute top-4 left-4 rounded-full border border-accent/30 bg-canvas/70 px-3 py-1 text-xs text-accent"
       data-category-chip
     >
       {t.categories[d.category]}
     </span>
   </div>
   <div class:list={['flex flex-1 flex-col p-6', featured && 'sm:p-8 lg:justify-center lg:p-10']}>
-    {featured && <p class="mb-3 text-xs tracking-[0.35em] text-cyan uppercase">{t.featured}</p>}
+    {featured && <p class="mb-3 text-sm font-medium text-accent">{t.featured}</p>}
     <Heading class:list={['font-display font-semibold text-balance', featured ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-2xl']}>
       <a href={postPath(post)} class="after:absolute after:inset-0 after:z-10 focus-visible:outline-none">{d.title}</a>
     </Heading>
@@ -58,7 +58,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
       <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt, locale)}</time>
       <span aria-hidden="true">·</span>
       <span>{t.minRead(readingMinutes(post))}</span>
-      <span class="ml-auto text-sm text-cyan" aria-hidden="true">
+      <span class="ml-auto text-sm text-accent" aria-hidden="true">
         {t.readMore} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
       </span>
     </div>

@@ -3,8 +3,8 @@
   "short_name": "GF Snowball",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#050F24",
-  "theme_color": "#050F24",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/brand/icon-192.png",

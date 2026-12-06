@@ -1,0 +1,35 @@
+---
+import type { Locale } from '../../i18n/config';
+import { pathFor } from '../../i18n/routes';
+import { projectIds, workShared } from '../../i18n/work';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = workShared[locale];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="home-work-title" data-home-work>
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-2xl" data-rise>
+      <h2 id="home-work-title" class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{s.home.heading}</h2>
+      <p class="mt-5 text-lg text-pretty text-muted">{s.home.lead}</p>
+    </div>
+    <a href={pathFor('work', locale)} class="group inline-flex items-center gap-2 rounded-xl border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface" data-rise>
+      {s.home.all}
+      <svg viewBox="0 0 16 16" class="size-4 text-accent transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg>
+    </a>
+  </div>
+  <ul class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
+    {
+      projectIds.map((id, i) => (
+        <li data-rise style={`--i:${i % 2}`}>
+          <ProjectCard id={id} locale={locale} level={3} sizes="(min-width: 768px) 50vw, 100vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>

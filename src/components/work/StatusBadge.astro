@@ -13,10 +13,10 @@ const { status, locale } = Astro.props;
 <span
   class:list={[
     'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs',
-    status === 'live' ? 'border-cyan/40 text-cyan' : 'border-muted/40 text-muted',
+    status === 'live' ? 'border-accent/40 text-accent' : 'border-line text-muted',
   ]}
   data-status={status}
 >
-  <span class:list={['size-1.5 rounded-full', status === 'live' ? 'bg-cyan' : 'bg-muted']} aria-hidden="true"></span>
+  <span class:list={['size-1.5 rounded-full', status === 'live' ? 'bg-accent' : 'bg-muted']} aria-hidden="true"></span>
   {workShared[locale].status[status]}
 </span>

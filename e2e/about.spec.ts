@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test, type Page } from '@playwright/test';
 import { locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
@@ -109,6 +110,7 @@ test('about page has AboutPage + Person schema linked to the organization', asyn
 
 test('about page has no WCAG 2.2 AA violations', async ({ page }) => {
   await page.goto(pathFor('about', 'es'));
+  await settleReveals(page);
   const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(results.violations).toEqual([]);
 });

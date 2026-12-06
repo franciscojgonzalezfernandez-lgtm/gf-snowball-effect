@@ -9,13 +9,13 @@ const { headings } = Astro.props;
 ---
 
 <nav data-toc>
-  <ol class="relative space-y-1 border-l border-muted/20 text-sm">
+  <ol class="relative space-y-1 border-l border-line text-sm">
     {
       headings.map((h) => (
         <li>
           <a
             href={`#${h.slug}`}
-            class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-pretty text-muted transition-colors hover:text-ink data-active:border-cyan data-active:text-ink"
+            class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-pretty text-muted transition-colors hover:text-ink data-active:border-accent data-active:text-ink"
           >
             {h.text}
           </a>

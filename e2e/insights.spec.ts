@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { localeMeta, locales, type Locale } from '../src/i18n/config';
@@ -88,6 +89,7 @@ test.describe('WordPress or custom website article', () => {
       }
 
       await scrollThrough(page);
+      await settleReveals(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
@@ -306,6 +308,7 @@ for (const locale of locales) {
     test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
+      await settleReveals(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

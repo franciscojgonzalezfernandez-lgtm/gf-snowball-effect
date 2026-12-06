@@ -17,10 +17,10 @@ import { pathFor } from '../i18n/routes';
   </head>
   <body class="grid min-h-dvh place-items-center px-4 text-center">
     <main>
-      <p class="font-display text-7xl font-semibold text-cyan">404</p>
+      <p class="font-display text-7xl font-semibold text-accent">404</p>
       <p class="mt-4 text-muted">Page not found · Seite nicht gefunden · Página no encontrada</p>
       <ul class="mt-8 flex justify-center gap-6">
-        {locales.map((l) => <li><a class="underline hover:text-cyan" href={pathFor('home', l)}>{localeMeta[l].label}</a></li>)}
+        {locales.map((l) => <li><a class="underline hover:text-accent" href={pathFor('home', l)}>{localeMeta[l].label}</a></li>)}
       </ul>
     </main>
   </body>

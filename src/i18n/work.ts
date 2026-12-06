@@ -92,6 +92,7 @@ export type ProjectCopy = {
 
 type Shared = {
   overview: { lead: string; cardCta: string };
+  home: { heading: string; lead: string; all: string };
   status: Record<ProjectStatus, string>;
   labels: {
     client: string;
@@ -118,6 +119,7 @@ export const workShared: Record<Locale, Shared> = {
       lead: 'Real products we designed, built and run: a booking platform, an AI-visibility SaaS, an online shop and a portfolio that behaves like an operating system. The numbers on these pages come from the live products.',
       cardCta: 'Read the case study',
     },
+    home: { heading: 'Products we designed and built', lead: 'Each one is designed, built and run by us. Every card shows its real status.', all: 'All projects' },
     status: { live: 'Live', beta: 'Closed beta', building: 'In development' },
     labels: {
       client: 'Client',
@@ -146,6 +148,7 @@ export const workShared: Record<Locale, Shared> = {
       lead: 'Echte Produkte, die wir gestaltet, gebaut und betrieben haben: eine Buchungsplattform, ein SaaS für KI-Sichtbarkeit, ein Onlineshop und ein Portfolio, das sich wie ein Betriebssystem verhält. Die Zahlen auf diesen Seiten stammen aus den laufenden Produkten.',
       cardCta: 'Zur Fallstudie',
     },
+    home: { heading: 'Produkte, die wir entworfen und gebaut haben', lead: 'Jedes davon entwerfen, bauen und betreiben wir selbst. Jede Karte zeigt den echten Status.', all: 'Alle Projekte' },
     status: { live: 'Live', beta: 'Geschlossene Beta', building: 'In Entwicklung' },
     labels: {
       client: 'Kunde',
@@ -174,6 +177,7 @@ export const workShared: Record<Locale, Shared> = {
       lead: 'Productos reales que hemos diseñado, construido y operamos: una plataforma de reservas, un SaaS de visibilidad en IA, una tienda online y un portfolio que se comporta como un sistema operativo. Las cifras de estas páginas salen de los productos en producción.',
       cardCta: 'Ver el caso',
     },
+    home: { heading: 'Productos que diseñamos y construimos', lead: 'Cada uno lo diseñamos, construimos y mantenemos nosotros. Cada tarjeta muestra su estado real.', all: 'Todos los proyectos' },
     status: { live: 'En producción', beta: 'Beta cerrada', building: 'En desarrollo' },
     labels: {
       client: 'Cliente',

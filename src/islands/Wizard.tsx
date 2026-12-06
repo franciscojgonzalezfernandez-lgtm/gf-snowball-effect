@@ -39,7 +39,7 @@ type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'error'; message:
 const emptyDraft = (locale: Locale): LeadDraft => ({ services: [], details: {}, language: locale, channel: 'email' });
 
 const inputClass =
-  'mt-2 block w-full rounded-lg border border-white/15 bg-navy/60 px-4 py-3 text-ink placeholder:text-dim focus:border-cyan';
+  'mt-2 block w-full rounded-lg border border-ink/15 bg-surface px-4 py-3 text-ink placeholder:text-dim focus:border-accent';
 
 export default function Wizard({ locale, privacyHref, privacyLabel, email, calendlyUrl = '', endpoint = '/api/lead/' }: Props) {
   const t = wizard[locale];
@@ -180,7 +180,7 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
         <ol class="mt-8 space-y-3">
           {t.success.next.map((line, i) => (
             <li class="flex gap-3">
-              <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-cyan/50 text-sm text-cyan">
+              <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-accent/50 text-sm text-accent">
                 {i + 1}
               </span>
               <span class="pt-0.5">{line}</span>
@@ -190,7 +190,7 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
         {calendlyUrl && (
           <button
             type="button"
-            class="mt-10 rounded-full bg-cyan px-6 py-3 font-medium text-deep transition hover:bg-ink"
+            class="mt-10 rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-ink"
             onClick={() => openCalendly(calendlyUrl, draft, status.id)}
           >
             {t.success.book}
@@ -211,14 +211,14 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
           <span class="sr-only">: {t.steps[current].title}</span>
         </p>
         <div
-          class="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10"
+          class="mt-3 h-1 w-full overflow-hidden rounded-full bg-ink/10"
           role="progressbar"
           aria-label={progress}
           aria-valuemin={1}
           aria-valuemax={steps.length}
           aria-valuenow={step + 1}
         >
-          <div class="h-full rounded-full bg-cyan transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
+          <div class="h-full rounded-full bg-accent transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
         </div>
       </div>
 
@@ -228,7 +228,7 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
       <p class="mt-2 text-muted">{t.steps[current].hint}</p>
 
       {Object.keys(errors).length > 0 && (
-        <p role="alert" class="mt-6 rounded-lg border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <p role="alert" class="mt-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
           {t.errors.summary}
         </p>
       )}
@@ -399,7 +399,7 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
               <label class="flex items-start gap-3 text-sm">
                 <input
                   type="checkbox"
-                  class="mt-0.5 size-5 shrink-0 accent-cyan"
+                  class="mt-0.5 size-5 shrink-0 accent-accent"
                   checked={draft.consent === true}
                   aria-invalid={errors.consent ? true : undefined}
                   aria-describedby={errors.consent ? 'consent-error' : undefined}
@@ -407,7 +407,7 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
                 />
                 <span>
                   {t.fields.consent}{' '}
-                  <a href={privacyHref} class="text-cyan underline underline-offset-2" target="_blank" rel="noopener">
+                  <a href={privacyHref} class="text-accent underline underline-offset-2" target="_blank" rel="noopener">
                     {privacyLabel}
                   </a>
                 </span>
@@ -422,14 +422,14 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
             {summarize(draft, locale)
               .filter((s) => s.rows.length)
               .map((s) => (
-                <section class="rounded-xl border border-white/10 bg-navy/40 p-5" aria-labelledby={`sum-${s.step}`}>
+                <section class="rounded-xl border border-ink/10 bg-surface p-5" aria-labelledby={`sum-${s.step}`}>
                   <div class="flex items-baseline justify-between gap-4">
                     <h3 id={`sum-${s.step}`} class="font-display font-semibold">
                       {t.steps[s.step].title}
                     </h3>
                     <button
                       type="button"
-                      class="text-sm text-cyan underline-offset-2 hover:underline"
+                      class="text-sm text-accent underline-offset-2 hover:underline"
                       onClick={() => goTo(steps.indexOf(s.step))}
                       aria-label={`${t.edit}: ${t.steps[s.step].title}`}
                     >
@@ -458,21 +458,21 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
       </div>
 
       {status.kind === 'error' && (
-        <p role="alert" class="mt-8 rounded-lg border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <p role="alert" class="mt-8 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
           {status.message}
         </p>
       )}
 
       <div class="mt-10 flex flex-wrap items-center gap-4">
         {step > 0 && (
-          <button type="button" class="rounded-full border border-white/20 px-6 py-3 transition hover:border-white/40" onClick={() => goTo(step - 1)}>
+          <button type="button" class="rounded-xl border border-line px-6 py-3 transition hover:border-ink/40" onClick={() => goTo(step - 1)}>
             {t.back}
           </button>
         )}
         <button
           type="submit"
           disabled={status.kind === 'sending'}
-          class="rounded-full bg-cyan px-6 py-3 font-medium text-deep transition hover:bg-ink disabled:opacity-60"
+          class="rounded-xl bg-accent px-6 py-3 font-medium text-white transition hover:bg-ink disabled:opacity-60"
         >
           {current === 'summary' ? (status.kind === 'sending' ? t.submitting : t.submit) : t.next}
         </button>
@@ -483,8 +483,8 @@ export default function Wizard({ locale, privacyHref, privacyLabel, email, calen
 
 function Group({ title, children }: { title: string; children: ComponentChildren }) {
   return (
-    <section class="space-y-6 rounded-xl border border-white/10 p-5 sm:p-6">
-      <h3 class="font-display text-lg font-semibold text-cyan">{title}</h3>
+    <section class="space-y-6 rounded-xl border border-ink/10 p-5 sm:p-6">
+      <h3 class="font-display text-lg font-semibold text-accent">{title}</h3>
       {children}
     </section>
   );
@@ -492,7 +492,7 @@ function Group({ title, children }: { title: string; children: ComponentChildren
 
 function FieldError({ id, children }: { id: string; children: ComponentChildren }) {
   return (
-    <p id={id} class="mt-2 text-sm text-red-300">
+    <p id={id} class="mt-2 text-sm text-red-700">
       {children}
     </p>
   );
@@ -575,8 +575,8 @@ function Choice(props: {
           return (
             <label
               class={[
-                'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cyan',
-                checked ? 'border-cyan bg-cyan/10' : 'border-white/15 bg-navy/40 hover:border-white/30',
+                'flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
+                checked ? 'border-accent bg-accent/10' : 'border-ink/15 bg-surface hover:border-ink/30',
               ].join(' ')}
             >
               <input
@@ -585,7 +585,7 @@ function Choice(props: {
                 value={o.value}
                 checked={checked}
                 aria-invalid={props.error ? true : undefined}
-                class="mt-1 size-4 shrink-0 accent-cyan"
+                class="mt-1 size-4 shrink-0 accent-accent"
                 onChange={(e) => toggle(o.value, (e.currentTarget as HTMLInputElement).checked)}
               />
               <span>

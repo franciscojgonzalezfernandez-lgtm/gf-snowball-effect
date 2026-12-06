@@ -1,15 +1,16 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource-variable/sora';
+import '@fontsource-variable/geist';
 import '../styles/global.css';
 import { defaultLocale, localeMeta, locales, type Locale } from '../i18n/config';
 import { alternatesFor, pathFor, type RouteKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { site } from '../site';
+import { serviceIds, servicePath, services } from '../i18n/services';
 import MobileMenu from '../components/MobileMenu.astro';
 // Latin subsets of the two variable fonts, preloaded so headings don't reflow when they swap in.
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -88,7 +89,7 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -153,44 +154,59 @@ const jsonLd = {
   <body class="flex min-h-dvh flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-cyan focus:px-4 focus:py-2 focus:text-deep"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
       >{t.skipToContent}</a
     >
 
-    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 max-[411px]:gap-2 max-[411px]:px-3 sm:gap-6 sm:px-6">
-      <a href={pathFor('home', locale)} class="flex shrink-0 items-center gap-2 font-display max-[411px]:gap-1.5 text-lg font-semibold tracking-tight whitespace-nowrap">
-        <img src="/brand/icon-small.svg" alt="" width="28" height="28" class="size-7" data-logo-icon />
-        GF <span class="text-xs font-normal tracking-[0.3em] uppercase max-[411px]:tracking-[0.12em]">Snowball <span class="text-cyan">Effect</span></span>
-      </a>
-      <nav aria-label={t.landmarks.main} class="hidden gap-4 text-sm text-muted md:flex lg:gap-6">
-        {
-          navKeys.map((k) => (
-            <a href={pathFor(k, locale)} class="transition-colors hover:text-ink" aria-current={k === routeKey ? currentToken : undefined}>
-              {t.nav[k]}
-            </a>
-          ))
-        }
-      </nav>
-      <div class="flex items-center gap-3 max-[411px]:gap-2 sm:gap-4">
-        <ul class="flex gap-3 text-xs tracking-widest max-[411px]:gap-2" aria-label={t.languageSwitcher}>
+    <header class="site-header sticky top-0 z-40 border-b border-transparent bg-canvas/85 backdrop-blur-md transition-colors" data-site-header>
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3.5 max-[411px]:gap-2 max-[411px]:px-3 sm:gap-4 sm:px-6 lg:gap-6">
+        <a href={pathFor('home', locale)} class="flex shrink-0 items-center gap-2 font-display text-lg font-semibold tracking-tight whitespace-nowrap max-[411px]:gap-1.5">
+          <img src="/brand/icon-on-light.svg" alt="" width="28" height="28" class="size-7" data-logo-icon />
+          GF <span class="text-[0.8rem] font-medium tracking-[0.08em] uppercase max-[411px]:tracking-[0.04em]">Snowball <span class="text-accent">Effect</span></span>
+        </a>
+        <nav aria-label={t.landmarks.main} class="hidden items-center gap-0 text-sm text-muted md:flex lg:gap-1 lg:text-[0.94rem]">
           {
-            locales.map((l) => (
-              <li>
-                <a
-                  href={alternates[l]}
-                  hreflang={localeMeta[l].hreflang}
-                  lang={localeMeta[l].htmlLang}
-                  aria-current={l === locale ? 'true' : undefined}
-                  class:list={['transition-colors hover:text-ink', l === locale ? 'text-cyan' : 'text-muted']}
-                >
-                  <span aria-hidden="true">{localeMeta[l].short}</span>
-                  <span class="sr-only">{localeMeta[l].label}</span>
-                </a>
-              </li>
+            navKeys.map((k) => (
+              <a
+                href={pathFor(k, locale)}
+                class="rounded-lg px-2 py-2 whitespace-nowrap transition-colors hover:bg-surface lg:px-3 hover:text-ink aria-[current]:text-ink aria-[current]:font-medium"
+                aria-current={k === routeKey ? currentToken : undefined}
+              >
+                {t.nav[k]}
+              </a>
             ))
           }
-        </ul>
-        <MobileMenu locale={locale} routeKey={routeKey} navKeys={navKeys} alternates={alternates} currentToken={currentToken} />
+        </nav>
+        <div class="flex items-center gap-3 max-[411px]:gap-2 sm:gap-4">
+          <ul class="flex gap-0.5 text-xs font-medium max-[411px]:gap-0" aria-label={t.languageSwitcher}>
+            {
+              locales.map((l) => (
+                <li>
+                  <a
+                    href={alternates[l]}
+                    hreflang={localeMeta[l].hreflang}
+                    lang={localeMeta[l].htmlLang}
+                    aria-current={l === locale ? 'true' : undefined}
+                    class:list={[
+                      'block rounded-md px-1.5 py-1 transition-colors hover:text-ink',
+                      l === locale ? 'bg-surface text-ink' : 'text-muted',
+                    ]}
+                  >
+                    <span aria-hidden="true">{localeMeta[l].short}</span>
+                    <span class="sr-only">{localeMeta[l].label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href={pathFor('start', locale)}
+            class="hidden rounded-lg bg-ink px-4 py-2 text-sm font-medium text-canvas transition-colors hover:bg-accent lg:inline-block"
+          >
+            {t.cta.start}
+          </a>
+          <MobileMenu locale={locale} routeKey={routeKey} navKeys={navKeys} alternates={alternates} currentToken={currentToken} />
+        </div>
       </div>
     </header>
 
@@ -198,17 +214,94 @@ const jsonLd = {
       <slot />
     </main>
 
-    <footer class="mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 px-4 py-10 text-xs text-muted sm:px-6">
-      <p>© {new Date().getFullYear()} {site.legalName}. {t.footer.rights}</p>
-      <div class="flex flex-wrap gap-x-8 gap-y-4">
-        <nav aria-label={t.landmarks.more} class="flex gap-4">
-          <a href={pathFor('faq', locale)} class="hover:text-ink" aria-current={routeKey === 'faq' ? 'page' : undefined}>{t.footer.faq}</a>
+    <footer class="mt-24 border-t border-line bg-surface">
+      <div class="mx-auto grid w-full max-w-6xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div class="max-w-xs">
+          <a href={pathFor('home', locale)} class="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
+            <img src="/brand/icon-on-light.svg" alt="" width="32" height="32" class="size-8" />
+            GF Snowball Effect
+          </a>
+          <p class="mt-4 text-sm text-pretty text-muted">{t.footer.pitch}</p>
+          <address class="mt-6 text-sm leading-relaxed text-muted not-italic">
+            {site.legal.streetAddress}<br />
+            {site.legal.postalCode} {site.legal.locality}, {({ en: 'Switzerland', de: 'Schweiz', es: 'Suiza' } as const)[locale]}<br />
+            <a href={`mailto:${site.email}`} class="text-ink hover:text-accent">{site.email}</a>
+          </address>
+        </div>
+        <nav aria-label={t.footer.services}>
+          <h2 class="text-sm font-semibold">{t.footer.services}</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            {
+              serviceIds.map((id) => (
+                <li>
+                  <a href={servicePath(id, locale)} class="transition-colors hover:text-ink">
+                    {services[locale][id].name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </nav>
-        <nav aria-label={t.landmarks.legal} class="flex gap-4">
-          <a href={pathFor('imprint', locale)} class="hover:text-ink">{t.footer.imprint}</a>
-          <a href={pathFor('privacy', locale)} class="hover:text-ink">{t.footer.privacy}</a>
+        <nav aria-label={t.footer.company}>
+          <h2 class="text-sm font-semibold">{t.footer.company}</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            {
+              (['work', 'about', 'blog', 'contact'] as const).map((k) => (
+                <li>
+                  <a href={pathFor(k, locale)} class="transition-colors hover:text-ink">{t.nav[k]}</a>
+                </li>
+              ))
+            }
+            <li>
+              <a href={pathFor('faq', locale)} class="transition-colors hover:text-ink" aria-current={routeKey === 'faq' ? 'page' : undefined}>{t.footer.faq}</a>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label={t.landmarks.legal}>
+          <h2 class="text-sm font-semibold">{t.footer.legal}</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li><a href={pathFor('imprint', locale)} class="transition-colors hover:text-ink">{t.footer.imprint}</a></li>
+            <li><a href={pathFor('privacy', locale)} class="transition-colors hover:text-ink">{t.footer.privacy}</a></li>
+          </ul>
         </nav>
       </div>
+      <div class="border-t border-line">
+        <p class="mx-auto w-full max-w-6xl px-4 py-6 text-xs text-dim sm:px-6">© {new Date().getFullYear()} {site.legalName}. {t.footer.rights}</p>
+      </div>
     </footer>
+
+    <script>
+      /** Header gains a hairline once the page scrolls; [data-rise] blocks fade up as they enter. */
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const items = document.querySelectorAll<HTMLElement>('[data-rise]');
+      if (items.length && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).dataset.shown = '';
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        // Anything already in view is shown at once, so the first screen never flashes.
+        for (const el of items) {
+          if (el.getBoundingClientRect().top < innerHeight * 0.92) el.dataset.shown = '';
+          else io.observe(el);
+        }
+        document.documentElement.dataset.revealReady = '';
+      }
+    </script>
+    <style>
+      .site-header:global(.is-scrolled) {
+        border-color: var(--color-line);
+      }
+    </style>
   </body>
 </html>

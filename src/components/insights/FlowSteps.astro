@@ -27,17 +27,17 @@ const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[s
             <span
               class:list={[
                 'relative z-10 grid size-11 shrink-0 place-items-center rounded-full border font-display text-sm font-semibold tabular-nums',
-                i === highlight ? 'border-cyan bg-cyan text-deep shadow-[0_0_28px_var(--color-cyan)]' : 'border-cyan/40 bg-deep text-cyan',
+                i === highlight ? 'border-accent bg-accent text-canvas' : 'border-accent/40 bg-canvas text-accent',
               ]}
             >
-              {i === highlight && <span class="absolute inset-0 rounded-full bg-cyan" data-pulse aria-hidden="true" />}
+              {i === highlight && <span class="absolute inset-0 rounded-full bg-accent" data-pulse aria-hidden="true" />}
               <span class="relative">{i + 1}</span>
             </span>
             {i < steps.length - 1 && <span class="flow-line" aria-hidden="true" />}
           </div>
           <div class="pb-2 md:pt-5 md:pr-3">
             {i === highlight && highlightLabel && (
-              <p class="mb-1 text-[0.7rem] tracking-[0.2em] text-cyan uppercase">{highlightLabel}</p>
+              <p class="mb-1 text-sm font-medium text-accent">{highlightLabel}</p>
             )}
             <p class="font-display text-base font-semibold text-ink">{s.title}</p>
             <p class="mt-1 text-sm leading-relaxed text-pretty text-muted">{s.text}</p>
@@ -57,7 +57,7 @@ const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[s
     width: 2px;
     height: calc(100% + 1.5rem - 2.75rem);
     translate: -50% 0;
-    background: linear-gradient(180deg, var(--color-cyan), color-mix(in oklab, var(--color-blue) 60%, transparent));
+    background: linear-gradient(180deg, var(--color-accent), color-mix(in oklab, var(--color-blue) 60%, transparent));
     transform-origin: top;
   }
   .flow-step > div:first-child {
@@ -70,7 +70,7 @@ const cols = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }[s
       width: calc(100% - 2.75rem + 1rem);
       height: 2px;
       translate: 0 -50%;
-      background: linear-gradient(90deg, var(--color-cyan), color-mix(in oklab, var(--color-blue) 60%, transparent));
+      background: linear-gradient(90deg, var(--color-accent), color-mix(in oklab, var(--color-blue) 60%, transparent));
       transform-origin: left;
     }
     .flow-step > div:first-child {

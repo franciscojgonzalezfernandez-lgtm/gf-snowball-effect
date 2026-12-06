@@ -20,7 +20,14 @@ const alt = projects[locale][id].alts.cover ?? '';
 // Projects without screenshots yet (e.g. a shop still in development) get a typographic cover.
 ---
 
-<div class:list={['project-cover relative aspect-[16/10] overflow-hidden rounded-2xl border border-muted/20 bg-navy', className]}>
+<div class:list={['project-cover relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)]', className]}>
+  <div class="flex h-8 items-center gap-1.5 border-b border-line bg-canvas px-3.5" aria-hidden="true">
+    <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+    <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+    <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+    <span class="ml-3 truncate rounded-md bg-surface px-2.5 py-0.5 text-[0.7rem] text-dim">{meta.name}</span>
+  </div>
+  <div class="aspect-[16/10] overflow-hidden">
   {
     cover ? (
       <Image
@@ -38,14 +45,12 @@ const alt = projects[locale][id].alts.cover ?? '';
       </div>
     )
   }
+  </div>
 </div>
 
 <style>
   .typo-cover {
-    color: #3b2f27;
-    background:
-      radial-gradient(60% 80% at 20% 10%, #f3e7da 0%, transparent 70%),
-      radial-gradient(50% 70% at 85% 90%, #d9c3ad 0%, transparent 70%),
-      #ece0d2;
+    color: var(--color-ink);
+    background: var(--color-surface);
   }
 </style>

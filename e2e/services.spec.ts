@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { settleReveals } from './reveal';
 import { expect, test, type Page } from '@playwright/test';
 import { localeMeta, locales } from '../src/i18n/config';
 import { pathFor } from '../src/i18n/routes';
@@ -246,6 +247,7 @@ for (const locale of locales) {
     await page.goto(servicePath('web', locale));
     // Open an FAQ so the expanded state is checked too.
     await page.locator('[data-faq] summary').first().click();
+    await settleReveals(page);
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.length} node(s) — ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
   });

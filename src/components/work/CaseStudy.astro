@@ -67,7 +67,7 @@ const external = { target: '_blank', rel: 'noopener' } as const;
           {
             meta.services.map((sid) => (
               <li>
-                <a href={servicePath(sid, locale)} class="text-cyan underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan">
+                <a href={servicePath(sid, locale)} class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
                   {services[locale][sid].name}
                 </a>
               </li>
@@ -80,7 +80,7 @@ const external = { target: '_blank', rel: 'noopener' } as const;
       <a
         href={meta.url}
         {...external}
-        class="rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-deep transition hover:bg-ink"
+        class="rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:bg-ink"
         data-visit
       >
         {s.labels.visit} <span aria-hidden="true">↗</span>
@@ -90,7 +90,7 @@ const external = { target: '_blank', rel: 'noopener' } as const;
           <a
             href={meta.repo}
             {...external}
-            class="rounded-full border border-muted/30 px-5 py-2.5 text-sm transition-colors hover:border-ink"
+            class="rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-ink"
             data-repo
           >
             {s.labels.code} <span aria-hidden="true">↗</span>
@@ -103,12 +103,12 @@ const external = { target: '_blank', rel: 'noopener' } as const;
 
 <section class="mt-20" aria-labelledby="results-title">
   <h2 id="results-title" class="font-display text-3xl font-semibold">{s.labels.results}</h2>
-  <dl class="mt-8 grid gap-px overflow-hidden rounded-3xl border border-muted/20 bg-muted/20 sm:grid-cols-2 lg:grid-cols-4" data-results>
+  <dl class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-muted/20 sm:grid-cols-2 lg:grid-cols-4" data-results>
     {
       c.results.map((r) => (
-        <div class="flex flex-col-reverse justify-end gap-3 bg-deep p-6">
+        <div class="flex flex-col-reverse justify-end gap-3 bg-canvas p-6">
           <dt class="text-sm text-muted">{r.label}</dt>
-          <dd class="font-display text-4xl font-semibold text-cyan tabular-nums">{r.value}</dd>
+          <dd class="font-display text-4xl font-semibold text-accent tabular-nums">{r.value}</dd>
         </div>
       ))
     }
@@ -125,8 +125,8 @@ const external = { target: '_blank', rel: 'noopener' } as const;
   <ol class="mt-8 grid gap-4 sm:grid-cols-2">
     {
       c.approach.map((a, i) => (
-        <li class="rounded-3xl border border-muted/20 bg-navy/30 p-6">
-          <span class="font-mono text-xs text-cyan">{String(i + 1).padStart(2, '0')}</span>
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <span class="flex size-8 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white" aria-hidden="true">{i + 1}</span>
           <h3 class="mt-3 font-display text-xl font-semibold">{a.title}</h3>
           <p class="mt-2 text-muted">{a.text}</p>
         </li>
@@ -151,7 +151,7 @@ const external = { target: '_blank', rel: 'noopener' } as const;
                 widths={[480, 800, 1200, 1600]}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 class:list={[
-                  'w-full rounded-2xl border border-muted/20 bg-navy',
+                  'w-full rounded-2xl border border-line bg-surface',
                   g.key === 'mobile' && 'mx-auto max-w-xs',
                 ]}
               />
@@ -167,20 +167,20 @@ const external = { target: '_blank', rel: 'noopener' } as const;
 <section class="mt-20" aria-labelledby="stack-title">
   <h2 id="stack-title" class="font-display text-2xl font-semibold">{s.labels.stack}</h2>
   <ul class="mt-6 flex flex-wrap gap-2" data-stack>
-    {meta.stack.map((tech) => <li class="rounded-full border border-muted/30 px-3 py-1.5 font-mono text-xs">{tech}</li>)}
+    {meta.stack.map((tech) => <li class="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm">{tech}</li>)}
   </ul>
 </section>
 
 <a
   href={projectPath(next, locale)}
-  class="group mt-24 flex items-end justify-between gap-6 border-y border-muted/20 py-10"
+  class="group mt-24 flex items-end justify-between gap-6 border-y border-line py-10"
   data-next
 >
   <span>
-    <span class="block text-xs tracking-[0.35em] text-cyan uppercase">{s.labels.next}</span>
+    <span class="block text-sm font-medium text-accent">{s.labels.next}</span>
     <span class="mt-3 block font-display text-3xl font-semibold sm:text-5xl">{projectMeta[next].name}</span>
   </span>
-  <span class="text-3xl text-cyan transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+  <span class="text-3xl text-accent transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
 </a>
 
 <ServiceCta locale={locale} copy={s.cta} />

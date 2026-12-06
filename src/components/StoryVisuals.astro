@@ -131,8 +131,8 @@ const ringLength = 2 * Math.PI * 15.9;
             <svg viewBox="0 0 200 100" preserveAspectRatio="none" class="sv-chart">
               <defs>
                 <linearGradient id="sv-grow-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="var(--color-cyan)" stop-opacity="0.35" />
-                  <stop offset="1" stop-color="var(--color-cyan)" stop-opacity="0" />
+                  <stop offset="0" stop-color="var(--color-accent)" stop-opacity="0.35" />
+                  <stop offset="1" stop-color="var(--color-accent)" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <path class="sv-chart__area" d="M0 96 C60 94 110 86 145 62 S185 14 200 4 V100 H0 Z" />
@@ -176,11 +176,6 @@ const ringLength = 2 * Math.PI * 15.9;
       width: min(86vw, 22rem);
     }
 
-    .story-visuals .sv-card {
-      background:
-        radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--color-blue) 22%, transparent), transparent 70%),
-        color-mix(in oklab, var(--color-deep) 88%, transparent);
-    }
   }
 
   .sv-card {
@@ -188,15 +183,10 @@ const ringLength = 2 * Math.PI * 15.9;
     align-self: center;
     margin: 0;
     padding: 1.1rem 1.2rem 1.2rem;
-    border: 1px solid color-mix(in oklab, var(--color-cyan) 22%, transparent);
-    border-radius: 1.5rem;
-    background:
-      radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--color-blue) 22%, transparent), transparent 70%),
-      color-mix(in oklab, var(--color-deep) 72%, transparent);
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--color-ink) 4%, transparent) inset,
-      0 30px 80px -20px color-mix(in oklab, var(--color-blue) 45%, transparent);
-    backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.6);
     opacity: 0;
     /* Hidden until init.ts scrubs it in: invisible cards must not count as layout shifts. */
     visibility: hidden;
@@ -210,11 +200,9 @@ const ringLength = 2 * Math.PI * 15.9;
   }
 
   .sv-step {
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-cyan);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-muted);
   }
 
   .sv-pitch {
@@ -249,7 +237,7 @@ const ringLength = 2 * Math.PI * 15.9;
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--color-muted) 25%, transparent);
     border-radius: 0.7rem;
-    background: color-mix(in oklab, var(--color-navy) 80%, transparent);
+    background: color-mix(in oklab, var(--color-surface) 80%, transparent);
   }
 
   .sv-browser__bar {
@@ -271,7 +259,7 @@ const ringLength = 2 * Math.PI * 15.9;
     margin-left: 0.4rem;
     padding: 0.05rem 0.6rem;
     border-radius: 999px;
-    background: color-mix(in oklab, var(--color-deep) 70%, transparent);
+    background: color-mix(in oklab, var(--color-canvas) 70%, transparent);
     font-size: 0.65rem;
   }
 
@@ -285,7 +273,7 @@ const ringLength = 2 * Math.PI * 15.9;
     width: var(--w);
     height: 0.55rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--color-ink), color-mix(in oklab, var(--color-cyan) 60%, transparent));
+    background: var(--color-ink);
     opacity: 0.85;
   }
 
@@ -299,8 +287,8 @@ const ringLength = 2 * Math.PI * 15.9;
     margin-top: 0.2rem;
     padding: 0.2rem 0.7rem;
     border-radius: 999px;
-    background: var(--color-cyan);
-    color: var(--color-deep);
+    background: var(--color-accent);
+    color: var(--color-canvas);
     font-weight: 600;
     font-size: 0.65rem;
   }
@@ -334,7 +322,7 @@ const ringLength = 2 * Math.PI * 15.9;
   }
 
   .sv-ring__arc {
-    stroke: var(--color-cyan);
+    stroke: var(--color-accent);
     stroke-linecap: round;
     stroke-dashoffset: var(--len);
   }
@@ -382,7 +370,7 @@ const ringLength = 2 * Math.PI * 15.9;
     height: 1.75rem;
     padding: 0 0.6rem;
     border-radius: 0.55rem;
-    background: color-mix(in oklab, var(--color-navy) 75%, transparent);
+    background: color-mix(in oklab, var(--color-surface) 75%, transparent);
     transform: translateY(calc(var(--slot) * 2.05rem));
   }
 
@@ -399,18 +387,18 @@ const ringLength = 2 * Math.PI * 15.9;
 
   .sv-serp__you {
     z-index: 1;
-    border: 1px solid color-mix(in oklab, var(--color-cyan) 60%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 60%, transparent);
     color: var(--color-ink);
     font-weight: 600;
-    box-shadow: 0 0 24px -6px color-mix(in oklab, var(--color-cyan) 60%, transparent);
+    box-shadow: 0 0 24px -6px color-mix(in oklab, var(--color-accent) 60%, transparent);
   }
 
   .sv-serp__you .sv-serp__pos {
     width: auto;
     height: auto;
     padding: 0 0.35rem;
-    background: var(--color-cyan);
-    color: var(--color-deep);
+    background: var(--color-accent);
+    color: var(--color-canvas);
     font-size: 0.65rem;
   }
 
@@ -424,7 +412,7 @@ const ringLength = 2 * Math.PI * 15.9;
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    color: var(--color-cyan);
+    color: var(--color-accent);
     font-size: 0.68rem;
   }
 
@@ -452,7 +440,7 @@ const ringLength = 2 * Math.PI * 15.9;
     display: grid;
     min-height: 2rem;
     border-bottom-left-radius: 0.2rem;
-    background: color-mix(in oklab, var(--color-navy) 85%, transparent);
+    background: color-mix(in oklab, var(--color-surface) 85%, transparent);
   }
 
   .sv-typing,
@@ -482,8 +470,8 @@ const ringLength = 2 * Math.PI * 15.9;
   .sv-answer mark {
     padding: 0 0.2rem;
     border-radius: 0.25rem;
-    background: color-mix(in oklab, var(--color-cyan) 25%, transparent);
-    color: var(--color-cyan);
+    background: color-mix(in oklab, var(--color-accent) 25%, transparent);
+    color: var(--color-accent);
     font-weight: 600;
   }
 
@@ -492,9 +480,9 @@ const ringLength = 2 * Math.PI * 15.9;
     justify-self: start;
     margin-top: 0.4rem;
     padding: 0.1rem 0.5rem;
-    border: 1px solid color-mix(in oklab, var(--color-cyan) 45%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
     border-radius: 999px;
-    color: var(--color-cyan);
+    color: var(--color-accent);
     font-size: 0.62rem;
     opacity: 0;
   }
@@ -514,8 +502,8 @@ const ringLength = 2 * Math.PI * 15.9;
     right: 0;
     padding: 0.1rem 0.55rem;
     border-radius: 999px;
-    background: color-mix(in oklab, var(--color-cyan) 18%, transparent);
-    color: var(--color-cyan);
+    background: color-mix(in oklab, var(--color-accent) 18%, transparent);
+    color: var(--color-accent);
     font-size: 0.62rem;
   }
 
@@ -533,7 +521,7 @@ const ringLength = 2 * Math.PI * 15.9;
     top: 0.8rem;
     bottom: 0.8rem;
     width: 1px;
-    background: linear-gradient(var(--color-cyan), color-mix(in oklab, var(--color-blue) 60%, transparent));
+    background: var(--color-accent);
   }
 
   .sv-flow li {
@@ -549,16 +537,16 @@ const ringLength = 2 * Math.PI * 15.9;
     place-items: center;
     width: 1.2rem;
     height: 1.2rem;
-    border: 1px solid color-mix(in oklab, var(--color-cyan) 50%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 50%, transparent);
     border-radius: 50%;
-    background: var(--color-deep);
+    background: var(--color-canvas);
     color: transparent;
     font-size: 0.6rem;
   }
 
   [data-on] .sv-flow__dot {
-    background: var(--color-cyan);
-    color: var(--color-deep);
+    background: var(--color-accent);
+    color: var(--color-canvas);
   }
 
   /* Grow: a compounding curve with the snowball riding it */
@@ -582,7 +570,7 @@ const ringLength = 2 * Math.PI * 15.9;
 
   .sv-chart__line {
     fill: none;
-    stroke: var(--color-cyan);
+    stroke: var(--color-accent);
     stroke-width: 2.5;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
@@ -598,7 +586,7 @@ const ringLength = 2 * Math.PI * 15.9;
     height: 0.75rem;
     border-radius: 50%;
     background: var(--color-ink);
-    box-shadow: 0 0 16px 4px color-mix(in oklab, var(--color-cyan) 70%, transparent);
+    box-shadow: 0 0 16px 4px color-mix(in oklab, var(--color-accent) 70%, transparent);
     opacity: 0;
   }
 

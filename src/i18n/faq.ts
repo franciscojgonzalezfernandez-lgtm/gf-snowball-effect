@@ -24,6 +24,9 @@ type FaqCopy = {
   eyebrow: string;
   lead: string;
   tocLabel: string;
+  search: { label: string; placeholder: string; none: string; clear: string };
+  ask: { title: string; text: string; button: string };
+  questions: (n: number) => string;
   sections: FaqSection[];
   cta: { title: string; text: string; button: string };
 };
@@ -52,6 +55,9 @@ const copy: Record<Locale, FaqCopy> = {
     eyebrow: 'FAQ',
     lead: `Straight answers to the questions people ask before they hire a web agency: how to choose and brief one, where AI and search fit in, and who is behind ${site.name}. Every fact about us on this page can be checked on this website.`,
     tocLabel: 'On this page',
+    search: { label: 'Search the questions', placeholder: 'Search, e.g. price, hreflang, briefing', none: 'No question matches. Ask us directly and we answer within one working day.', clear: 'Clear search' },
+    ask: { title: 'Ask the person who builds it', text: 'Missing a question? Write to Javi and you get an answer from the person who would do the work.', button: 'Ask a question' },
+    questions: (n) => `${n} ${n === 1 ? 'question' : 'questions'}`,
     sections: [
       {
         id: 'choosing-an-agency',
@@ -152,6 +158,9 @@ const copy: Record<Locale, FaqCopy> = {
     eyebrow: 'FAQ',
     lead: `Klare Antworten auf die Fragen, die man vor der Wahl einer Webagentur stellt: wie du eine findest und briefst, wo KI und Suche ins Spiel kommen und wer hinter ${site.name} steht. Jede Angabe über uns auf dieser Seite kannst du auf dieser Website überprüfen.`,
     tocLabel: 'Auf dieser Seite',
+    search: { label: 'Fragen durchsuchen', placeholder: 'Suche, z. B. Preis, hreflang, Briefing', none: 'Keine Frage passt. Frag uns direkt, wir antworten innerhalb eines Arbeitstags.', clear: 'Suche löschen' },
+    ask: { title: 'Frag die Person, die es baut', text: 'Deine Frage fehlt? Schreib Javi und du bekommst die Antwort von der Person, die die Arbeit machen würde.', button: 'Frage stellen' },
+    questions: (n) => `${n} ${n === 1 ? 'Frage' : 'Fragen'}`,
     sections: [
       {
         id: 'agentur-waehlen',
@@ -252,6 +261,9 @@ const copy: Record<Locale, FaqCopy> = {
     eyebrow: 'Preguntas frecuentes',
     lead: `Respuestas directas a lo que se pregunta antes de contratar una agencia web: cómo elegirla y preparar el briefing, qué papel juegan la IA y la búsqueda, y quién está detrás de ${site.name}. Todo lo que decimos aquí sobre nosotros se puede comprobar en esta web.`,
     tocLabel: 'En esta página',
+    search: { label: 'Buscar en las preguntas', placeholder: 'Busca, p. ej. precio, hreflang, briefing', none: 'Ninguna pregunta coincide. Escríbenos y te respondemos en un día laborable.', clear: 'Borrar búsqueda' },
+    ask: { title: 'Pregunta a quien lo construye', text: '¿Falta tu pregunta? Escribe a Javi y te responde la persona que haría el trabajo.', button: 'Hacer una pregunta' },
+    questions: (n) => `${n} ${n === 1 ? 'pregunta' : 'preguntas'}`,
     sections: [
       {
         id: 'elegir-agencia',
