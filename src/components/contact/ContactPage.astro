@@ -35,12 +35,8 @@ const facts = [
   <ul class="grid gap-5 md:grid-cols-2" data-channels>
     {
       channels.map((ch) => (
-        <li class="channel group relative isolate overflow-hidden rounded-3xl border border-muted/20 bg-navy/40 p-6 transition sm:p-8" data-channel={ch.key}>
-          <div
-            class="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-blue)_35%,transparent),transparent)] opacity-60 transition group-hover:opacity-100"
-            aria-hidden="true"
-          />
-          <p class="text-xs tracking-[0.3em] text-cyan uppercase">{ch.label}</p>
+        <li class="channel group relative isolate overflow-hidden rounded-2xl border border-line bg-surface p-6 transition sm:p-8" data-channel={ch.key}>
+          <p class="text-sm font-medium text-accent">{ch.label}</p>
           <a
             href={ch.href}
             class="mt-4 block font-display text-xl font-semibold text-ink after:absolute after:inset-0 after:content-[''] min-[400px]:text-2xl lg:text-3xl"
@@ -65,11 +61,11 @@ const facts = [
 
 <section class="mt-16" aria-labelledby="facts-title">
   <h2 id="facts-title" class="font-display text-2xl font-semibold">{c.facts.title}</h2>
-  <dl class="mt-6 grid gap-6 border-t border-muted/20 pt-6 sm:grid-cols-3" data-facts>
+  <dl class="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-3" data-facts>
     {
       facts.map(([term, value]) => (
         <div>
-          <dt class="text-xs tracking-[0.2em] text-muted uppercase">{term}</dt>
+          <dt class="text-sm font-medium text-muted">{term}</dt>
           <dd class="mt-2 text-ink">{value}</dd>
         </div>
       ))
@@ -82,7 +78,7 @@ const facts = [
 <style>
   .channel:hover,
   .channel:focus-within {
-    border-color: color-mix(in oklab, var(--color-cyan) 55%, transparent);
+    border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
   }
   .channel:focus-within [data-channel-link] {
     text-decoration: underline;

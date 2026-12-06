@@ -70,7 +70,7 @@ const pairs = pts.flatMap((a, i) => pts.slice(i + 1).map((b) => [a, b] as const)
     {
       versions.map((v) => (
         <div class="flex items-baseline gap-3">
-          <dt class="w-14 shrink-0 font-mono text-cyan">{v.code}</dt>
+          <dt class="w-14 shrink-0 font-mono text-accent">{v.code}</dt>
           <dd class="min-w-0 text-muted">
             <span class="block text-ink">{v.label}</span>
             <code class="text-xs break-all">{v.path}</code>
@@ -79,7 +79,7 @@ const pairs = pts.flatMap((a, i) => pts.slice(i + 1).map((b) => [a, b] as const)
       ))
     }
     <div class="flex items-baseline gap-3">
-      <dt class="w-14 shrink-0 font-mono text-cyan">x-def.</dt>
+      <dt class="w-14 shrink-0 font-mono text-accent">x-def.</dt>
       <dd class="text-muted">{xDefaultLabel}</dd>
     </div>
   </dl>

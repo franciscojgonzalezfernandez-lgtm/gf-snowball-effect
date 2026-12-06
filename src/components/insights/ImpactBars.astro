@@ -24,11 +24,11 @@ const { name, caption, levels, items } = Astro.props;
           <div class="flex items-center gap-3">
             <div class="relative h-2.5 flex-1 overflow-hidden rounded-full bg-muted/15">
               <div
-                class="impact-fill absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue to-cyan"
+                class="impact-fill absolute inset-y-0 left-0 rounded-full bg-accent"
                 style={`width:${(it.level / 3) * 100}%; --d:${300 + i * 120}`}
               />
             </div>
-            <span class="w-20 shrink-0 text-right text-xs text-cyan">{levels[it.level - 1]}</span>
+            <span class="w-20 shrink-0 text-right text-xs text-accent">{levels[it.level - 1]}</span>
           </div>
         </li>
       ))

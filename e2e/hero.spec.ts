@@ -10,8 +10,9 @@ for (const locale of locales) {
     const h1 = page.locator('h1');
     await expect(h1).toContainText(t.hero.lineA);
     await expect(h1).toContainText(t.hero.lineB);
-    await expect(page.getByRole('link', { name: t.cta.start })).toHaveAttribute('href', pathFor('start', locale));
-    await expect(page.getByRole('link', { name: t.cta.work })).toHaveAttribute('href', pathFor('work', locale));
+    const hero = page.locator('section[aria-labelledby="hero-title"]');
+    await expect(hero.getByRole('link', { name: t.cta.start })).toHaveAttribute('href', pathFor('start', locale));
+    await expect(hero.getByRole('link', { name: t.cta.work })).toHaveAttribute('href', pathFor('work', locale));
     await expect(page.locator('[data-story-step]')).toHaveCount(t.story.steps.length);
   });
 }

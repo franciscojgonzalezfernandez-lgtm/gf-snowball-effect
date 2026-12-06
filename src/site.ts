@@ -18,7 +18,7 @@ export const site = {
     phone: '+41 76 638 18 70',
   },
   areaServed: ['CH', 'DE', 'AT', 'ES'],
-  themeColor: '#050F24',
+  themeColor: '#FFFFFF',
   /** Public profiles for `sameAs` (task T-5). */
   sameAs: [] as string[],
   /** Calendly event link shown after the wizard (task T-7). Empty hides the booking CTA. */

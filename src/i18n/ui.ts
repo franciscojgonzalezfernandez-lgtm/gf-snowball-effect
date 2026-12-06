@@ -12,9 +12,9 @@ type Dictionary = {
   menu: { open: string; close: string; title: string; contact: string };
   nav: Record<'services' | 'work' | 'about' | 'blog' | 'contact', string>;
   cta: { start: string; work: string };
-  footer: { rights: string; imprint: string; privacy: string; faq: string };
+  footer: { rights: string; imprint: string; privacy: string; faq: string; services: string; company: string; legal: string; pitch: string; languages: string };
   comingSoon: string;
-  hero: { kicker: string; lineA: string; lineB: string; lead: string };
+  hero: { kicker: string; lineA: string; lineB: string; lead: string; facts: [string, string, string]; founderRole: string; founderNote: string };
   story: {
     title: string;
     /** `pitch` is the client-facing promise shown inside the sphere for each step. */
@@ -41,13 +41,16 @@ export const ui: Record<Locale, Dictionary> = {
     menu: { open: 'Open menu', close: 'Close menu', title: 'Menu', contact: 'Prefer email?' },
     nav: { services: 'Services', work: 'Work', about: 'About', blog: 'Insights', contact: 'Contact' },
     cta: { start: 'Start your project', work: 'See our work' },
-    footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy', faq: 'FAQ' },
+    footer: { rights: 'All rights reserved.', imprint: 'Imprint', privacy: 'Privacy', faq: 'FAQ', services: 'Services', company: 'Company', legal: 'Legal', pitch: 'Websites, SEO, GEO and AI automation for Swiss SMEs. Built and run from Uster, Zurich.', languages: 'Language' },
     comingSoon: 'This page is being built.',
     hero: {
       kicker: 'Digital agency in Switzerland',
       lineA: 'Small moves.',
       lineB: 'Compounding growth.',
       lead: 'We build fast websites, get them found on Google and in AI answers, and automate the repetitive work.',
+      facts: ['Based in Uster, Zurich', 'English, German and Spanish', 'Starting price on every service'],
+      founderRole: 'Founder. Builds, ranks and automates.',
+      founderNote: 'You talk to the person who does the work.',
     },
     story: {
       title: 'How the snowball grows',
@@ -158,13 +161,16 @@ export const ui: Record<Locale, Dictionary> = {
     menu: { open: 'Menü öffnen', close: 'Menü schliessen', title: 'Menü', contact: 'Lieber per E-Mail?' },
     nav: { services: 'Leistungen', work: 'Projekte', about: 'Über uns', blog: 'Insights', contact: 'Kontakt' },
     cta: { start: 'Starte dein Projekt', work: 'Unsere Projekte' },
-    footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz', faq: 'Häufige Fragen' },
+    footer: { rights: 'Alle Rechte vorbehalten.', imprint: 'Impressum', privacy: 'Datenschutz', faq: 'Häufige Fragen', services: 'Leistungen', company: 'Unternehmen', legal: 'Rechtliches', pitch: 'Websites, SEO, GEO und KI-Automatisierung für Schweizer KMU. Gebaut und betreut aus Uster, Zürich.', languages: 'Sprache' },
     comingSoon: 'Diese Seite ist im Aufbau.',
     hero: {
       kicker: 'Digitalagentur in der Schweiz',
       lineA: 'Kleine Schritte.',
       lineB: 'Exponentielles Wachstum.',
       lead: 'Wir bauen schnelle Websites, bringen sie in Google und KI-Antworten nach vorne und automatisieren Routinearbeit.',
+      facts: ['Sitz in Uster, Zürich', 'Deutsch, Englisch und Spanisch', 'Startpreis bei jeder Leistung'],
+      founderRole: 'Gründer. Baut, rankt und automatisiert.',
+      founderNote: 'Du sprichst mit der Person, die die Arbeit macht.',
     },
     story: {
       title: 'So wächst der Schneeball',
@@ -278,13 +284,16 @@ export const ui: Record<Locale, Dictionary> = {
     menu: { open: 'Abrir menú', close: 'Cerrar menú', title: 'Menú', contact: '¿Prefieres email?' },
     nav: { services: 'Servicios', work: 'Proyectos', about: 'Nosotros', blog: 'Insights', contact: 'Contacto' },
     cta: { start: 'Empieza tu proyecto', work: 'Ver proyectos' },
-    footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad', faq: 'Preguntas frecuentes' },
+    footer: { rights: 'Todos los derechos reservados.', imprint: 'Aviso legal', privacy: 'Privacidad', faq: 'Preguntas frecuentes', services: 'Servicios', company: 'Empresa', legal: 'Legal', pitch: 'Webs, SEO, GEO y automatización con IA para pymes suizas. Hechas y mantenidas desde Uster, Zúrich.', languages: 'Idioma' },
     comingSoon: 'Esta página está en construcción.',
     hero: {
       kicker: 'Agencia digital en Suiza',
       lineA: 'Pequeños pasos.',
       lineB: 'Crecimiento exponencial.',
       lead: 'Creamos webs rápidas, las hacemos visibles en Google y en las respuestas de la IA y automatizamos el trabajo repetitivo.',
+      facts: ['Con sede en Uster, Zúrich', 'Español, alemán e inglés', 'Precio de partida en cada servicio'],
+      founderRole: 'Fundador. Construye, posiciona y automatiza.',
+      founderNote: 'Hablas con la persona que hace el trabajo.',
     },
     story: {
       title: 'Así crece la bola de nieve',

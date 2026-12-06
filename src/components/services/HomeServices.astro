@@ -12,22 +12,21 @@ const { locale } = Astro.props;
 const s = servicesShared[locale];
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32" aria-labelledby="home-services-title" data-home-services>
+<section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28" aria-labelledby="home-services-title" data-home-services>
   <div class="flex flex-wrap items-end justify-between gap-6">
-    <div class="max-w-2xl">
-      <p class="text-xs tracking-[0.35em] text-cyan uppercase">{s.home.eyebrow}</p>
-      <h2 id="home-services-title" class="mt-4 font-display text-4xl font-semibold text-balance sm:text-5xl">
+    <div class="max-w-2xl" data-rise>
+      <h2 id="home-services-title" class="font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
         {s.home.heading}
       </h2>
       <p class="mt-5 text-lg text-pretty text-muted">{s.home.lead}</p>
     </div>
     <a
       href={pathFor('services', locale)}
-      class="group inline-flex items-center gap-2 rounded-full border border-muted/30 px-5 py-2.5 text-sm transition-colors hover:border-cyan"
+      class="group inline-flex items-center gap-2 rounded-xl border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface"
       data-all-services
     >
       {s.home.all}
-      <span class="text-cyan transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+      <svg viewBox="0 0 16 16" class="size-4 text-accent transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg>
     </a>
   </div>
 

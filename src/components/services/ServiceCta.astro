@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import { pathFor } from '../../i18n/routes';
 import { serviceSlug, servicesShared, type ServiceId } from '../../i18n/services';
+import { ui } from '../../i18n/ui';
+import { site } from '../../site';
+import portrait from '../../assets/about/founder-portrait.jpg';
 
 interface Props {
   locale: Locale;
@@ -13,25 +17,44 @@ interface Props {
 
 const { locale, service } = Astro.props;
 const s = { ...servicesShared[locale], cta: Astro.props.copy ?? servicesShared[locale].cta };
+const t = ui[locale];
 const href = pathFor('start', locale) + (service ? `?service=${serviceSlug(service, locale)}` : '');
 ---
 
 <section
-  class="relative isolate mt-24 mb-8 overflow-hidden rounded-3xl border border-muted/20 bg-navy/50 px-6 py-12 text-center sm:px-12 sm:py-16"
+  class="service-cta relative border border-line bg-surface isolate mt-24 mb-8 overflow-hidden rounded-[1.75rem] px-6 py-12 sm:px-12 sm:py-14"
   aria-labelledby="cta-title"
+  data-rise
 >
-  <div
-    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40rem_20rem_at_50%_0%,color-mix(in_oklab,var(--color-blue)_30%,transparent),transparent_70%)]"
-    aria-hidden="true"
-  >
+  <div class="cta-dots pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+    <div class="max-w-xl">
+      <h2 id="cta-title" class="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{s.cta.title}</h2>
+      <p class="mt-4 text-lg text-pretty text-muted">{s.cta.text}</p>
+      <div class="mt-8 flex items-center gap-3">
+        <Image src={portrait} alt="" widths={[96]} sizes="48px" class="size-12 rounded-full object-cover ring-2 ring-ink/15" />
+        <p class="text-sm">
+          <span class="block font-medium">{site.founder}</span>
+          <span class="block text-muted">{t.hero.founderNote}</span>
+        </p>
+      </div>
+    </div>
+    <a
+      href={href}
+      class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-7 py-4 font-medium text-white transition hover:bg-ink"
+      data-service-cta
+    >
+      {s.cta.button}
+      <svg viewBox="0 0 16 16" class="size-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg>
+    </a>
   </div>
-  <h2 id="cta-title" class="font-display text-3xl font-semibold text-balance sm:text-4xl">{s.cta.title}</h2>
-  <p class="mx-auto mt-4 max-w-xl text-muted">{s.cta.text}</p>
-  <a
-    href={href}
-    class="mt-8 inline-block rounded-full bg-cyan px-8 py-4 font-medium text-deep transition hover:bg-ink"
-    data-service-cta
-  >
-    {s.cta.button}
-  </a>
 </section>
+
+<style>
+  /* The snowball's node field, printed faintly into the panel's corner. */
+  .cta-dots {
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ink) 22%, transparent) 1.2px, transparent 1.6px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+  }
+</style>

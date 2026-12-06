@@ -7,6 +7,8 @@ import { pathFor } from '../src/i18n/routes';
 for (const locale of locales) {
   for (const key of ['home', 'services', 'imprint'] as const) {
     test(`${pathFor(key, locale)} has no WCAG A/AA violations`, async ({ page }) => {
+      // Scroll reveals fade content in; axe would measure contrast mid-fade. Reduced motion shows it all at once.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(pathFor(key, locale));
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

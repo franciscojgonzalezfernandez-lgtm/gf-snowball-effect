@@ -14,7 +14,7 @@ const p = servicesShared[locale].price;
 ---
 
 <p class="price-tag flex flex-wrap items-baseline gap-x-2" data-price={amount}>
-  <span class="text-xs tracking-[0.25em] text-muted uppercase">{p.from}</span>
+  <span class="text-sm text-muted">{p.from}</span>
   <strong
     class:list={['font-display font-semibold text-ink tabular-nums', size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-2xl']}
   >

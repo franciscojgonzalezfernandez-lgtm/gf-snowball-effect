@@ -111,6 +111,8 @@ for (const locale of locales) {
   });
 
   test(`${locale}: FAQ page has no WCAG A/AA violations, answers open`, async ({ page }) => {
+    // Scroll reveals fade content in; axe would measure contrast mid-fade. Reduced motion shows it all at once.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(path);
     await page.locator('[data-faq-item]').evaluateAll((els) => els.forEach((d) => ((d as HTMLDetailsElement).open = true)));
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();

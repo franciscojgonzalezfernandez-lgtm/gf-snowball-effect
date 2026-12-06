@@ -24,7 +24,6 @@ const used = insightCategories.filter((c) => count(c) > 0);
 
 <section class="relative isolate grid items-center overflow-x-clip gap-8 pt-12 pb-10 sm:pt-20 lg:grid-cols-[1.2fr_1fr]" data-insights-hero>
   <div>
-    <p class="text-xs tracking-[0.35em] text-cyan uppercase" data-reveal>{t.eyebrow}</p>
     <h1 class="mt-4 font-display text-4xl font-semibold tracking-tight text-balance sm:text-6xl" data-reveal style="--i:1">
       {ui[locale].pages.blog.heading}
     </h1>
@@ -35,7 +34,7 @@ const used = insightCategories.filter((c) => count(c) > 0);
       data-reveal
       style="--i:3"
     >
-      <svg viewBox="0 0 16 16" class="size-4 text-cyan" fill="currentColor" aria-hidden="true">
+      <svg viewBox="0 0 16 16" class="size-4 text-accent" fill="currentColor" aria-hidden="true">
         <circle cx="3" cy="13" r="1.8"></circle>
         <path d="M1.2 6.2a8.6 8.6 0 0 1 8.6 8.6H7.6a6.4 6.4 0 0 0-6.4-6.4z"></path>
         <path d="M1.2 1.2a13.6 13.6 0 0 1 13.6 13.6h-2.2A11.4 11.4 0 0 0 1.2 3.4z"></path>
@@ -51,7 +50,7 @@ const used = insightCategories.filter((c) => count(c) > 0);
     type="button"
     data-category="all"
     aria-pressed="true"
-    class="rounded-full border border-muted/30 px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-deep"
+    class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
   >
     {t.all} <span class="ml-1 tabular-nums opacity-70">{posts.length}</span>
   </button>
@@ -61,7 +60,7 @@ const used = insightCategories.filter((c) => count(c) > 0);
         type="button"
         data-category={c}
         aria-pressed="false"
-        class="rounded-full border border-muted/30 px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-deep"
+        class="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
       >
         {t.categories[c]} <span class="ml-1 tabular-nums opacity-70">{count(c)}</span>
       </button>

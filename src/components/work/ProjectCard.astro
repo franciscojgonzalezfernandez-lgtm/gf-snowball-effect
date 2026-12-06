@@ -20,7 +20,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
 ---
 
 <article class="project-card group relative flex flex-col" data-project={id}>
-  <ProjectCover id={id} locale={locale} sizes={sizes} class="transition-colors group-hover:border-cyan/60" />
+  <ProjectCover id={id} locale={locale} sizes={sizes} class="transition-colors group-hover:border-accent/60" />
   <div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
     <StatusBadge status={meta.status} locale={locale} />
     <span>{c.industry}</span>
@@ -31,14 +31,14 @@ const Heading = `h${level}` as 'h2' | 'h3';
     <a href={projectPath(id, locale)} class="after:absolute after:inset-0">{meta.name}</a>
   </Heading>
   <p class="mt-2 text-muted">{c.tagline}</p>
-  <p class="mt-4 text-sm text-cyan" aria-hidden="true">
+  <p class="mt-4 text-sm text-accent" aria-hidden="true">
     {s.overview.cardCta} <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
   </p>
 </article>
 
 <style>
   .project-card:focus-within :global(.project-cover) {
-    border-color: var(--color-cyan);
+    border-color: var(--color-accent);
   }
   @media (prefers-reduced-motion: no-preference) {
     .project-card :global(.project-cover img) {
